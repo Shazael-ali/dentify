@@ -1,0 +1,154 @@
+{% extends '@resources/tiers/_base.twig' %}
+{% block html %}
+	{{ use('app/widgets/PageLoader') }}
+	{% set pageLoader = page_loader_widget({once:true}) %}
+	{{ parent() }}
+{% endblock %}
+{% block body %}
+	{{ 'main-layout' | layoutClass }}
+	{{ parent() }}
+{% endblock %}
+{% block content %}
+	<header class="header-wrapper">
+		<div class="container">
+			<div class="navbar">
+				<div class="col-md-2">
+					<a href="{{ "/default/index" | url }}">
+						<img src="images/logo.svg" alt="dentify" class="logo"/>
+					</a>
+				</div>
+				<div class="menu">
+					<div class="nav-item">
+						{{ "Company" | link("")}}
+						<div class="dropdown">
+							<div class="menu">
+								{{ "Chairman letter" | link("#")}}
+								{{ "Company vision" | link("#")}}
+								{{ "Why us" | link("#")}}
+								{{ "Benefit" | link("#")}}
+							</div>
+						</div>
+					</div>
+					<div class="nav-item">
+						{{ "Products" | link("")}}
+						<div class="products-dropdown">
+							<div class="products-menu">
+								{{ "CAD CAM TECHNOLOGY" | link("#")}}
+								<div class="menu">
+									<div class="product">
+										<img src="images/home/prods/product1.png" />
+										<p class="title">Shape / cad cam burs</p>
+										<a>
+										view products
+										<svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
+										</svg>
+										</a>
+									</div>
+									<div class="product">
+										<img src="images/home/prods/product2.png" />
+										<p class="title">Shape / cad cam burs</p>
+										<a>
+										view products
+										<svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
+										</svg>
+										</a>
+									</div>
+									<div class="product">
+										<img src="images/home/prods/product3.png" />
+										<p class="title">Shape / cad cam burs</p>
+										<a>
+										view products
+										<svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
+										</svg>
+										</a>
+									</div>
+									<div class="product">
+										<img src="images/home/prods/product4.png" />
+										<p class="title">Shape / cad cam burs</p>
+										<a>
+										view products
+										<svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
+										</svg>
+										</a>
+									</div>
+								</div>
+							</div>
+							<div class="products-menu">
+								{{ "POLISHING & GRINDING" | link("#")}}
+							</div>
+							<div class="products-menu">
+								{{ "MODEL PREPARATION" | link("#")}}
+							</div>
+							<div class="products-menu">
+								{{ "CASTING TECHNIQUE" | link("#")}}
+							</div>
+						</div>
+					</div>
+					<div class="nav-item">
+						{{ "Service" | link("")}}
+						<div class="dropdown">
+							<div class="menu">
+								{{ "Tips" | link("#")}}
+								{{ "News" | link("#")}}
+								{{ "Video" | link("#")}}
+								{{ "Downloads" | link("#")}}
+							</div>
+						</div>
+					</div>
+					<div class="nav-item">
+						{{ "Contact Us" | link("#")}}
+					</div>
+				</div>
+			</div>
+		</div>
+	</header>
+	<main class="body-wrapper">
+		{{ content | raw }}
+	</main>
+	<footer class="footer-wrapper">
+		<div class="container">
+			<div class="row">
+				<div class="footer-section col col-12 col-sm-4 col-md-4">
+					<a href="#">
+						<img src="images/logo2.svg" />
+					</a>
+					<p>our passion is dental technology and the idea to provide patients with esthetic and individual dental restorations to give them back their natural beauty</p>
+					<div class="socials">
+						<img src="images/socials/instagram.svg" />
+						<img src="images/socials/twitter.svg" />
+						<img src="images/socials/facebook.svg" />
+					</div>
+				</div>
+				<ul class="footer-section col col-12 col-sm-4 col-md-3">
+					<h3>Product</h3>
+					<a>Cad Cam Technology</a>
+					<a>Polishing & Grinding</a>
+					<a>Model Preparation</a>
+					<a>Casting Technique</a>
+				</ul>
+				<ul class="footer-section col col-12 col-sm-4 col-md-3">
+					<h3>Dentify</h3>
+					<a>About Us</a>
+					<a>Support</a>
+					<a>FAQ</a>
+					<a>Terms & Conditions</a>
+				</ul>
+				<ul class="footer-section col col-12 col-sm-4 col-md-2">
+					<h3>Services</h3>
+					<a>Tips</a>
+					<a>News</a>
+					<a>Video</a>
+					<a>Downloads</a>
+				</ul>
+			</div>
+			<div class="info">
+				<p>Dentify</p>
+				<p>Copyright © {{ "now" | date('Y') }}. All rights reserved</p>
+			</div>
+		</div>
+	</footer>
+{% endblock %}

@@ -1,0 +1,205 @@
+@import "@scss/mixins/font-size";
+
+.main-layout {
+  background-color: #f3f2f2;
+  font-family: "Montserrat", Arial, Helvetica, sans-serif;
+
+  .header-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    min-height: 100px;
+
+    .navbar {
+      position: sticky;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 16px;
+      background-color: #fff;
+      margin-top: 32px;
+      padding: 0 68px;
+      height: 85px;
+
+      .logo {
+        position: relative;
+        display: block;
+        height: 65px;
+      }
+
+      .menu {
+        display: flex;
+        align-items: center;
+        height: 100%;
+
+        .nav-item {
+          height: 100%;
+          display: flex;
+          align-items: center;
+
+          &:hover {
+            .dropdown {
+              display: flex;
+              opacity: 1;
+            }
+
+            .products-dropdown {
+              display: flex;
+              opacity: 1;
+              border-top: 1px solid #f1f1f1;
+            }
+          }
+
+          a {
+            text-decoration: none;
+            color: #2a2760;
+            font-size: 13px;
+            font-weight: 500;
+            transition: color 0.5s;
+            padding: 0 24px;
+
+            &:hover {
+              color: #72bcb1;
+            }
+          }
+
+          .dropdown {
+            background-color: #fff;
+            height: 60px;
+            display: none;
+            align-items: center;
+            padding-left: 120px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            position: absolute;
+            left: 0;
+            top: 100%;
+            width: 100%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+
+            .menu {
+              display: flex;
+              justify-content: space-between;
+              width: 60%;
+
+              a {
+                text-decoration: none;
+                color: #2a2760;
+                font-weight: normal;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                transition: all 0.2s ease-in;
+
+                &:hover {
+                  background-color: #eaeaf0;
+                  font-weight: 600;
+                }
+              }
+            }
+          }
+
+          .products-dropdown {
+            background-color: #fff;
+            height: 60px;
+            display: none;
+            align-items: center;
+            padding-left: 120px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            position: absolute;
+            left: 0;
+            top: 100%;
+            width: 100%;
+
+            .products-menu {
+              .menu {
+                background-color: #fff;
+                display: flex;
+                gap: 48px;
+                height: fit-content;
+                align-items: center;
+                padding: 12px 0 12px 120px;
+                transition: opacity 0.5s ease;
+                position: absolute;
+                left: 0;
+                top: 100%;
+                width: 100%;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+
+                .product {
+                  display: flex;
+                  align-items: start;
+                  flex-direction: column;
+
+                  img {
+                    width: 100px;
+                    height: 120px;
+                  }
+
+                  p {
+                    font-size: 13px;
+                    margin: 4px;
+                    color: #72bcb1;
+                  }
+
+                  a {
+                    font-size: 12px;
+                    padding: 0;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .body-wrapper {
+    position: relative;
+    z-index: 2;
+    flex: auto;
+  }
+
+  .footer-wrapper {
+    background-color: #2a2760;
+    color: white;
+    bottom: 0;
+    z-index: 3;
+    margin-top: auto;
+    min-height: 50px;
+    user-select: none;
+    padding: 32px 0;
+
+    .container {
+      max-width: 1000px;
+    }
+
+    .footer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      .socials {
+        display: flex;
+        gap: 18px;
+      }
+
+      h3 {
+        font-size: 24px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid #72bcb1;
+        width: fit-content;
+      }
+    }
+
+    .info {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  }
+}
