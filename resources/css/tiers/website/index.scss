@@ -60,6 +60,9 @@
   }
 
   .section2 {
+    position: relative;
+    z-index: 100;
+
     .featured-products {
       margin-top: -90px;
       background: linear-gradient(to bottom, #f7f7ff, #f3f2f2);
@@ -353,7 +356,6 @@
             gap: 18px;
             width: 48% !important;
             height: 328px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
             background-color: #fff;
             color: #2a2760;
             box-sizing: border-box;

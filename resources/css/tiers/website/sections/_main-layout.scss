@@ -20,6 +20,12 @@
       margin-top: 32px;
       padding: 0 68px;
       height: 85px;
+      transition: all 0.9s;
+
+      &:has(.nav-item:not(:last-child):hover) {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+      }
 
       .logo {
         position: relative;
@@ -37,16 +43,20 @@
           display: flex;
           align-items: center;
 
-          &:hover {
-            .dropdown {
-              display: flex;
+          &:not(:last-child):hover {
+            > .dropdown {
               opacity: 1;
+              visibility: visible;
             }
 
-            .products-dropdown {
-              display: flex;
+            > .products-dropdown {
               opacity: 1;
+              visibility: visible;
               border-top: 1px solid #f1f1f1;
+            }
+
+            > a {
+              color: #72bcb1;
             }
           }
 
@@ -66,11 +76,12 @@
           .dropdown {
             background-color: #fff;
             height: 60px;
-            display: none;
+            display: flex;
+            opacity: 0;
+            visibility: hidden;
             align-items: center;
             padding-left: 120px;
-            opacity: 0;
-            transition: opacity 0.5s ease;
+            transition: all 0.8s ease;
             position: absolute;
             left: 0;
             top: 100%;
@@ -80,16 +91,17 @@
             .menu {
               display: flex;
               justify-content: space-between;
-              width: 60%;
+              width: 75%;
 
               a {
+                width: 25%;
                 text-decoration: none;
                 color: #2a2760;
                 font-weight: normal;
                 height: 100%;
                 display: flex;
                 align-items: center;
-                transition: all 0.2s ease-in;
+                transition: all 0.2s ease-out;
 
                 &:hover {
                   background-color: #eaeaf0;
@@ -102,52 +114,96 @@
           .products-dropdown {
             background-color: #fff;
             height: 60px;
-            display: none;
+            display: flex;
             align-items: center;
             padding-left: 120px;
             opacity: 0;
-            transition: opacity 0.5s ease;
+            visibility: hidden;
+            transition: all 0.8s ease;
             position: absolute;
             left: 0;
             top: 100%;
             width: 100%;
 
             .products-menu {
+              height: 100%;
+
+              &:first-child {
+                .menu {
+                  visibility: visible;
+                  opacity: 1;
+                }
+              }
+
+              a {
+                text-decoration: none;
+                color: #2a2760;
+                font-weight: normal;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                transition: all 0.2s ease-out;
+
+                &:hover {
+                  background-color: #eaeaf0;
+                  font-weight: 600;
+
+                  + .menu {
+                    visibility: visible;
+                    opacity: 1;
+                    display: flex;
+                  }
+                }
+              }
+
               .menu {
                 background-color: #fff;
-                display: flex;
+                display: none;
+                visibility: hidden;
+                opacity: 0;
                 gap: 48px;
                 height: fit-content;
                 align-items: center;
                 padding: 12px 0 12px 120px;
-                transition: opacity 0.5s ease;
+                transition: all 0.5s ease;
                 position: absolute;
                 left: 0;
                 top: 100%;
                 width: 100%;
-                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+                box-shadow: 0 4px 4px rgba(0, 0, 0, 0.12) inset;
 
                 .product {
                   display: flex;
                   align-items: start;
                   flex-direction: column;
-
-                  img {
-                    width: 100px;
-                    height: 120px;
-                  }
+                  width: 13%;
 
                   p {
-                    font-size: 13px;
-                    margin: 4px;
+                    font-size: 14px;
+                    margin: 4px 0;
                     color: #72bcb1;
+                    font-weight: 500;
+                    line-height: 1.2;
                   }
 
                   a {
                     font-size: 12px;
                     padding: 0;
+                    font-weight: 350;
                   }
                 }
+              }
+            }
+          }
+        }
+
+        .nav-products {
+          .products-dropdown {
+            padding-left: 0;
+
+            .products-menu {
+              .menu {
+                padding-left: 16px;
               }
             }
           }
@@ -181,16 +237,25 @@
       flex-direction: column;
       gap: 8px;
 
+      p {
+        font-size: 0.9rem;
+      }
+
       .socials {
         display: flex;
         gap: 18px;
       }
 
       h3 {
-        font-size: 24px;
-        padding-bottom: 16px;
+        font-size: 1.2rem;
+        padding-bottom: 1rem;
         border-bottom: 2px solid #72bcb1;
         width: fit-content;
+        font-weight: bold;
+      }
+
+      a {
+        font-size: 0.9rem;
       }
     }
 

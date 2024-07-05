@@ -13,6 +13,19 @@ import "@/native";
 
 (() => {
   function main() {
+    AOS.init({
+      disable: false,
+      debounceDelay: 50,
+      throttleDelay: 99,
+      offset: 150,
+      delay: 250,
+      duration: 800,
+      easing: "ease",
+      once: true,
+      mirror: false,
+      anchorPlacement: "top-bottom",
+    });
+
     new Swiper(".swiper", {
       loop: true,
       effect: "fade",
