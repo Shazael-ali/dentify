@@ -37,7 +37,7 @@ import Login from "@/components/Login.vue";
       &:before {
         content: "";
         display: block;
-        height: 200px;
+        height: 150px;
         width: 100%;
         background: url("#{$imagesPath}/logo.svg") no-repeat center;
         background-size: auto 100%;

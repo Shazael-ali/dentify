@@ -14,6 +14,21 @@
         position: relative;
 
         .swiper-slide {
+          &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(
+              to right,
+              rgba(42, 39, 96, 0.7) 0%,
+              rgba(42, 39, 96, 0.3) 100%
+            );
+            z-index: 10;
+          }
+
           img {
             width: 100%;
             height: 62vw;
@@ -44,7 +59,7 @@
       .main {
         position: absolute;
         top: 40%;
-        width: 40%;
+        width: 37%;
         z-index: 1000;
 
         h1 {
@@ -180,11 +195,7 @@
         box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 
         img {
-          transition: scale ease-in 0.25s;
-        }
-
-        img:hover {
-          scale: 1.1;
+          transition: all ease-out 0.4s;
         }
 
         &:first-child,
@@ -195,6 +206,11 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transform-origin: bottom left;
+
+            &:hover {
+              scale: 1.1;
+            }
           }
 
           .content {
@@ -209,7 +225,6 @@
         &:nth-child(2) {
           width: 45%;
           height: 540px;
-
           background: linear-gradient(
             325deg,
             rgba(42, 39, 96, 0) 0%,
@@ -223,6 +238,11 @@
             position: absolute;
             bottom: 5%;
             right: 5%;
+            transform-origin: bottom right;
+
+            &:hover {
+              scale: 1.2;
+            }
           }
 
           .content {

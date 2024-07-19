@@ -15,14 +15,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-radius: 16px;
+      border-radius: 1rem;
       background-color: #fff;
-      margin-top: 32px;
-      padding: 0 68px;
-      height: 85px;
+      margin-top: 2rem;
+      padding: 0 4.25rem;
+      height: 5.3rem;
       transition: all 0.9s;
 
-      &:has(.nav-item:not(:last-child):hover) {
+      &:has(.nav-item:not(:nth-child(4)):hover) {
         border-bottom-left-radius: 0;
         border-bottom-right-radius: 0;
       }
@@ -30,7 +30,7 @@
       .logo {
         position: relative;
         display: block;
-        height: 65px;
+        height: 4rem;
       }
 
       .menu {
@@ -56,20 +56,20 @@
             }
 
             > a {
-              color: #72bcb1;
+              color: $secondary;
             }
           }
 
           a {
             text-decoration: none;
-            color: #2a2760;
-            font-size: 13px;
+            color: $primary;
+            font-size: 0.8rem;
             font-weight: 500;
             transition: color 0.5s;
-            padding: 0 24px;
+            padding: 0 1.5rem;
 
             &:hover {
-              color: #72bcb1;
+              color: $secondary;
             }
           }
 
@@ -80,7 +80,7 @@
             opacity: 0;
             visibility: hidden;
             align-items: center;
-            padding-left: 120px;
+            padding-left: 8rem;
             transition: all 0.8s ease;
             position: absolute;
             left: 0;
@@ -96,16 +96,17 @@
               a {
                 width: 25%;
                 text-decoration: none;
-                color: #2a2760;
+                color: #fff;
                 font-weight: normal;
                 height: 100%;
                 display: flex;
+                font-weight: 200;
                 align-items: center;
                 transition: all 0.2s ease-out;
 
                 &:hover {
-                  background-color: #eaeaf0;
-                  font-weight: 600;
+                  font-weight: 500;
+                  font-size: 12px;
                 }
               }
             }
@@ -128,32 +129,22 @@
             .products-menu {
               height: 100%;
 
-              &:first-child {
+              &:hover {
                 .menu {
                   visibility: visible;
                   opacity: 1;
+                  display: flex;
                 }
               }
 
               a {
                 text-decoration: none;
-                color: #2a2760;
+                color: #fff;
                 font-weight: normal;
                 height: 100%;
                 display: flex;
                 align-items: center;
-                transition: all 0.2s ease-out;
-
-                &:hover {
-                  background-color: #eaeaf0;
-                  font-weight: 600;
-
-                  + .menu {
-                    visibility: visible;
-                    opacity: 1;
-                    display: flex;
-                  }
-                }
+                transition: all 0.3s ease-out;
               }
 
               .menu {
@@ -181,7 +172,7 @@
                   p {
                     font-size: 14px;
                     margin: 4px 0;
-                    color: #72bcb1;
+                    color: $secondary;
                     font-weight: 500;
                     line-height: 1.2;
                   }
@@ -200,10 +191,91 @@
         .nav-products {
           .products-dropdown {
             padding-left: 0;
+            background-color: $secondary;
+
+            .products-menu {
+              a {
+                &:hover {
+                  background-color: #80c3b9;
+                }
+              }
+            }
 
             .products-menu {
               .menu {
                 padding-left: 16px;
+              }
+            }
+          }
+        }
+
+        .nav-company,
+        .nav-services {
+          .dropdown {
+            background-color: $primary;
+
+            a {
+              &:hover {
+                background-color: #3f3c70;
+              }
+            }
+          }
+        }
+
+        .languages {
+          position: relative;
+
+          &:hover {
+            color: $primary;
+
+            .languages-dropdown {
+              visibility: visible;
+              opacity: 1;
+            }
+          }
+
+          a {
+            &:hover {
+              color: $primary;
+            }
+          }
+
+          img {
+            width: 1.1rem;
+            height: 1.1rem;
+          }
+
+          .selected {
+            cursor: pointer;
+          }
+
+          .languages-dropdown {
+            visibility: hidden;
+            opacity: 0;
+            display: flex;
+            background: #fff;
+            flex-direction: column;
+            position: absolute;
+            width: 220px;
+            right: -58%;
+            top: 100%;
+            transition: all 0.5s ease-out;
+
+            .active {
+              background-color: #eaeaf0;
+            }
+
+            .language {
+              padding: 0.5rem;
+              cursor: pointer;
+              transition: all 0.5s;
+
+              &:hover {
+                background-color: #eaeaf0;
+              }
+
+              a {
+                padding: 0;
               }
             }
           }
@@ -219,14 +291,14 @@
   }
 
   .footer-wrapper {
-    background-color: #2a2760;
+    background-color: $primary;
     color: white;
     bottom: 0;
     z-index: 3;
     margin-top: auto;
-    min-height: 50px;
+    min-height: 4rem;
     user-select: none;
-    padding: 32px 0;
+    padding: 2rem 0;
 
     .container {
       max-width: 1000px;
@@ -238,7 +310,7 @@
       gap: 8px;
 
       p {
-        font-size: 0.9rem;
+        font-size: 0.8rem;
       }
 
       .socials {
@@ -249,21 +321,22 @@
       h3 {
         font-size: 1.2rem;
         padding-bottom: 1rem;
-        border-bottom: 2px solid #72bcb1;
+        border-bottom: 2px solid $secondary;
         width: fit-content;
         font-weight: bold;
       }
 
       a {
-        font-size: 0.9rem;
+        font-size: 0.8rem;
       }
     }
 
     .info {
-      margin-top: 18px;
+      margin-top: 1rem;
+      font-size: 0.8rem;
       display: flex;
       justify-content: space-between;
-      padding-top: 18px;
+      padding-top: 1rem;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
   }
