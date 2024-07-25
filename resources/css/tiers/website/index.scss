@@ -1,6 +1,6 @@
 .route-default-index {
   .container {
-    max-width: 1370px;
+    max-width: 1400px;
   }
 
   .section1 {
@@ -31,8 +31,16 @@
 
           img {
             width: 100%;
-            height: 62vw;
+            height: 140vh;
             object-fit: cover;
+
+            @include xs() {
+              height: 100vh;
+            }
+
+            @include sm() {
+              height: 100vh;
+            }
           }
         }
 
@@ -62,13 +70,44 @@
         width: 37%;
         z-index: 1000;
 
+        @include xs() {
+          width: 75%;
+          top: 50%;
+        }
+
+        @include sm() {
+          width: 75%;
+          top: 50%;
+        }
+
+        @include md() {
+          width: 75%;
+          top: 50%;
+        }
+
         h1 {
-          font-size: 36px;
+          font-size: 2rem;
           font-weight: 600;
+
+          @include xs() {
+            font-size: 1.4rem;
+          }
+
+          @include sm() {
+            font-size: 1.4rem;
+          }
         }
 
         p {
-          font-size: 24px;
+          font-size: 1.5rem;
+
+          @include xs() {
+            font-size: 1rem;
+          }
+
+          @include sm() {
+            font-size: 1rem;
+          }
         }
       }
     }
@@ -79,29 +118,46 @@
     z-index: 100;
 
     .featured-products {
-      margin-top: -90px;
+      margin-top: -5.625rem;
       background: linear-gradient(to bottom, #f7f7ff, #f3f2f2);
       position: relative;
       z-index: 10;
-      border-radius: 24px;
+      border-radius: 1.5rem;
       min-height: 750px;
-      padding: 64px 48px 0;
+      padding: 4rem 3rem 0;
+
+      @include xs() {
+        padding: 2rem 1rem 0;
+        margin-top: -4rem;
+      }
+
+      @include sm() {
+        padding: 2rem 1rem 0;
+        margin-top: -4rem;
+      }
 
       h1 {
         text-align: center;
         font-weight: 600;
-        color: #2a2760;
-        font-size: 38px;
+        color: $primary;
+        font-size: 2.375rem;
+        line-height: 1;
+
+        @include xs() {
+          font-size: 1.5rem;
+        }
+
+        @include sm() {
+          font-size: 1.5rem;
+        }
       }
 
       .products {
         display: flex;
         align-items: end;
-        gap: 24px;
-        margin-top: 60px;
+        margin-top: 3.75rem;
 
         .product {
-          width: 33%;
           text-align: center;
 
           &:nth-child(2) {
@@ -119,32 +175,56 @@
                 height: 14%;
                 width: 40%;
                 top: 0;
-                padding: 4px 4px 2px;
+                padding: 0.25rem 0.25rem 0.125rem;
+
+                @include xs() {
+                  width: 50%;
+                }
+
+                @include sm() {
+                  width: 50%;
+                }
 
                 img {
-                  width: 60px;
+                  width: 3.75rem;
                   height: auto;
                 }
 
                 p {
                   font-weight: 600;
-                  font-size: 12px;
+                  font-size: 0.75rem;
                 }
               }
 
               min-height: 450px;
+
+              @include sm() {
+                min-height: 400px;
+              }
+
+              @include xs() {
+                min-height: 400px;
+              }
             }
           }
 
           .img {
             background-color: #fff;
-            border-radius: 24px;
+            border-radius: 1.5rem;
             overflow: hidden;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
             display: flex;
             align-items: center;
             justify-content: center;
             min-height: 400px;
+
+            @include xs() {
+              min-height: 300px;
+            }
+
+            @include sm() {
+              min-height: 300px;
+            }
 
             img {
               width: 85%;
@@ -154,16 +234,28 @@
           }
 
           h2 {
-            font-weight: 500;
-            margin-top: 20px;
-            font-size: 16px;
+            font-weight: 600;
+            margin-top: 1.25rem;
+            font-size: 1rem;
+
+            @include sm() {
+              margin-bottom: 0;
+            }
+
+            @include xs() {
+              margin-bottom: 0;
+            }
           }
 
           a {
             text-decoration: none;
-            font-size: 12px;
+            font-size: 0.7rem;
             font-weight: 300;
-            color: #2a2760;
+            color: $primary;
+
+            img {
+              color: $primary;
+            }
           }
         }
       }
@@ -176,7 +268,7 @@
     h1 {
       text-align: center;
       font-weight: 600;
-      color: #2a2760;
+      color: $primary;
       font-size: 36px;
       margin-bottom: 48px;
     }
@@ -184,97 +276,151 @@
     .events {
       display: flex;
       align-items: center;
-      gap: 12px;
 
-      .event {
-        border-radius: 24px;
-        overflow: hidden;
-        position: relative;
-        color: white;
-        height: 400px;
-        box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+      .col {
+        .event {
+          border-radius: 24px;
+          overflow: hidden;
+          position: relative;
+          color: white;
+          height: 400px;
 
-        img {
-          transition: all ease-out 0.4s;
-        }
-
-        &:first-child,
-        &:last-child {
-          width: 25%;
-
-          img {
+          .img {
+            overflow: hidden;
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            transform-origin: bottom left;
+          }
 
+          img {
+            transition: all ease-out 0.4s;
+          }
+
+          &:first-child,
+          &:last-child {
             &:hover {
-              scale: 1.1;
+              img {
+                scale: 1.1;
+              }
+            }
+
+            img {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              transform-origin: bottom left;
+            }
+
+            .content {
+              height: 50%;
+              width: 100%;
+              display: flex;
+              flex-direction: column;
+              justify-content: end;
+
+              background: linear-gradient(
+                to bottom,
+                rgba(42, 39, 96, 0) 0%,
+                rgba(42, 39, 96, 1) 100%
+              );
             }
           }
 
           .content {
-            background: linear-gradient(
-              to bottom,
-              rgba(42, 39, 96, 0) 0%,
-              rgba(42, 39, 96, 1) 100%
-            );
+            position: absolute;
+            bottom: 0;
+            padding: 56px 24px 16px;
+
+            h3 {
+              font-size: 18px;
+              font-weight: 500;
+            }
+
+            p {
+              font-size: 12px;
+              font-weight: 200;
+            }
+
+            a {
+              font-size: 11px;
+              font-weight: 200;
+            }
           }
         }
 
         &:nth-child(2) {
-          width: 45%;
-          height: 540px;
-          background: linear-gradient(
-            325deg,
-            rgba(42, 39, 96, 0) 0%,
-            rgba(42, 39, 96, 1) 100%
-          );
-          position: relative;
-
-          img {
-            width: 350px;
-            height: 350px;
-            position: absolute;
-            bottom: 5%;
-            right: 5%;
-            transform-origin: bottom right;
+          .event {
+            height: 540px;
+            background: linear-gradient(
+              325deg,
+              rgba(42, 39, 96, 0) 0%,
+              rgba(42, 39, 96, 1) 100%
+            );
+            position: relative;
 
             &:hover {
-              scale: 1.2;
+              img {
+                scale: 1.2;
+              }
             }
-          }
 
-          .content {
-            position: relative;
-            width: 55%;
-            margin-top: 68px;
-            padding-top: 0;
+            img {
+              width: 350px;
+              height: 350px;
+              position: absolute;
+              bottom: 5%;
+              right: 5%;
+              transform-origin: bottom right;
+              z-index: -1;
 
-            p {
-              margin-top: 32px;
+              @include xs() {
+                height: 280px;
+                width: 280px;
+              }
+
+              @include sm() {
+                height: 280px;
+                width: 280px;
+              }
             }
-          }
-        }
 
-        .content {
-          position: absolute;
-          bottom: 0;
-          padding: 56px 24px 16px;
+            .content {
+              position: relative;
+              width: 40%;
+              margin-top: 4.25rem;
+              padding-top: 0;
+              background: none;
 
-          h3 {
-            font-size: 18px;
-            font-weight: 500;
-          }
+              @include xs() {
+                width: 100%;
+                margin-top: 0;
+              }
 
-          p {
-            font-size: 13px;
-            font-weight: 300;
-          }
+              @include sm() {
+                width: 100%;
+                margin-top: 0;
+              }
 
-          a {
-            font-size: 12px;
-            font-weight: 300;
+              @include md() {
+                width: 50%;
+              }
+
+              @include lg() {
+                width: 50%;
+              }
+
+              h3 {
+                font-weight: 400;
+              }
+
+              p {
+                margin-top: 2rem;
+              }
+
+              a {
+                display: inline-block;
+                margin-top: 1rem;
+              }
+            }
           }
         }
       }
@@ -282,7 +428,15 @@
   }
 
   .section4 {
-    margin-top: 80px;
+    margin-top: 5rem;
+
+    @include sm() {
+      margin-top: 2.5rem;
+    }
+
+    @include xs() {
+      margin-top: 2.5rem;
+    }
 
     .team {
       height: 700px;
@@ -294,90 +448,162 @@
       overflow: hidden;
       position: relative;
 
+      @include sm() {
+        height: 250px;
+        background-size: 100% 100%;
+      }
+
+      @include xs() {
+        height: 250px;
+        background-size: 100% 100%;
+      }
+
       .content {
         background: #fff;
-        border-radius: 20px;
+        border-radius: 1.25rem;
         width: 38%;
-        position: absolute;
-        bottom: 75px;
-        left: 58px;
         display: flex;
         flex-direction: column;
-        gap: 16px;
-        padding: 36px;
+        gap: 1rem;
+        padding: 2.25rem;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        margin-left: 3rem;
+        margin-bottom: 6rem;
+
+        @include xs() {
+          margin-left: 0.5rem;
+          margin-bottom: 1rem;
+          padding: 1rem;
+          width: 75%;
+          gap: 0;
+        }
+
+        @include sm() {
+          margin-left: 0.5rem;
+          margin-bottom: 1rem;
+          padding: 1rem;
+          width: 75%;
+          gap: 0;
+        }
 
         h2 {
-          color: #2a2760;
-          font-size: 34px;
+          color: $primary;
+          font-size: 2.125rem;
           font-weight: 500;
+
+          @include sm() {
+            font-size: 1.125rem;
+          }
+
+          @include xs() {
+            font-size: 1.125rem;
+          }
         }
 
         p {
-          font-weight: 300;
-          font-size: 13px;
+          font-size: 0.8rem;
           color: #000;
+
+          @include sm() {
+            font-size: 0.68rem;
+          }
+
+          @include xs() {
+            font-size: 0.68rem;
+          }
         }
 
         a {
-          color: #2a2760;
-          font-size: 12px;
+          color: $primary;
+          font-size: 0.75rem;
           font-weight: 300;
+
+          @include sm() {
+            font-size: 0.625rem;
+          }
+
+          @include xs() {
+            font-size: 0.625rem;
+          }
         }
       }
     }
   }
 
   .section5 {
-    margin: 58px 0 38px;
+    margin: 3.625rem 0 2.375rem;
+
+    @include sm() {
+      margin: 0 0 2rem;
+    }
+
+    @include xs() {
+      margin: 0 0 2rem;
+    }
 
     .why-us {
-      display: flex;
-      gap: 32px;
+      margin: 0;
 
       .why-choose-us {
-        width: 50%;
         background: linear-gradient(to bottom, #ffffff, #f3f2f2);
-        border-radius: 20px;
-        padding: 68px 48px;
+        border-radius: 1.25rem;
+        padding: 4.25rem 3rem;
         display: flex;
         flex-direction: column;
-        gap: 18px;
+        gap: 1.125rem;
 
         h2 {
-          font-size: 36px;
+          font-size: 2.25rem;
           font-weight: 500;
-          color: #2a2760;
+          color: $primary;
+
+          @include xs() {
+            font-size: 1.8rem;
+          }
+
+          @include sm() {
+            font-size: 1.8rem;
+          }
         }
 
         h3 {
-          margin-top: 18px;
-          font-size: 18px;
-          font-weight: 500;
+          margin-top: 1.125rem;
+          font-size: 1.125rem;
+          font-weight: 600;
+
+          @include xs() {
+            font-size: 1.2rem;
+          }
+
+          @include sm() {
+            font-size: 1.2rem;
+          }
         }
 
         p {
-          font-size: 16px;
+          font-size: 1rem;
+
+          @include xs() {
+            font-size: 0.8rem;
+          }
+
+          @include sm() {
+            font-size: 0.8rem;
+          }
         }
       }
 
       .overview {
-        width: 55%;
-
         .values {
-          gap: 16px;
-
           .value {
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             border-radius: 20px;
             padding: 28px;
-            gap: 18px;
-            width: 48% !important;
             height: 328px;
             background-color: #fff;
-            color: #2a2760;
+            color: $primary;
             box-sizing: border-box;
 
             &:hover {
@@ -401,6 +627,14 @@
               height: 140px;
               margin: 0 auto;
               transition: all 0.5s;
+
+              @include xs() {
+                width: 105px;
+              }
+
+              @include sm() {
+                width: 105px;
+              }
             }
 
             p {
@@ -414,13 +648,13 @@
         }
 
         a {
-          display: block;
+          display: inline-block;
           margin-top: 16px;
-          background-color: #fff;
+          width: 100%;
           text-align: center;
           border-radius: 10px;
           font-size: 13px;
-          padding: 24px 0;
+          padding: 22px 0;
           color: #fff;
           font-weight: 500;
           background-color: #edbc5e;

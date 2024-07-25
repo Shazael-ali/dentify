@@ -12,6 +12,22 @@ import "@scss/tiers/website/website.scss";
 import "@/native";
 
 (() => {
+  const toggleMenu = () => {
+    const menu = document.querySelector(".menu") as HTMLElement;
+    const menuButton = document.querySelector(".menu-icon") as HTMLElement;
+    const closeButton = document.querySelector(".close-icon") as HTMLElement;
+
+    menuButton?.addEventListener("click", (e) => {
+      menu.style.display = "flex";
+      document.body.style.overflowY = "hidden";
+    });
+
+    closeButton.addEventListener("click", () => {
+      menu.style.display = "none";
+      document.body.style.overflowY = "visible";
+    });
+  };
+
   function main() {
     AOS.init({
       disable: false,
@@ -39,6 +55,8 @@ import "@/native";
         disableOnInteraction: false,
       },
     });
+
+    toggleMenu();
   }
 
   document.addEventListener("readystatechange", async (event: any) => {

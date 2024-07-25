@@ -90,6 +90,9 @@ define(['./workbox-17d7f0a1'], (function (workbox) { 'use strict';
     "url": "images/logo2.svg",
     "revision": "f6af2b46d728345f9317f80472205eee"
   }, {
+    "url": "images/menu.svg",
+    "revision": "f07e9e8663b7a0e1d6cd53cc350d053f"
+  }, {
     "url": "manifest.json",
     "revision": "9e00d3d643c8e73256f7fe3919d84c13"
   }], {});

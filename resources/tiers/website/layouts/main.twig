@@ -12,12 +12,18 @@
 	<header class="header-wrapper">
 		<div class="container">
 			<div class="navbar">
-				<div class="col-md-2">
+				<div class="col-md-2 nav-mobile">
 					<a href="{{ "/default/index" | url }}">
 						<img src="images/logo.svg" alt="dentify" class="logo"/>
 					</a>
+					<div class="menu-icon">
+						<img src="images/menu.svg" />					
+					</div>
 				</div>
 				<div class="menu">
+					<div class="close-icon d-lg-none w-100">
+						<button class="btn btn-close float-end"></button>
+					</div>
 					<div class="nav-item nav-company">
 						{{ "Company" | link("")}}
 						<div class="dropdown">
@@ -40,7 +46,7 @@
 										<p class="title">Shape / cad cam burs</p>
 										<a>
 											view products
-											<svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
 											</svg>
 										</a>
@@ -50,7 +56,7 @@
 										<p class="title">Elements / Card cam blanks</p>
 											<a>
 											view products
-											<svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
 											</svg>
 										</a>
@@ -60,7 +66,7 @@
 										<p class="title">D-Scan / Scan spray</p>
 										<a>
 											view products
-											<svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
 											</svg>
 										</a>
@@ -70,7 +76,7 @@
 											<p class="title">Dentiprint / Light cure resin for 3D printer</p>
 											<a>
 											view products
-											<svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
 											</svg>
 										</a>
@@ -226,21 +232,21 @@
 						<img src="images/socials/facebook.svg" />
 					</div>
 				</div>
-				<ul class="footer-section col col-12 col-sm-4 col-md-3">
+				<ul class="footer-section col col-12 col-sm-4 col-md-3 gy-4">
 					<h3>Product</h3>
 					<a>Cad Cam Technology</a>
 					<a>Polishing & Grinding</a>
 					<a>Model Preparation</a>
 					<a>Casting Technique</a>
 				</ul>
-				<ul class="footer-section col col-12 col-sm-4 col-md-3">
+				<ul class="footer-section col col-12 col-sm-4 col-md-3 gy-4">
 					<h3>Dentify</h3>
 					<a>About Us</a>
 					<a>Support</a>
 					<a>FAQ</a>
 					<a>Terms & Conditions</a>
 				</ul>
-				<ul class="footer-section col col-12 col-sm-4 col-md-2">
+				<ul class="footer-section col col-12 col-sm-4 col-md-2 gy-4">
 					<h3>Services</h3>
 					<a>Tips</a>
 					<a>News</a>
@@ -249,8 +255,8 @@
 				</ul>
 			</div>
 			<div class="info">
-				<p>Dentify</p>
-				<p>Copyright © {{ "now" | date('Y') }}. All rights reserved</p>
+				<p class="company">Dentify</p>
+				<p class="date">Copyright © {{ "now" | date('Y') }}. All rights reserved</p>
 			</div>
 		</div>
 	</footer>

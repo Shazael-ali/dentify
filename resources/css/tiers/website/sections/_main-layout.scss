@@ -10,9 +10,21 @@
     z-index: 3;
     min-height: 100px;
 
+    @include xs() {
+      position: relative;
+    }
+
+    @include sm() {
+      position: relative;
+    }
+
+    @include md() {
+      position: relative;
+    }
+
     .navbar {
-      position: sticky;
       display: flex;
+      position: relative;
       align-items: center;
       justify-content: space-between;
       border-radius: 1rem;
@@ -22,15 +34,84 @@
       height: 5.3rem;
       transition: all 0.9s;
 
-      &:has(.nav-item:not(:nth-child(4)):hover) {
+      @include xs() {
+        margin-top: 0;
+        padding: 0;
+        background-color: transparent;
+      }
+
+      @include sm() {
+        margin-top: 0rem;
+        padding: 0;
+        background-color: transparent;
+      }
+
+      @include md() {
+        margin-top: 1rem;
+        padding: 0;
+        background-color: transparent;
+      }
+
+      &:has(.nav-item:not(:nth-child(4), :nth-child(5)):hover) {
         border-bottom-left-radius: 0;
         border-bottom-right-radius: 0;
+      }
+
+      &:has(.nav-item:nth-child(5):hover) {
+        border-bottom-right-radius: 0;
+      }
+
+      .nav-mobile {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        @include xs() {
+          width: 100%;
+        }
+
+        @include sm() {
+          width: 100%;
+        }
+
+        @include md() {
+          width: 100%;
+        }
       }
 
       .logo {
         position: relative;
         display: block;
         height: 4rem;
+
+        @include xs() {
+          height: 3.2rem;
+        }
+
+        @include sm() {
+          height: 3.2rem;
+        }
+      }
+
+      .menu-icon {
+        display: none;
+
+        @include xs() {
+          display: block;
+        }
+
+        @include sm() {
+          display: block;
+        }
+
+        @include md() {
+          display: block;
+        }
+
+        img {
+          width: 2rem;
+          cursor: pointer;
+        }
       }
 
       .menu {
@@ -38,10 +119,64 @@
         align-items: center;
         height: 100%;
 
+        @include xs() {
+          display: none;
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100vh;
+          flex-direction: column;
+          background: #fff;
+          padding: 2rem 1rem;
+          gap: 2rem;
+          z-index: 10000;
+        }
+
+        @include sm() {
+          display: none;
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100vh;
+          flex-direction: column;
+          background: #fff;
+          padding: 1rem;
+          gap: 2rem;
+          z-index: 10000;
+        }
+
+        @include md() {
+          display: none;
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100vh;
+          flex-direction: column;
+          background: #fff;
+          padding: 1rem;
+          gap: 2rem;
+          z-index: 10000;
+        }
+
         .nav-item {
           height: 100%;
           display: flex;
           align-items: center;
+
+          @include xs() {
+            height: auto;
+          }
+
+          @include sm() {
+            height: auto;
+          }
+
+          @include md() {
+            height: auto;
+          }
 
           &:not(:last-child):hover {
             > .dropdown {
@@ -64,9 +199,21 @@
             text-decoration: none;
             color: $primary;
             font-size: 0.8rem;
-            font-weight: 500;
+            font-weight: 600;
             transition: color 0.5s;
             padding: 0 1.5rem;
+
+            @include xs() {
+              font-size: 1rem;
+            }
+
+            @include sm() {
+              font-size: 1rem;
+            }
+
+            @include md() {
+              font-size: 1rem;
+            }
 
             &:hover {
               color: $secondary;
@@ -87,6 +234,18 @@
             top: 100%;
             width: 100%;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+
+            @include xs() {
+              display: none;
+            }
+
+            @include sm() {
+              display: none;
+            }
+
+            @include md() {
+              display: none;
+            }
 
             .menu {
               display: flex;
@@ -137,14 +296,20 @@
                 }
               }
 
-              a {
+              > a {
                 text-decoration: none;
                 color: #fff;
                 font-weight: normal;
                 height: 100%;
                 display: flex;
                 align-items: center;
+                font-weight: 200;
                 transition: all 0.3s ease-out;
+
+                &:hover {
+                  font-weight: 500;
+                  font-size: 12px;
+                }
               }
 
               .menu {
@@ -178,6 +343,7 @@
                   }
 
                   a {
+                    color: $primary;
                     font-size: 12px;
                     padding: 0;
                     font-weight: 350;
@@ -250,6 +416,7 @@
           }
 
           .languages-dropdown {
+            z-index: 0;
             visibility: hidden;
             opacity: 0;
             display: flex;
@@ -301,13 +468,23 @@
     padding: 2rem 0;
 
     .container {
-      max-width: 1000px;
+      max-width: 900px;
     }
 
     .footer-section {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 0.5rem;
+
+      @include xs() {
+        align-items: center;
+        text-align: center;
+      }
+
+      @include sm() {
+        align-items: center;
+        text-align: center;
+      }
 
       p {
         font-size: 0.8rem;
@@ -315,7 +492,15 @@
 
       .socials {
         display: flex;
-        gap: 18px;
+        gap: 1rem;
+
+        @include xs() {
+          justify-content: center;
+        }
+
+        @include sm() {
+          justify-content: center;
+        }
       }
 
       h3 {
@@ -338,6 +523,20 @@
       justify-content: space-between;
       padding-top: 1rem;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+      @include xs() {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      @include sm() {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .company {
+        margin: 0;
+      }
     }
   }
 }
