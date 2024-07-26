@@ -22,7 +22,6 @@ class DefaultController extends Controller
         return $this->render("products.twig");
     }
 
-
     public function actionContent(string | int $id)
     {
         if (is_string($id) && str_starts_with($id, "cms.contents.")) {

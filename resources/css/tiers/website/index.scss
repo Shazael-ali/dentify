@@ -269,8 +269,16 @@
       text-align: center;
       font-weight: 600;
       color: $primary;
-      font-size: 36px;
-      margin-bottom: 48px;
+      font-size: 2.25rem;
+      margin-bottom: 3rem;
+
+      @include xs() {
+        font-size: 1.5rem;
+      }
+
+      @include sm() {
+        font-size: 1.5rem;
+      }
     }
 
     .events {
@@ -279,7 +287,7 @@
 
       .col {
         .event {
-          border-radius: 24px;
+          border-radius: 1.5rem;
           overflow: hidden;
           position: relative;
           color: white;
@@ -328,20 +336,20 @@
           .content {
             position: absolute;
             bottom: 0;
-            padding: 56px 24px 16px;
+            padding: 3.5rem 1.5rem 1rem;
 
             h3 {
-              font-size: 18px;
+              font-size: 1.125rem;
               font-weight: 500;
             }
 
             p {
-              font-size: 12px;
+              font-size: 0.75rem;
               font-weight: 200;
             }
 
             a {
-              font-size: 11px;
+              font-size: 0.6875rem;
               font-weight: 200;
             }
           }
@@ -385,19 +393,20 @@
 
             .content {
               position: relative;
-              width: 40%;
+              width: 35%;
               margin-top: 4.25rem;
+              margin-left: 1rem;
               padding-top: 0;
               background: none;
 
               @include xs() {
                 width: 100%;
-                margin-top: 0;
+                margin: 0;
               }
 
               @include sm() {
                 width: 100%;
-                margin-top: 0;
+                margin: 0;
               }
 
               @include md() {
@@ -599,34 +608,37 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            border-radius: 20px;
-            padding: 28px;
-            height: 328px;
+            border-radius: 1.25rem;
+            padding: 1.75rem;
+            height: 285px;
             background-color: #fff;
             color: $primary;
             box-sizing: border-box;
+            transition: box-shadow 0.5s;
 
             &:hover {
+              box-shadow: 0 6px 20px 0 rgba(0, 0, 0, 0.1);
+
               img {
-                width: 75px;
                 height: 75px;
               }
 
-              p {
-                max-height: 200px;
+              .hidden {
+                height: 65px;
+                visibility: visible;
               }
             }
 
             h3 {
-              font-size: 16px;
-              font-weight: 500;
+              font-size: 0.8rem;
+              font-weight: 600;
             }
 
             img {
-              width: 140px;
-              height: 140px;
+              width: 130px;
+              height: 130px;
               margin: 0 auto;
-              transition: all 0.5s;
+              transition: all 0.4s;
 
               @include xs() {
                 width: 105px;
@@ -637,24 +649,33 @@
               }
             }
 
-            p {
-              font-size: 16px;
+            .description {
+              font-size: 0.8rem;
               font-weight: 300;
-              max-height: 46px;
+              margin-bottom: 0;
+            }
+
+            .hidden {
+              font-size: 0.8rem;
+              font-weight: 300;
+              height: 0;
+              visibility: hidden;
               overflow: hidden;
-              transition: max-height 0.5s ease-in-out;
+              transition: all 0.4s;
+              margin: 0;
+              padding: 0;
             }
           }
         }
 
         a {
           display: inline-block;
-          margin-top: 16px;
+          margin-top: 1rem;
           width: 100%;
           text-align: center;
-          border-radius: 10px;
-          font-size: 13px;
-          padding: 22px 0;
+          border-radius: 0.625rem;
+          font-size: 0.8rem;
+          padding: 1.375rem 0;
           color: #fff;
           font-weight: 500;
           background-color: #edbc5e;

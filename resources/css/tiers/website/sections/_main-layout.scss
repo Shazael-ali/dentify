@@ -41,7 +41,7 @@
       }
 
       @include sm() {
-        margin-top: 0rem;
+        margin-top: 0;
         padding: 0;
         background-color: transparent;
       }
@@ -52,12 +52,12 @@
         background-color: transparent;
       }
 
-      &:has(.nav-item:not(:nth-child(4), :nth-child(5)):hover) {
+      &:has(.nav-item:not(:nth-child(5), :nth-child(6)):hover) {
         border-bottom-left-radius: 0;
         border-bottom-right-radius: 0;
       }
 
-      &:has(.nav-item:nth-child(5):hover) {
+      &:has(.nav-item:nth-child(6):hover) {
         border-bottom-right-radius: 0;
       }
 
@@ -261,11 +261,10 @@
                 display: flex;
                 font-weight: 200;
                 align-items: center;
-                transition: all 0.2s ease-out;
+                transition: all 0.4s ease-in-out;
 
                 &:hover {
-                  font-weight: 500;
-                  font-size: 12px;
+                  font-weight: 600;
                 }
               }
             }
@@ -304,11 +303,11 @@
                 display: flex;
                 align-items: center;
                 font-weight: 200;
-                transition: all 0.3s ease-out;
+                transition: all 0.4s ease-in-out;
 
                 &:hover {
-                  font-weight: 500;
-                  font-size: 12px;
+                  font-weight: 600;
+                  font-size: 13.2px;
                 }
               }
 
@@ -317,10 +316,10 @@
                 display: none;
                 visibility: hidden;
                 opacity: 0;
-                gap: 48px;
+                gap: 3rem;
                 height: fit-content;
                 align-items: center;
-                padding: 12px 0 12px 120px;
+                padding: 0.75rem 0 0.75rem 7.5rem;
                 transition: all 0.5s ease;
                 position: absolute;
                 left: 0;
@@ -335,8 +334,8 @@
                   width: 13%;
 
                   p {
-                    font-size: 14px;
-                    margin: 4px 0;
+                    font-size: 0.875rem;
+                    margin: 0.25rem 0;
                     color: $secondary;
                     font-weight: 500;
                     line-height: 1.2;
@@ -344,7 +343,7 @@
 
                   a {
                     color: $primary;
-                    font-size: 12px;
+                    font-size: 0.75rem;
                     padding: 0;
                     font-weight: 350;
                   }
@@ -369,7 +368,7 @@
 
             .products-menu {
               .menu {
-                padding-left: 16px;
+                padding-left: 1rem;
               }
             }
           }
