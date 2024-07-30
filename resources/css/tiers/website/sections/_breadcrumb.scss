@@ -1,0 +1,24 @@
+.breadcrumb {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  gap: 0.5rem;
+  color: $primary;
+  margin-bottom: 1rem;
+
+  .item {
+    font-size: 1.25rem;
+    font-weight: 500;
+
+    a {
+      text-decoration: none;
+    }
+  }
+
+  .active {
+    font-size: 0.8rem;
+    font-weight: normal;
+  }
+}

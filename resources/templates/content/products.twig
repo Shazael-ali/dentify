@@ -1,0 +1,174 @@
+{{ use('app/widgets/ProductsBanner') }}
+{{ use('app/widgets/Breadcrumb') }}
+
+{{ 
+    products_banner_widget({
+        'title': 'CAD CAM Technology',
+        'description': 'A fine selection of consumables for CAD CAM technology. CAD CAM Blanks in different zircone qualities as well as Wax Blanks and PMMA.',
+    }) 
+}}
+
+{% 
+    set breadcrumbItems = [
+        { label: 'Product', url: '/default/categories?type=products' },
+        { label: category.parent.local.title, url: category.parent.url },
+        { label: category.local.title },
+    ]
+%}
+
+<div class="product-details-page">
+    <section class="details-section">
+        <div class="container">
+            <div class="details">
+                {{ 
+                    breadcrumb_widget({
+                        items: breadcrumbItems
+                    })
+                }}
+                <div class="row gx-4 gy-5">
+                    <div class="col col-12 col-sm-12 col-md-6">
+                        <div class="img">
+                            <img src="images/detail/product-detail.png" alt="product detail image" />
+                        </div>
+                    </div>
+                    <div class="col col-12 col-sm-12 col-md-6">
+                        <div class="content">
+                            <h2 class="title">CAD CAM Bur Type W Select</h2>
+                            <p class="description">The CAD CAM Bur Type W Select is a premium dental bur designed for use in computer-aided design and computer-aided manufacturing (CAD/CAM) systems. Specifically engineered for precision, efficiency, and durability, this bur is an essential tool for dental professionals engaged in restorative and prosthetic dentistry.</p>
+                            <ul>
+                                <li>• Type: "Wieland Select®"</li>
+                                <li>• Type: "Wieland Select®"</li>
+                                <li>• Ø 0,7mm, 1,0mm & 2,5mm</li>
+                                <li>• available as Standard or DIA quality</li>
+                                <li>• Made in Germany</li>
+                            </ul>
+                            <a class="download">
+                                <span>download product</span>
+                                <svg class="icon" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M8.90129 12.9792H5.09796C2.23379 12.9792 1.00879 11.7542 1.00879 8.88999V8.81416C1.00879 6.22416 2.02962 4.97583 4.31629 4.75999C4.54962 4.74249 4.77129 4.91749 4.79462 5.15666C4.81796 5.39583 4.64296 5.61166 4.39796 5.63499C2.56629 5.80416 1.88379 6.66749 1.88379 8.81999V8.89583C1.88379 11.27 2.72379 12.11 5.09796 12.11H8.90129C11.2755 12.11 12.1155 11.27 12.1155 8.89583V8.81999C12.1155 6.65583 11.4213 5.79249 9.55462 5.63499C9.31546 5.61166 9.13462 5.40166 9.15796 5.16249C9.18129 4.92333 9.38546 4.74249 9.63046 4.76583C11.9521 4.96416 12.9905 6.21833 12.9905 8.82583V8.90166C12.9905 11.7542 11.7655 12.9792 8.90129 12.9792Z" fill="#fff"/>
+                                    <path d="M7 9.11783C6.76083 9.11783 6.5625 8.91949 6.5625 8.68033V1.16699C6.5625 0.927826 6.76083 0.729492 7 0.729492C7.23917 0.729492 7.4375 0.927826 7.4375 1.16699V8.68033C7.4375 8.92533 7.23917 9.11783 7 9.11783Z" fill="#fff"/>
+                                    <path d="M6.99958 9.77107C6.88875 9.77107 6.77792 9.73024 6.69042 9.64274L4.73625 7.68857C4.56708 7.5194 4.56708 7.2394 4.73625 7.07023C4.90542 6.90107 5.18542 6.90107 5.35458 7.07023L6.99958 8.71523L8.64458 7.07023C8.81375 6.90107 9.09375 6.90107 9.26292 7.07023C9.43208 7.2394 9.43208 7.5194 9.26292 7.68857L7.30875 9.64274C7.22125 9.73024 7.11042 9.77107 6.99958 9.77107Z" fill="#fff"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="description-section">
+        <div class="container">
+            <div class="description">
+                <div class="header">
+                    <h2 class="section-title">Description</h2>
+                    <div>
+                        <svg width="22" height="4" viewBox="0 0 28 4" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 2C0.5 1.18 1.18 0.499999 2 0.499999L26 0.5C26.82 0.5 27.5 1.18 27.5 2C27.5 2.82 26.82 3.5 26 3.5L2 3.5C1.18 3.5 0.5 2.82 0.5 2Z" fill="#292D32"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col col-12 col-sm-12 col-md-8">
+                        <div class="content">
+                            <h3 class="title">CAD/CAM BUR TYPE W SELECT</h3>
+                            <p>Zircon, PMMA, PEEK</p>
+                            <div class="">
+                                <ul>
+                                    <li>compatible with: „Wieland Select“ ®</li>
+                                    <li>Shaft Ø 3,0mm, Length 40 mm, 2 & 3 blades</li>
+                                </ul>
+                                <div>
+                                    <div>
+                                        <p>3,0 mm</p>
+                                    </div>
+                                    <p>SHAFT</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="details-table">
+                            <table>
+                                <thead>
+                                    <tr class="row1">
+                                        <th colspan="2">Wieland Select, Ø 3,0mm, 40 mm</th>
+                                        <th>PMMA, Wax</th>
+                                        <th colspan="2">Zircon</th>
+                                        <th>CoCr-Ti</th>
+                                    </tr>
+                                    <tr class="row2">
+                                        <th colspan="2">Size</th>
+                                        <th>Uncoated</th>
+                                        <th>AC BLUE coated</th>
+                                        <th>DIA-P coated</th>
+                                        <th>Uncoated</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="2">0,7 mm</td>
+                                        <td>251-340U07</td>
+                                        <td colspan="2">-</td>
+                                        <td>214-335M06</td>
+                                    </tr>
+                                     <tr>
+                                        <td colspan="2">1,0 mm</td>
+                                        <td>251-340U10</td>
+                                        <td>251-340Z10B</td>
+                                        <td>251-340Z10DP</td>
+                                        <td>214-335M10</td>
+                                    </tr>
+                                     <tr>
+                                        <td colspan="2">2,5 mm</td>
+                                        <td>251-340U25</td>
+                                        <td>251-340Z25B</td>
+                                        <td>251-340Z25DP</td>
+                                        <td>214-335M20</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col col-12 col-sm-12 col-md-4">
+                        <div class="img">
+                            <img src="images/detail/desc-detail.png" alt="desc detail image" />
+                        </div>
+                    </div>
+                </div>
+            </div>  
+        </div>
+    </section>
+
+    <section class="similar-products-section">
+        <div class="container">
+            <div class="similar-products">
+                <h2 class="section-title">Similar Products</h2>
+                <div class="row gx-4 gy-5">
+                    <div class="col col-12 col-sm-12 col-md-6 col-lg-4 mx-auto">
+						<div class="product">
+							<div class="img">
+								<img src="images/detail/similar1.png" alt="product image"/>
+							</div>
+                            <h3 class="title">CAD CAM Bur Type Si</h3>
+						</div>
+					</div>
+                    <div class="col col-12 col-sm-12 col-md-6 col-lg-4 mx-auto">
+						<div class="product">
+							<div class="img">
+								<img src="images/detail/similar2.png" alt="product image"/>
+							</div>
+                            <h3 class="title">AD CAM Bur Type ii</h3>
+						</div>
+					</div>
+                    <div class="col col-12 col-sm-12 col-md-6 col-lg-4 mx-auto">
+						<div class="product">
+							<div class="img">
+								<img src="images/detail/similar3.png" alt="product image"/>
+							</div>
+                            <h3 class="title">CAD CAM Bur Type Ro</h3>
+						</div>
+					</div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

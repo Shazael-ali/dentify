@@ -1,0 +1,53 @@
+{{ "Products" | title }}
+{{ seo('products-' ~ language(), this.title, "", [], true) }}
+
+<div class="products-categories-page">
+	<section class="banner-section">
+		<div class="banner">
+			<div class="container">
+				<div class="content">
+					<h1 class="title">With our product selection of dental products</h1>
+					<p class="description">We offer you a full range of Cad Cam blanks in Zirconia, PMMA, and Wax for different systems</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="products-section">
+		<div class="container">
+			<div class="products">
+				<div class="info">
+					<h2 class="title">What we do</h2>
+					<p class="description">
+						Besides the products of the new technology, we also provide a fine variety of classical products
+						for model preparation and casting techniques such as investment, alloy, and stone.
+						Please find out more and have a look through our product range.
+					</p>
+				</div>
+				<div class="products-categories row gx-4 gy-4 gy-lg-5">
+				{% categories type=type limit=50 sort="position" %} 
+					{% for category in categories %}
+					<div class="col col-12 col-sm-12 col-md-6 mx-auto">
+						<div class="product">
+							<div class="img">
+								<img src="{{ category.attrs.image.url }}"/>
+							</div>
+							<div class="details">
+								<h3 class="title">{{ category.local.title }}</h3>
+								<p class="description">{{ category.local.excerpt }}</p>
+								<a href="{{ category.url }}">
+									view product
+									<svg width="6" height="11" viewbox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#72bcb1"/>
+									</svg>
+								</a>
+							</div>
+						</div>
+					</div>
+					{% endfor %}     
+				{% endcategories %}
+				</div>
+			</div>
+		</div>
+	</section>
+</div>

@@ -1,7 +1,12 @@
 @import "@scss/startup";
 
 @layer layout {
-  @import "sections/index";
   @import "sections/main-layout";
+  @import "sections/index";
+  @import "sections/products-categories";
+  @import "sections/products-subcategories";
   @import "sections/products";
+  @import "sections/products-banner";
+  @import "sections/breadcrumb";
+  @import "sections/product-detail";
 }

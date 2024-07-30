@@ -1,0 +1,57 @@
+{% set model = model.toArray([], ['local', 'children']) %}
+{{ use('app/widgets/ProductsBanner') }}
+{{ use('app/widgets/Breadcrumb') }}
+
+{{ products_banner_widget({
+    'title': model.local.title,
+    'description': 'A fine selection of consumables for CAD CAM technology. CAD CAM Blanks in different zircone qualities as well as Wax Blanks and PMMA.',
+}) }}
+
+{% set breadcrumbItems = [
+    { label: 'Product', url: '/default/categories?type=products' },
+    { label: model.local.title }
+] %}
+
+<div class="product-subcategories-page">
+    <section class="subcategories-section">
+        <div class="container">
+            <div class="subcategories">
+                {{ breadcrumb_widget({ 'items': breadcrumbItems }) }}
+                <div class="row categories gx-5 gy-5">
+                {% categories type="products" sort="position" limit="50" parent=model.id %} 
+                    {% for cat in categories %}
+                    {% category cat.id %} 
+                        {% set c = category.toArray([], ['local']) %}
+                        <div class="col col-12 col-sm-12 col-md-6">
+                            <a href="{{ ("/default/contents?type=products&cid=" ~ c.id) | url }}">
+                                <div class="category">
+                                    <div class="img">
+                                        <img src="{{ c.attrs.image.url }}" alt="{{ c.local.title }}" />
+                                    </div>
+                                    <h2 class="title">{{ c.local.title }}</h2>
+                                </div>
+                            </a>
+                        </div>
+                    {% endcategory %}
+                    {% endfor %}
+                {% endcategories %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="overview-section">
+        <div class="overview">
+            <div class="container">
+                <div class="content">
+                    <h3>{{ model.local.title }}</h3>
+                    <p>
+                        Revolutionizes design and manufacturing by integrating Computer-Aided Design (CAD) with Computer-Aided Manufacturing (CAM).
+                        This technology enables precise design, analysis, and modification of products on a computer, which are then seamlessly transformed into manufacturing instructions for automated production.
+                        CAD/CAM enhances efficiency, accuracy, and flexibility in creating complex parts and assemblies across various industries, including automotive, aerospace, and dental.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

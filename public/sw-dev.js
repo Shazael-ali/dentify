@@ -84,11 +84,14 @@ define(['./workbox-17d7f0a1'], (function (workbox) { 'use strict';
     "url": "images/arrow.svg",
     "revision": "e20824dd525cf7e79967e94b4549fab0"
   }, {
-    "url": "images/logo.svg",
+    "url": "images/logo-footer.svg",
+    "revision": "f6af2b46d728345f9317f80472205eee"
+  }, {
+    "url": "images/logo-h.svg",
     "revision": "425f25194460ad1fe05ed919852eba8c"
   }, {
-    "url": "images/logo2.svg",
-    "revision": "f6af2b46d728345f9317f80472205eee"
+    "url": "images/logo.svg",
+    "revision": "425f25194460ad1fe05ed919852eba8c"
   }, {
     "url": "images/menu.svg",
     "revision": "f07e9e8663b7a0e1d6cd53cc350d053f"

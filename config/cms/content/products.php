@@ -4,6 +4,6 @@ use app\lib\cms\ContentType;
 
 $setting = new ContentType();
 
-$setting->col1()->field("phone")->label("Phone Number")->type("phone")->defaultValue(null)->prop("defaultCountry", "SA")->prop("defaultCallingCode", "966");
+$setting->col1()->field("image")->label("Product Image")->type("image")->prop("accept", ["image/png", "image/jpg", "image/jpeg"])->prop("aspect-ratio", 4 / 3);
 
 return $setting();
