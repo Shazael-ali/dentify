@@ -9,7 +9,7 @@
 
           .category {
             .img {
-              height: 400px;
+              height: 460px;
               display: flex;
               justify-content: center;
               align-items: center;
@@ -20,15 +20,15 @@
 
               img {
                 object-fit: contain;
-                height: 80%;
+                height: 75%;
                 width: 100%;
               }
             }
 
             .title {
               margin-top: 1.5rem;
-              font-size: 1.1rem;
-              font-weight: bold;
+              font-size: 1.2rem;
+              font-weight: 500;
               color: $primary;
               text-align: center;
             }
