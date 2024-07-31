@@ -81,6 +81,12 @@ define(['./workbox-17d7f0a1'], (function (workbox) { 'use strict';
    * See https://goo.gl/S9QRab
    */
   workbox.precacheAndRoute([{
+    "url": "images/arrow-down.svg",
+    "revision": "fbbc336c52152c570b5b07301828180d"
+  }, {
+    "url": "images/arrow-up.svg",
+    "revision": "bf4aa356774b2437b1efdf32c37449f3"
+  }, {
     "url": "images/arrow.svg",
     "revision": "e20824dd525cf7e79967e94b4549fab0"
   }, {

@@ -11,8 +11,9 @@
 {% 
     set breadcrumbItems = [
         { label: 'Product', url: '/default/categories?type=products' },
-        { label: category.parent.local.title, url: category.parent.url },
-        { label: category.local.title },
+        { label: model.categories[0].local.title, url: model.categories[0].url },
+        { label: model.categories[1].local.title, url: model.categories[1].url },
+        { label: model.local.title },
     ]
 %}
 
@@ -73,16 +74,16 @@
                         <div class="content">
                             <h3 class="title">CAD/CAM BUR TYPE W SELECT</h3>
                             <p>Zircon, PMMA, PEEK</p>
-                            <div class="">
+                            <div class="details-content">
                                 <ul>
                                     <li>compatible with: „Wieland Select“ ®</li>
                                     <li>Shaft Ø 3,0mm, Length 40 mm, 2 & 3 blades</li>
                                 </ul>
-                                <div>
-                                    <div>
-                                        <p>3,0 mm</p>
+                                <div class="item">
+                                    <div class="circle">
+                                        <p class="value">3,0<br>mm</p>
                                     </div>
-                                    <p>SHAFT</p>
+                                    <p class="label">SHAFT</p>
                                 </div>
                             </div>
                         </div>
@@ -93,14 +94,14 @@
                                         <th colspan="2">Wieland Select, Ø 3,0mm, 40 mm</th>
                                         <th>PMMA, Wax</th>
                                         <th colspan="2">Zircon</th>
-                                        <th>CoCr-Ti</th>
+                                        <th colspan="2">CoCr-Ti</th>
                                     </tr>
                                     <tr class="row2">
                                         <th colspan="2">Size</th>
                                         <th>Uncoated</th>
                                         <th>AC BLUE coated</th>
                                         <th>DIA-P coated</th>
-                                        <th>Uncoated</th>
+                                        <th colspan="2">Uncoated</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -108,29 +109,35 @@
                                         <td colspan="2">0,7 mm</td>
                                         <td>251-340U07</td>
                                         <td colspan="2">-</td>
-                                        <td>214-335M06</td>
+                                        <td colspan="2">214-335M06</td>
                                     </tr>
                                      <tr>
                                         <td colspan="2">1,0 mm</td>
                                         <td>251-340U10</td>
                                         <td>251-340Z10B</td>
                                         <td>251-340Z10DP</td>
-                                        <td>214-335M10</td>
+                                        <td colspan="2">214-335M10</td>
                                     </tr>
                                      <tr>
                                         <td colspan="2">2,5 mm</td>
                                         <td>251-340U25</td>
                                         <td>251-340Z25B</td>
                                         <td>251-340Z25DP</td>
-                                        <td>214-335M20</td>
+                                        <td colspan="2">214-335M20</td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
                     </div>
-                    <div class="col col-12 col-sm-12 col-md-4">
-                        <div class="img">
-                            <img src="images/detail/desc-detail.png" alt="desc detail image" />
+                    <div class="col col-12 col-sm-12 col-md-4 d-flex align-items-end">
+                        <div class="img-container">
+                            <div class="img">
+                                <img src="images/detail/desc-detail.png" alt="desc detail image" />
+                            </div>
+                            <div class="height-indicator">
+                                <div class="indicator"></div>
+                                <p class="label">40<br>mm</p>
+                            </div>
                         </div>
                     </div>
                 </div>
