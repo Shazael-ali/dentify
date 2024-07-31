@@ -162,7 +162,7 @@
       .products {
         display: flex;
         align-items: end;
-        margin-top: 3.75rem;
+        margin-top: 2.2rem;
 
         .product {
           text-align: center;
@@ -547,7 +547,7 @@
   }
 
   .section5 {
-    margin: 3.625rem 0 2.375rem;
+    margin: 2rem 0 2.375rem;
 
     @include sm() {
       margin: 0 0 2rem;

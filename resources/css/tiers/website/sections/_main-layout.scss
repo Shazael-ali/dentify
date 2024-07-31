@@ -276,10 +276,10 @@
 
           .products-dropdown {
             background-color: #fff;
-            height: 60px;
+            height: 3.75rem;
             display: flex;
             align-items: center;
-            padding-left: 120px;
+            padding-left: 7.5rem;
             opacity: 0;
             visibility: hidden;
             transition: all 0.8s ease;
@@ -308,6 +308,7 @@
                 align-items: center;
                 font-weight: 200;
                 transition: all 0.4s ease-in-out;
+                font-size: 13px;
 
                 &:hover {
                   font-weight: 600;
@@ -335,14 +336,14 @@
                   display: flex;
                   align-items: start;
                   flex-direction: column;
-                  width: 13%;
 
                   p {
-                    font-size: 0.875rem;
+                    font-size: 0.8rem;
                     margin: 0.25rem 0;
                     color: $secondary;
                     font-weight: 500;
                     line-height: 1.2;
+                    width: 65%;
                   }
 
                   a {
@@ -350,6 +351,10 @@
                     font-size: 0.75rem;
                     padding: 0;
                     font-weight: 350;
+
+                    &:hover {
+                      background: none;
+                    }
                   }
                 }
               }
