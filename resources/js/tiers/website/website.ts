@@ -10,6 +10,11 @@
 
 import "@scss/tiers/website/website.scss";
 import "@/native";
+import AOS from "aos";
+import "aos/dist/aos.css";
+import Swiper from "swiper";
+import { Pagination, Autoplay, EffectFade } from "swiper/modules";
+import "swiper/swiper-bundle.css";
 
 (() => {
   const toggleMenu = () => {
@@ -45,8 +50,10 @@ import "@/native";
     new Swiper(".swiper", {
       loop: true,
       effect: "fade",
+      modules: [Pagination, Autoplay, EffectFade],
       pagination: {
         el: ".swiper-pagination",
+        clickable: true,
       },
       slidesPerView: 1,
       speed: 1000,

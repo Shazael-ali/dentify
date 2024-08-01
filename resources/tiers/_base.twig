@@ -13,8 +13,6 @@
 			<link rel="preconnect" href="https://fonts.googleapis.com">
 			<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 			<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-			<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-			<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
 			<title>{{ html.encode(this.title) }}
 				|
@@ -22,12 +20,6 @@
 			{{ html.csrfMetaTags | raw }}
 			<script>{{ initJavascriptData(tier()) }}</script>
 			{{ void(this.head) }}
-			<link
-			rel="stylesheet"
-			href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-			/>
-
-			<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 		</head>
 		{% block body %}
 			<body class="{{ isGuest() ? 'is-guest' : 'is-auth' }} route-{{ route() | replace({'/':'-'}) }} {{ this.blocks['bodyClass'] is defined ? this.blocks['bodyClass']: '' }} {{ this.blocks['layoutClass'] is defined ? this.blocks['layoutClass']: '' }}" {{ this.blocks['bodyData'] is defined ? this.blocks['bodyData']: '' }} style="{{ this.blocks['bodyStyle'] is defined ? this.blocks['bodyStyle']: '' }}">
