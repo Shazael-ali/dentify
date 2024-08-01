@@ -12,7 +12,7 @@
     set breadcrumbItems = [
         { label: 'Product', url: '/default/categories?type=products' },
         { label: model.categories[0].local.title, url: model.categories[0].url },
-        { label: model.categories[1].local.title, url: model.categories[1].url },
+        { label: model.categories[1].local.title, url: '/default/contents?type=products&cid=' ~ model.categories[1].id },
         { label: model.local.title },
     ]
 %}
