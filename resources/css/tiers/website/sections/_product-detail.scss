@@ -76,11 +76,25 @@
 
         .icon {
           cursor: pointer;
+
+          .shape {
+            .plus {
+            }
+
+            .minus {
+              width: 25px;
+              background: #000;
+              height: 4px;
+              border-radius: 6px;
+            }
+          }
         }
       }
 
       .content {
-        margin-top: 2.8rem;
+        margin-top: 1.5rem;
+        overflow: hidden;
+        transition: height 0.5s ease-in-out;
 
         .col {
           .content {
@@ -300,10 +314,42 @@
 
         .icon {
           cursor: pointer;
+
+          .shape {
+            // position: relative;
+            // width: 25px;
+            // height: 25px;
+
+            .horizontal,
+            .vertical {
+              // position: absolute;
+              // background-color: #292d32;
+              // transition: all 0.4s;
+            }
+
+            .horizontal {
+              width: 25px;
+              height: 3px;
+              background: #000;
+              border-radius: 1rem;
+              transform: translateY(3px);
+            }
+
+            .vertical {
+              transition: all 0.5s ease-in-out;
+              width: 25px;
+              height: 3px;
+              background: #000;
+              border-radius: 1rem;
+            }
+          }
         }
       }
 
       .content {
+        overflow: hidden;
+        transition: height 0.5s ease-in-out;
+
         .composition {
           color: $primary;
           margin-top: 2.75rem;
@@ -637,6 +683,8 @@
 
       .content {
         margin-top: 2.6rem;
+        overflow: hidden;
+        transition: height 0.5s ease-in-out;
 
         .content-details {
           width: 50%;

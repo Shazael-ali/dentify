@@ -35,21 +35,20 @@ import "swiper/swiper-bundle.css";
 
   const toggleDetails = () => {
     const collapseIcon = document.querySelector(".header .icon");
-    const iconElt = document.querySelector(
-      ".header .icon img"
-    ) as HTMLImageElement;
-    console.log(iconElt);
+    const vertical = document.querySelector(".shape .vertical") as HTMLElement;
+
     const content = document.querySelector(
       ".description .content"
     ) as HTMLElement;
 
+    content.style.height = content.scrollHeight + "px";
     collapseIcon?.addEventListener("click", (e: any) => {
-      if (content.style.display === "none") {
-        content.style.display = "block";
-        iconElt.src = "images/hide.svg";
+      if (content.style.height === "0px") {
+        content.style.height = content.scrollHeight + "px";
+        vertical.style.rotate = "0deg";
       } else {
-        content.style.display = "none";
-        iconElt.src = "images/show.svg";
+        content.style.height = "0px";
+        vertical.style.rotate = "90deg";
       }
     });
   };
