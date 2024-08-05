@@ -33,6 +33,27 @@ import "swiper/swiper-bundle.css";
     });
   };
 
+  const toggleDetails = () => {
+    const collapseIcon = document.querySelector(".header .icon");
+    const iconElt = document.querySelector(
+      ".header .icon img"
+    ) as HTMLImageElement;
+    console.log(iconElt);
+    const content = document.querySelector(
+      ".description .content"
+    ) as HTMLElement;
+
+    collapseIcon?.addEventListener("click", (e: any) => {
+      if (content.style.display === "none") {
+        content.style.display = "block";
+        iconElt.src = "images/hide.svg";
+      } else {
+        content.style.display = "none";
+        iconElt.src = "images/show.svg";
+      }
+    });
+  };
+
   function main() {
     AOS.init({
       disable: false,
@@ -64,6 +85,7 @@ import "swiper/swiper-bundle.css";
     });
 
     toggleMenu();
+    toggleDetails();
   }
 
   document.addEventListener("readystatechange", async (event: any) => {

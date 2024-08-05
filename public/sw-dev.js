@@ -90,6 +90,9 @@ define(['./workbox-17d7f0a1'], (function (workbox) { 'use strict';
     "url": "images/arrow.svg",
     "revision": "e20824dd525cf7e79967e94b4549fab0"
   }, {
+    "url": "images/hide.svg",
+    "revision": "6383e40d8c117b3f30a4f9863ded9b4e"
+  }, {
     "url": "images/logo-footer.svg",
     "revision": "f6af2b46d728345f9317f80472205eee"
   }, {
@@ -101,6 +104,9 @@ define(['./workbox-17d7f0a1'], (function (workbox) { 'use strict';
   }, {
     "url": "images/menu.svg",
     "revision": "f07e9e8663b7a0e1d6cd53cc350d053f"
+  }, {
+    "url": "images/show.svg",
+    "revision": "9e98036eba156e0c79da188d892d9bdf"
   }, {
     "url": "manifest.json",
     "revision": "9e00d3d643c8e73256f7fe3919d84c13"
