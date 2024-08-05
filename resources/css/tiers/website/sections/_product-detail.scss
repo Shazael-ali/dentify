@@ -368,9 +368,24 @@
     .specs {
       margin-top: 3rem;
       display: flex;
+      flex-direction: column;
+      gap: 4rem;
+
+      .spec4,
+      .spec5 {
+        tbody {
+          tr {
+            &:nth-child(3) {
+              border-bottom: 3px solid $secondary;
+            }
+          }
+        }
+      }
 
       table {
         width: 92%;
+        box-shadow: 0 9px 18px rgba($color: #000000, $alpha: 0.03);
+        border-radius: 0.5rem;
 
         thead {
           width: 100%;
@@ -401,21 +416,25 @@
                   border-bottom-left-radius: 0.5rem;
                 }
 
-                &:last-child {
-                  border-bottom-right-radius: 0.5rem;
+                &:empty {
+                  border-bottom: 1px solid #d1d1d1;
                 }
+              }
+
+              td[rowspan] {
+                border-bottom-right-radius: 0.5rem;
               }
             }
 
             &:nth-child(8) {
-              border-bottom: 4px solid $secondary;
+              border-bottom: 3px solid $secondary;
             }
 
             td {
               padding: 0.5rem 1rem;
               font-weight: 500;
               font-size: 1.1rem;
-              border-bottom: 2px solid $secondary;
+              border-bottom: 1px solid $secondary;
 
               &:nth-child(3) {
                 border-right: 1px solid #d1d1d1;
@@ -425,22 +444,27 @@
                 border-left: 1px solid #d1d1d1;
               }
 
-              &:last-child {
+              &:last-child[rowspan] {
                 border-right: 1px solid #d1d1d1;
+                border-bottom: 1px solid #d1d1d1;
+              }
+
+              &:empty {
+                border-bottom: none;
               }
             }
           }
         }
       }
 
-      .height-indicator {
-        height: 100px;
+      .height-indicator1 {
+        height: 300px;
+        margin: 0.5rem 0;
         display: flex;
         align-items: center;
         justify-content: center;
 
         .indicator {
-          height: 100%;
           width: 2px;
           height: 100%;
           background: $secondary;
@@ -480,6 +504,108 @@
           text-align: center;
           font-size: 0.8rem;
           font-weight: 600;
+        }
+      }
+
+      .height-indicator2 {
+        height: 140px;
+        margin: 0.5rem 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .indicator {
+          width: 2px;
+          height: 100%;
+          background: $secondary;
+          position: relative;
+
+          &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 25%;
+            transform: translate(-9.5px, -10px);
+            width: 20px;
+            height: 20px;
+            background-image: url("#{$imagesPath}/arrow-up.svg");
+            background-repeat: no-repeat;
+            background-size: contain;
+          }
+
+          &::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            transform: translate(-9.5px, 10px);
+            width: 20px;
+            height: 20px;
+            background-image: url("#{$imagesPath}/arrow-down.svg");
+            background-repeat: no-repeat;
+            background-size: contain;
+          }
+        }
+
+        .label {
+          color: $secondary;
+          margin-left: 1rem;
+          line-height: 1;
+          text-align: center;
+          font-size: 0.8rem;
+          font-weight: 600;
+          width: 25%;
+        }
+      }
+
+      .height-indicator3 {
+        height: 90px;
+        margin: 0.5rem 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .indicator {
+          width: 2px;
+          height: 100%;
+          background: $secondary;
+          position: relative;
+
+          &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 25%;
+            transform: translate(-9.5px, -10px);
+            width: 20px;
+            height: 20px;
+            background-image: url("#{$imagesPath}/arrow-up.svg");
+            background-repeat: no-repeat;
+            background-size: contain;
+          }
+
+          &::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            transform: translate(-9.5px, 10px);
+            width: 20px;
+            height: 20px;
+            background-image: url("#{$imagesPath}/arrow-down.svg");
+            background-repeat: no-repeat;
+            background-size: contain;
+          }
+        }
+
+        .label {
+          color: $secondary;
+          margin-left: 1rem;
+          line-height: 1;
+          text-align: center;
+          font-size: 0.8rem;
+          font-weight: 600;
+          width: 25%;
         }
       }
     }
