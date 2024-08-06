@@ -36,7 +36,6 @@ import "swiper/swiper-bundle.css";
   const toggleDetails = () => {
     const collapseIcon = document.querySelector(".header .icon");
     const vertical = document.querySelector(".shape .vertical") as HTMLElement;
-
     const content = document.querySelector(
       ".description .content"
     ) as HTMLElement;
@@ -48,7 +47,7 @@ import "swiper/swiper-bundle.css";
         vertical.style.rotate = "0deg";
       } else {
         content.style.height = "0px";
-        vertical.style.rotate = "90deg";
+        vertical.style.rotate = "-90deg";
       }
     });
   };
@@ -85,6 +84,13 @@ import "swiper/swiper-bundle.css";
 
     toggleMenu();
     toggleDetails();
+
+    const btn = document.querySelectorAll("button.download");
+    btn.forEach((elt) =>
+      elt.addEventListener("click", (e) => {
+        console.log("test");
+      })
+    );
   }
 
   document.addEventListener("readystatechange", async (event: any) => {
