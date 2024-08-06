@@ -76,27 +76,35 @@
 
         .icon {
           cursor: pointer;
+          margin-top: 0.8rem;
 
           .shape {
-            .plus {
+            .horizontal {
+              width: 25px;
+              height: 3px;
+              background: #000;
+              border-radius: 1rem;
+              transform: translateY(3px);
             }
 
-            .minus {
+            .vertical {
+              transition: all 0.5s ease-in-out;
               width: 25px;
+              height: 3px;
               background: #000;
-              height: 4px;
-              border-radius: 6px;
+              border-radius: 1rem;
             }
           }
         }
       }
 
       .content {
-        margin-top: 1.5rem;
         overflow: hidden;
         transition: height 0.5s ease-in-out;
 
         .col {
+          margin-top: 1.5rem;
+
           .content {
             .title {
               font-size: 1.5rem;
@@ -314,19 +322,9 @@
 
         .icon {
           cursor: pointer;
+          margin-top: 0.8rem;
 
           .shape {
-            // position: relative;
-            // width: 25px;
-            // height: 25px;
-
-            .horizontal,
-            .vertical {
-              // position: absolute;
-              // background-color: #292d32;
-              // transition: all 0.4s;
-            }
-
             .horizontal {
               width: 25px;
               height: 3px;
@@ -678,15 +676,34 @@
 
         .icon {
           cursor: pointer;
+          margin-top: 0.8rem;
+
+          .shape {
+            .horizontal {
+              width: 25px;
+              height: 3px;
+              background: #000;
+              border-radius: 1rem;
+              transform: translateY(3px);
+            }
+
+            .vertical {
+              transition: all 0.5s ease-in-out;
+              width: 25px;
+              height: 3px;
+              background: #000;
+              border-radius: 1rem;
+            }
+          }
         }
       }
 
       .content {
-        margin-top: 2.6rem;
         overflow: hidden;
         transition: height 0.5s ease-in-out;
 
         .content-details {
+          margin-top: 2.6rem;
           width: 50%;
 
           &:last-child {
