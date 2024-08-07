@@ -21,6 +21,11 @@ class CategoryType
         return $this->_location->at("settings");
     }
 
+    public function repeater(string $property): FieldCollection | null
+    {
+        return $this->_location->at("repeater_$property");
+    }
+
     public function toArray(): array
     {
         return [
