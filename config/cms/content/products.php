@@ -4,10 +4,17 @@ use app\lib\cms\ContentType;
 
 $setting = new ContentType();
 
+$setting->local()->field("details")->label("Details")->type("text")->prop("rows", 12);
+
 $setting->col1()->field("image")->label("Product Image")->type("image")->prop("accept", ["image/png", "image/jpg", "image/jpeg"])->prop("aspect-ratio", 4 / 3);
+$setting->col1()->field("detailsType")->label("Product Detail Type")->type("select")->prop("options", [
+    ["value" => "template1", "label" => "Template1"],
+    ["value" => "template2", "label" => "Template2"],
+    ["value" => "template3", "label" => "Template3"],
+]);
 
 $content = $setting->repeater("files");
-$setting->col1()->field("files")->label("Product Files")->type("repeater")->defaultValue([])->prop("layout", [
+$setting->col2()->field("files")->label("Product Files")->type("repeater")->defaultValue([])->prop("layout", [
     [
         $content->field('file')->label('File')->type('file')->prop("accept", ["application/pdf"])->toArray(),
     ],

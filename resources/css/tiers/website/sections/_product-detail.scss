@@ -35,6 +35,15 @@
             list-style-type: none;
             font-size: 1.1rem;
             font-weight: 300;
+
+            li {
+              &::before {
+                content: "•";
+                color: $primary;
+                display: inline-block;
+                width: 1em;
+              }
+            }
           }
 
           .download {
@@ -47,9 +56,46 @@
             text-decoration: none;
             background-color: $secondary;
             border-radius: 0.25rem;
+            border: none;
 
             .icon {
               margin-left: 0.5rem;
+            }
+          }
+
+          .files {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: start;
+            width: 50%;
+            height: 0px;
+            margin-top: 0.75rem;
+            border-radius: 0.5rem;
+            background: #fff;
+            transition: height 0.4s ease-in;
+            overflow: hidden;
+
+            .file {
+              display: flex;
+              justify-content: space-between;
+              width: 100%;
+
+              p {
+                margin-bottom: 0.5rem;
+                text-align: left;
+                line-height: 1.2;
+
+                &:last-child {
+                  margin: 0;
+                }
+              }
+
+              a {
+                svg {
+                  vertical-align: text-bottom;
+                }
+              }
             }
           }
         }
@@ -849,29 +895,33 @@
 
       .row {
         .product {
-          .img {
-            height: 400px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 0.625rem;
-            background: #fff;
-            border-radius: 1.5rem;
-            padding: 1.25rem;
+          a {
+            text-decoration: none;
 
-            img {
-              object-fit: contain;
-              height: 80%;
-              width: 100%;
+            .img {
+              height: 400px;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              margin-bottom: 0.625rem;
+              background: #fff;
+              border-radius: 1.5rem;
+              padding: 1.25rem;
+
+              img {
+                object-fit: contain;
+                height: 80%;
+                width: 100%;
+              }
             }
-          }
 
-          .title {
-            margin-top: 1.8rem;
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: $primary;
-            text-align: center;
+            .title {
+              margin-top: 1.8rem;
+              font-size: 1.1rem;
+              font-weight: 600;
+              color: $primary;
+              text-align: center;
+            }
           }
         }
       }

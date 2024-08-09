@@ -1,4 +1,5 @@
-<?php 
+<?php
+
 use app\lib\TwigFilter;
 
 TwigFilter::assign(\app\twig\filters\Vue::class);
@@ -22,6 +23,7 @@ TwigFilter::assign(\app\twig\filters\Letters::class);
 TwigFilter::assign(\app\twig\filters\Setting::class);
 TwigFilter::assign(\app\twig\filters\Ref::class);
 TwigFilter::assign(\app\twig\filters\Nl2Br::class);
+TwigFilter::assign(\app\twig\filters\Nl2Li::class);
 TwigFilter::assign(\app\twig\filters\Language::class);
 TwigFilter::assign(\app\twig\filters\Cookies::class);
 TwigFilter::assign(\app\twig\filters\At::class);

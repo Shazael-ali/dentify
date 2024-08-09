@@ -16,6 +16,7 @@ import Warning from "@editorjs/warning";
 import Alert from "editorjs-alert";
 import { metadata } from "@/lib/metadata";
 import Author from "@/modules/editor/plugins/author/author";
+import Product from "@/modules/editor/plugins/product-details1/product";
 
 const colors = [
   "#F44336",
@@ -375,5 +376,8 @@ export default {
   Author: {
     class: Author,
     inlineToolbar: true,
+  },
+  Product: {
+    class: Product,
   },
 };

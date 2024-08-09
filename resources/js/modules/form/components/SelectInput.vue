@@ -54,7 +54,7 @@ const optionsList = computed(() => {
           v-for="item in optionsList"
           :key="item.value"
           :value="item.value"
-          :selected="item.value === field.value"
+          :selected="item.value == field.value"
         >
           {{ item.label }}
         </option>

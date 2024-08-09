@@ -30,9 +30,9 @@
       }
 
       .content {
-        width: 62%;
-        margin-top: 2rem;
-        margin-left: 40%;
+        width: 55%;
+        margin-top: 1.7rem;
+        margin-left: 42%;
 
         @include xs() {
           width: 90%;
@@ -165,6 +165,74 @@
           object-fit: cover;
         }
       }
+
+      .tabs {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        justify-content: center;
+        margin-right: 1.6rem;
+
+        .tab {
+          display: flex;
+          border-bottom: 1px solid $primary;
+          cursor: pointer;
+          text-decoration: none;
+          color: inherit;
+          width: 88%;
+          padding: 2rem 0 2rem 1rem;
+          justify-content: space-between;
+          color: $primary;
+          font-weight: 500;
+
+          &:first-child {
+            border-top: 1px solid $primary;
+          }
+
+          &.active {
+            color: $secondary;
+          }
+
+          .title {
+            margin: 0;
+            font-size: 1.6rem;
+          }
+        }
+      }
+
+      .contents {
+        display: flex;
+        align-items: center;
+        margin-top: 4rem;
+        position: relative;
+
+        .tab-content {
+          opacity: 0;
+          visibility: hidden;
+          transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          pointer-events: none;
+          color: $primary;
+
+          &.active {
+            opacity: 1;
+            visibility: visible;
+            height: auto;
+          }
+
+          .title {
+            font-weight: 500;
+            font-size: 1.5rem;
+          }
+
+          .description {
+            line-height: 2;
+          }
+        }
+      }
     }
   }
 
@@ -174,17 +242,16 @@
     .partnership {
       background-image: url("#{$imagesPath}/company/whyus/whyus-bg.png");
       background-size: 100% 100%;
-      height: 700px;
-      min-height: 700px;
+      height: 720px;
+      min-height: 720px;
       border-radius: 1.5rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-top: 1rem;
 
       .content {
         width: 86%;
-        height: 60%;
+        height: 64%;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -195,6 +262,7 @@
         border-radius: 1.5rem;
         color: $primary;
         position: relative;
+        margin-top: 4rem;
 
         .icon {
           width: 150px;
@@ -212,6 +280,7 @@
           svg {
             width: 55px;
             height: 55px;
+            margin-bottom: 0.75rem;
           }
         }
 
@@ -222,7 +291,7 @@
         }
 
         .description {
-          width: 86%;
+          width: 85%;
           margin: 0 auto;
           font-weight: 500;
           font-size: 1.2rem;

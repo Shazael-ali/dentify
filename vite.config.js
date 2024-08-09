@@ -85,7 +85,7 @@ export default defineConfig(async (args) => {
         },
       },
       target: "modules",
-      manifest: '__meta.json',
+      manifest: "__meta.json",
       minify: "esbuild",
       outDir: `${resolve(__dirname, `./public/${directoryName}/${tier}`)}`,
       assetsDir: `${resolve(__dirname, `./public/${directoryName}/assets`)}`,
@@ -98,7 +98,7 @@ export default defineConfig(async (args) => {
           quietDeps: true,
           sourceMap: true,
           sourceMapIncludeSources: true,
-        }
+        },
       },
     },
     plugins: [
@@ -111,8 +111,8 @@ export default defineConfig(async (args) => {
       vue({
         template: {
           compilerOptions: {
-            isCustomElement: (tag) => tag.startsWith('web-')
-          }
+            isCustomElement: (tag) => tag.startsWith("web-"),
+          },
         },
         script: {
           propsDestructure: true,

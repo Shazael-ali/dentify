@@ -36,13 +36,10 @@ const add = (data: DataList = {}) => {
       fields.push(field);
     });
   });
-  const model: any = Attrs.generate(
-    fields,
-    data
-  );
+  const model: any = Attrs.generate(fields, data);
   model.events.afterUpdate.listen(() => {
     update();
-  })
+  });
   models.push(model);
   update();
   u.value++;
@@ -110,7 +107,7 @@ onMounted(() => {
                 </Button>
               </template>
               <template v-else>
-                <Button color="success" @click="add">
+                <Button color="success" @click="add()">
                   <Icon :path="mdiPlusThick" />
                 </Button>
               </template>
