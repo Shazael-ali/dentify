@@ -4,6 +4,7 @@ import { onUnmounted } from "vue";
 import { ProductModel } from "./product-model";
 import RepeaterInput from "@/modules/form/components/RepeaterInput.vue";
 import StringInput from "@/modules/form/components/StringInput.vue";
+import ImageInput from "@/modules/upload/components/form/ImageInput.vue";
 
 type Props = {
   data?: any;
@@ -28,8 +29,25 @@ onUnmounted(() => {
 
 <template>
   <div v-if="model" class="row py-4 m-3 border">
-    <StringInput :field="model.title" @keydown.enter.stop />
     <div>
+      <StringInput :field="model.types" />
+    </div>
+    <div class="mt-4">
+      <RepeaterInput
+        :field="model.specs"
+        :layout="[
+          [
+            {
+              name: 'value',
+              label: 'Value',
+              type: 'string',
+              attributes: { placeholder: 'Value', required: true },
+            },
+          ],
+        ]"
+      />
+    </div>
+    <div class="mt-4">
       <RepeaterInput
         :field="model.headers"
         :layout="[
@@ -103,6 +121,15 @@ onUnmounted(() => {
           ],
         ]"
       />
+    </div>
+    <div class="mt-4">
+      <ImageInput :field="model.image" :accept="['image/png', 'image/jpeg']" />
+    </div>
+    <div class="mt-4">
+      <StringInput :field="model.diameter" />
+    </div>
+    <div class="mt-4">
+      <StringInput :field="model.height" />
     </div>
   </div>
 </template>

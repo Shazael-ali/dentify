@@ -10,44 +10,45 @@
                     </div> 
                 </div>
             </div>
+
+            {% set productDetails = model.local.blocks.blocks[1].data %}
             <div class="content">
                 <div class="row">
                     <div class="col col-12 col-sm-12 col-md-8">
                         <div class="content">
                             <h3 class="title">{{ model.local.title }}</h3>
-                            <p>{{ model.local.blocks.blocks[0].data.text }}</p>
+                            <p>{{ productDetails.types }}</p>
                             <div class="details-content">
                                 <ul>
-                                    {% for elt in model.local.blocks.blocks[1].data.items %}
-                                        <li>{{ elt.content }}</li>
+                                    {% for spec in productDetails.specs %}
+                                        <li>{{ spec.value }}</li>
                                     {% endfor %}
                                 </ul>
                                 <div class="item">
                                     <div class="circle">
-                                        <p class="value">3,0<br>mm</p>
+                                        <p class="value">{{ productDetails.diameter | number_format(1, ',', '') }}<br>mm</p>
                                     </div>
                                     <p class="label">SHAFT</p>
                                 </div>
                             </div>
                         </div>
 
-                        {% set tableData =  model.local.blocks.blocks[2].data %}
                         <div class="details-table">
                             <table>
                                 <thead>
                                     <tr class="row1">
-                                        {% for header in tableData.headers %}
+                                        {% for header in productDetails.headers %}
                                             <th colspan="{{ header.cols }}">{{ header.title }}</th>
                                         {% endfor %}
                                     </tr>
                                     <tr class="row2">
-                                        {% for header in tableData.subHeaders %}
+                                        {% for header in productDetails.subHeaders %}
                                             <th colspan="{{ header.cols }}">{{ header.title }}</th>
                                         {% endfor %}
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {% for row in tableData.rows %}
+                                    {% for row in productDetails.rows %}
                                     <tr>
                                         {% for cols in row %}
                                             {% for col in cols %}
@@ -65,11 +66,11 @@
                     <div class="col col-12 col-sm-12 col-md-4 d-flex align-items-end">
                         <div class="img-container">
                             <div class="img">
-                                <img src="images/detail/desc-details.png" alt="desc detail image" />
+                                <img src="{{ productDetails.image.url }}" alt="{{ model.local.title }}" />
                             </div>
                             <div class="height-indicator">
                                 <div class="indicator"></div>
-                                <p class="label">40<br>mm</p>
+                                <p class="label">{{ productDetails.height }}<br>mm</p>
                             </div>
                         </div>
                     </div>

@@ -17,6 +17,8 @@ import Alert from "editorjs-alert";
 import { metadata } from "@/lib/metadata";
 import Author from "@/modules/editor/plugins/author/author";
 import Product from "@/modules/editor/plugins/product-details1/product";
+import Product2 from "@/modules/editor/plugins/product-details2/product";
+import Product3 from "@/modules/editor/plugins/product-details3/product";
 
 const colors = [
   "#F44336",
@@ -379,5 +381,11 @@ export default {
   },
   Product: {
     class: Product,
+  },
+  Product2: {
+    class: Product2,
+  },
+  Product3: {
+    class: Product3,
   },
 };

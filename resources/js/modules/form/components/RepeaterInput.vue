@@ -2,7 +2,7 @@
 import { Field } from "../lib/field";
 import { GroupSlots } from "./base/FieldWrapper.vue";
 import FieldWrapper from "@/modules/form/components/base/FieldWrapper.vue";
-import { ref, onMounted } from "vue";
+import { ref, onMounted, nextTick } from "vue";
 import Button from "@/modules/bootstrap/components/Button.vue";
 import Icon from "@/components/Icon.vue";
 import { mdiClose, mdiPlusThick } from "@mdi/js";

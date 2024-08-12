@@ -11,7 +11,7 @@ $setting->col1()->field("detailsType")->label("Product Detail Type")->type("sele
     ["value" => "template1", "label" => "Template1"],
     ["value" => "template2", "label" => "Template2"],
     ["value" => "template3", "label" => "Template3"],
-]);
+])->defaultValue("template1");
 
 $content = $setting->repeater("files");
 $setting->col2()->field("files")->label("Product Files")->type("repeater")->defaultValue([])->prop("layout", [
