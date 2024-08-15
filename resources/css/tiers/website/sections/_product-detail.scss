@@ -463,15 +463,8 @@
       flex-direction: column;
       gap: 4rem;
 
-      .spec4,
-      .spec5 {
-        tbody {
-          tr {
-            &:nth-child(3) {
-              border-bottom: 3px solid $secondary;
-            }
-          }
-        }
+      .separator {
+        border-bottom: 3px solid $secondary;
       }
 
       table {
@@ -501,8 +494,10 @@
         tbody {
           tr {
             &:last-child {
+              border-bottom: 1px solid #d1d1d1 !important;
+
               td {
-                border-bottom: 1px solid #d1d1d1;
+                border-bottom: 1px solid #d1d1d1 !important;
 
                 &:first-child {
                   border-bottom-left-radius: 0.5rem;
@@ -516,10 +511,6 @@
               td[rowspan] {
                 border-bottom-right-radius: 0.5rem;
               }
-            }
-
-            &:nth-child(8) {
-              border-bottom: 3px solid $secondary;
             }
 
             td {
@@ -549,8 +540,8 @@
         }
       }
 
-      .height-indicator1 {
-        height: 300px;
+      .height-indicator {
+        // height: 300px;
         margin: 0.5rem 0;
         display: flex;
         align-items: center;
@@ -596,108 +587,6 @@
           text-align: center;
           font-size: 0.8rem;
           font-weight: 600;
-        }
-      }
-
-      .height-indicator2 {
-        height: 140px;
-        margin: 0.5rem 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        .indicator {
-          width: 2px;
-          height: 100%;
-          background: $secondary;
-          position: relative;
-
-          &::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 25%;
-            transform: translate(-9.5px, -10px);
-            width: 20px;
-            height: 20px;
-            background-image: url("#{$imagesPath}/arrow-up.svg");
-            background-repeat: no-repeat;
-            background-size: contain;
-          }
-
-          &::after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 25%;
-            transform: translate(-9.5px, 10px);
-            width: 20px;
-            height: 20px;
-            background-image: url("#{$imagesPath}/arrow-down.svg");
-            background-repeat: no-repeat;
-            background-size: contain;
-          }
-        }
-
-        .label {
-          color: $secondary;
-          margin-left: 1rem;
-          line-height: 1;
-          text-align: center;
-          font-size: 0.8rem;
-          font-weight: 600;
-          width: 25%;
-        }
-      }
-
-      .height-indicator3 {
-        height: 90px;
-        margin: 0.5rem 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        .indicator {
-          width: 2px;
-          height: 100%;
-          background: $secondary;
-          position: relative;
-
-          &::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 25%;
-            transform: translate(-9.5px, -10px);
-            width: 20px;
-            height: 20px;
-            background-image: url("#{$imagesPath}/arrow-up.svg");
-            background-repeat: no-repeat;
-            background-size: contain;
-          }
-
-          &::after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 25%;
-            transform: translate(-9.5px, 10px);
-            width: 20px;
-            height: 20px;
-            background-image: url("#{$imagesPath}/arrow-down.svg");
-            background-repeat: no-repeat;
-            background-size: contain;
-          }
-        }
-
-        .label {
-          color: $secondary;
-          margin-left: 1rem;
-          line-height: 1;
-          text-align: center;
-          font-size: 0.8rem;
-          font-weight: 600;
-          width: 25%;
         }
       }
     }

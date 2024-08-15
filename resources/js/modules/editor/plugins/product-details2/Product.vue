@@ -76,28 +76,58 @@ onUnmounted(() => {
     </div>
     <div class="mt-4">
       <RepeaterInput
-        :field="model.rows"
+        :field="model.tables"
         :layout="[
           [
             {
-              name: 'row',
-              label: 'Row',
+              name: 'blocks',
+              label: 'Blocks',
               type: 'repeater',
-              attributes: { placeholder: 'Row', required: true },
               props: {
                 layout: [
                   [
                     {
-                      name: 'title',
-                      label: 'Title',
+                      name: 'height',
+                      label: 'Height',
                       type: 'string',
-                      attributes: { placeholder: 'Title', required: true },
                     },
                     {
-                      name: 'cols',
-                      label: 'Cols',
-                      type: 'string',
-                      attributes: { placeholder: 'Cols', required: true },
+                      name: 'block',
+                      label: 'Block',
+                      type: 'repeater',
+                      props: {
+                        layout: [
+                          [
+                            {
+                              name: 'rows',
+                              label: 'Rows',
+                              type: 'repeater',
+                              props: {
+                                layout: [
+                                  [
+                                    {
+                                      name: 'columnTitle',
+                                      label: 'Column Title',
+                                      type: 'string',
+                                      attributes: {
+                                        placeholder: 'Column Title',
+                                      },
+                                    },
+                                    {
+                                      name: 'columns',
+                                      label: 'Columns',
+                                      type: 'string',
+                                      attributes: {
+                                        placeholder: 'Columns',
+                                      },
+                                    },
+                                  ],
+                                ],
+                              },
+                            },
+                          ],
+                        ],
+                      },
                     },
                   ],
                 ],

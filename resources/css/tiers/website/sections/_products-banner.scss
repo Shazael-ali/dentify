@@ -1,19 +1,11 @@
 .banner-section {
-  margin-top: -200px;
+  margin-top: -120px;
 
   .products-banner {
     display: flex;
     align-items: center;
     color: #fff;
-    height: 120vh;
-    background: linear-gradient(
-        to right,
-        rgba(42, 39, 96, 0.7) 0%,
-        rgba(42, 39, 96, 0.3) 100%
-      ),
-      url("#{$imagesPath}/subcategories/banner.png") no-repeat;
-    background-size: cover;
-    background-position: center center;
+    height: 110vh;
 
     @include xs() {
       background-size: auto;

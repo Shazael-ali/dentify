@@ -5,7 +5,7 @@ import { AuthorModel } from "./author-model";
 import TextInput from "@/modules/form/components/TextInput.vue";
 import ImageInput from "@/modules/upload/components/form/ImageInput.vue";
 import EditableInput from "@/modules/form/components/EditableInput.vue";
-import { keypress } from '../../../../lib/helper/html';
+import { keypress } from "../../../../lib/helper/html";
 
 type Props = {
   data?: any;

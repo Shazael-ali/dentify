@@ -4,7 +4,8 @@
 
 {{ products_banner_widget({
     title: model.local.title,
-    description: 'A fine selection of consumables for CAD CAM technology. CAD CAM Blanks in different zircone qualities as well as Wax Blanks and PMMA.',
+    description: model.local.attrs.bannerDesc,
+    image: model.attrs.bannerImage.url
 }) }}
 
 {% set breadcrumbItems = [
@@ -65,15 +66,11 @@
     </section>
 
     <section class="overview-section">
-        <div class="overview">
+        <div class="overview" style="background: url('{{ model.attrs.overviewImage.url }}'); background-repeat: no-repeat; background-size: 100% 100%;">
             <div class="container">
                 <div class="content">
                     <h2 class="title">{{ model.local.title }}</h2>
-                    <p class="description">
-                        Revolutionizes design and manufacturing by integrating Computer-Aided Design (CAD) with Computer-Aided Manufacturing (CAM).
-                        This technology enables precise design, analysis, and modification of products on a computer, which are then seamlessly transformed into manufacturing instructions for automated production.
-                        CAD/CAM enhances efficiency, accuracy, and flexibility in creating complex parts and assemblies across various industries, including automotive, aerospace, and dental.
-                    </p>
+                    <p class="description">{{ model.local.attrs.overviewDesc }}</p>
                 </div>
             </div>
         </div>

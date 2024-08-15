@@ -7,7 +7,8 @@
     {{ 
         products_banner_widget({
             title: category.parent.local.title,
-            description: 'A fine selection of consumables for CAD CAM technology. CAD CAM Blanks in different zircone qualities as well as Wax Blanks and PMMA.',
+            description: category.parent.local.bannerDesc,
+            image: category.parent.attrs.bannerImage.url
         }) 
     }}
     
@@ -29,7 +30,7 @@
                 })
             }}
             <div class="row products gx-4 gy-5">
-                {% contents type="products" sort="position" limit=100 category=get('cid') %}
+                {% contents type="products" sort="position,id" limit=100 category=get('cid') %}
                     {% for product in contents %}
                         <div class="col col-12 col-sm-12 col-md-6 col-lg-4">
                             <div class="product">

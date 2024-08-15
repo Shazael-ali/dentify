@@ -1,10 +1,12 @@
 {{ use('app/widgets/ProductsBanner') }}
 {{ use('app/widgets/Breadcrumb') }}
 
+{% set mainCategory = model.categories[0] %}
 {{ 
     products_banner_widget({
-        title: 'CAD CAM Technology',
-        description: 'A fine selection of consumables for CAD CAM technology. CAD CAM Blanks in different zircone qualities as well as Wax Blanks and PMMA.',
+        title: mainCategory.local.title,
+        description: mainCategory.local.bannerDesc,
+        image: mainCategory.attrs.bannerImage.url,
     }) 
 }}
 
@@ -101,19 +103,19 @@
 </div>
 
 <script>
-const btn = document.querySelectorAll("button.download");
-btn.forEach((elt) =>
-    elt.addEventListener("click", (e) => {
-    const files = elt.nextElementSibling;
-    if (files) {
-        if (files.style.height === "0px" || !files.style.height) {
-            files.style.height = "auto";
-            files.style.padding = "0.5rem";
-        } else {
-            files.style.height = "0px";
-            files.style.padding = "0px";
+    const btn = document.querySelectorAll("button.download");
+    btn.forEach((elt) =>
+        elt.addEventListener("click", (e) => {
+        const files = elt.nextElementSibling;
+        if (files) {
+            if (files.style.height === "0px" || !files.style.height) {
+                files.style.height = "auto";
+                files.style.padding = "0.5rem";
+            } else {
+                files.style.height = "0px";
+                files.style.padding = "0px";
+            }
         }
-    }
-    })
-);
+        })
+    );
 </script>

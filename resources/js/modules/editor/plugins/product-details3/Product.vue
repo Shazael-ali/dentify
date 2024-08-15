@@ -5,6 +5,7 @@ import { ProductModel } from "./product-model";
 import RepeaterInput from "@/modules/form/components/RepeaterInput.vue";
 import StringInput from "@/modules/form/components/StringInput.vue";
 import ImageInput from "@/modules/upload/components/form/ImageInput.vue";
+import TextInput from "@/modules/form/components/TextInput.vue";
 
 type Props = {
   data?: any;
@@ -30,9 +31,6 @@ onUnmounted(() => {
 <template>
   <div v-if="model" class="row py-4 m-3 border">
     <div>
-      <StringInput :field="model.types" />
-    </div>
-    <div class="mt-4">
       <RepeaterInput
         :field="model.specs"
         :layout="[
@@ -41,28 +39,28 @@ onUnmounted(() => {
               name: 'value',
               label: 'Value',
               type: 'string',
-              attributes: { placeholder: 'Value', required: true },
+              attributes: { placeholder: 'Value' },
             },
           ],
         ]"
       />
     </div>
     <div class="mt-4">
+      <StringInput :field="model.subTitle1" />
+    </div>
+    <div class="mt-4">
+      <TextInput :field="model.description1" />
+    </div>
+    <div class="mt-4">
       <RepeaterInput
-        :field="model.headers"
+        :field="model.details"
         :layout="[
           [
             {
               name: 'title',
               label: 'Title',
               type: 'string',
-              attributes: { placeholder: 'Title', required: true },
-            },
-            {
-              name: 'cols',
-              label: 'Cols',
-              type: 'string',
-              attributes: { placeholder: 'Cols', required: true },
+              attributes: { placeholder: 'Title' },
             },
           ],
         ]"
@@ -70,49 +68,109 @@ onUnmounted(() => {
     </div>
     <div class="mt-4">
       <RepeaterInput
-        :field="model.subHeaders"
+        :field="model.tables"
         :layout="[
           [
             {
-              name: 'title',
-              label: 'Title',
-              type: 'string',
-              attributes: { placeholder: 'Title', required: true },
-            },
-            {
-              name: 'cols',
-              label: 'Cols',
-              type: 'string',
-              attributes: { placeholder: 'Cols', required: true },
-            },
-          ],
-        ]"
-      />
-    </div>
-    <div class="mt-4">
-      <RepeaterInput
-        :field="model.rows"
-        :layout="[
-          [
-            {
-              name: 'row',
-              label: 'Row',
+              name: 'table',
+              label: 'Table',
               type: 'repeater',
-              attributes: { placeholder: 'Row', required: true },
               props: {
+                sameRow: false,
                 layout: [
                   [
                     {
-                      name: 'title',
-                      label: 'Title',
-                      type: 'string',
-                      attributes: { placeholder: 'Title', required: true },
+                      name: 'supHeaders',
+                      label: 'Sup Headers',
+                      type: 'repeater',
+                      props: {
+                        layout: [
+                          [
+                            {
+                              name: 'image',
+                              label: 'Image',
+                              type: 'image',
+                              props: {
+                                accept: ['image/png', 'image/jpeg'],
+                              },
+                            },
+                          ],
+                        ],
+                      },
                     },
                     {
-                      name: 'cols',
-                      label: 'Cols',
-                      type: 'string',
-                      attributes: { placeholder: 'Cols', required: true },
+                      name: 'headers',
+                      label: 'Headers',
+                      type: 'repeater',
+                      props: {
+                        layout: [
+                          [
+                            {
+                              name: 'title',
+                              label: 'Title',
+                              type: 'string',
+                            },
+                            {
+                              name: 'cols',
+                              label: 'Columns',
+                              type: 'string',
+                            },
+                          ],
+                        ],
+                      },
+                    },
+                    {
+                      name: 'subHeaders',
+                      label: 'Sub Headers',
+                      type: 'repeater',
+                      props: {
+                        layout: [
+                          [
+                            {
+                              name: 'title',
+                              label: 'Title',
+                              type: 'string',
+                            },
+                            {
+                              name: 'cols',
+                              label: 'Columns',
+                              type: 'string',
+                            },
+                          ],
+                        ],
+                      },
+                    },
+                    {
+                      name: 'rows',
+                      label: 'Rows',
+                      type: 'repeater',
+                      props: {
+                        layout: [
+                          [
+                            {
+                              name: 'row',
+                              label: 'Row',
+                              type: 'repeater',
+                              props: {
+                                layout: [
+                                  [
+                                    {
+                                      name: 'title',
+                                      label: 'Title',
+                                      type: 'string',
+                                    },
+                                    {
+                                      name: 'cols',
+                                      label: 'Columns',
+                                      type: 'string',
+                                    },
+                                  ],
+                                ],
+                              },
+                            },
+                          ],
+                        ],
+                      },
                     },
                   ],
                 ],
@@ -123,13 +181,10 @@ onUnmounted(() => {
       />
     </div>
     <div class="mt-4">
-      <ImageInput :field="model.image" :accept="['image/png', 'image/jpeg']" />
+      <StringInput :field="model.subTitle2" />
     </div>
     <div class="mt-4">
-      <StringInput :field="model.diameter" />
-    </div>
-    <div class="mt-4">
-      <StringInput :field="model.height" />
+      <TextInput :field="model.description2" />
     </div>
   </div>
 </template>

@@ -9,14 +9,6 @@
       align-items: center;
       color: #fff;
       height: 120vh;
-      background: linear-gradient(
-          to right,
-          rgba(42, 39, 96, 0.7) 0%,
-          rgba(42, 39, 96, 0.3) 100%
-        ),
-        url("#{$imagesPath}/products/banner.png") no-repeat;
-      background-size: cover;
-      background-position: center center;
 
       @include xs() {
         height: 100vh;

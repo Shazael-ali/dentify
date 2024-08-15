@@ -11,8 +11,7 @@ class Json extends TwigFilter
     public function __construct(
         public $content,
         public bool $pretty = false
-    ) {
-    }
+    ) {}
 
     public static function name(): string
     {
@@ -21,6 +20,6 @@ class Json extends TwigFilter
 
     public function execute()
     {
-        return BaseJson::encode($this->content, $this->pretty && JSON_PRETTY_PRINT);
+        return BaseJson::encode($this->content, $this->pretty ? JSON_PRETTY_PRINT : 320);
     }
 }

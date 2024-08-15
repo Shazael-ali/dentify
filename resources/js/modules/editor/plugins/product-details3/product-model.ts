@@ -3,12 +3,52 @@ import { Model } from "@/modules/form/lib/model";
 import { RequiredRule } from "@/modules/form/rules/required";
 
 export class ProductModel extends Model {
-  get types(): Field {
-    return this.field("types", "Types", this.initData?.types ?? "");
+  get subTitle1(): Field {
+    return this.field(
+      "subTitle1",
+      "SubTitle 1",
+      this.initData?.subTitle1 ?? ""
+    );
   }
 
-  get specs(): Field {
-    return this.field("specs", "Specs", this.initData?.specs ?? "");
+  get subTitle2(): Field {
+    return this.field(
+      "subTitle2",
+      "SubTitle 2",
+      this.initData?.subTitle2 ?? ""
+    );
+  }
+
+  get description1(): Field {
+    return this.field(
+      "description1",
+      "Description 1",
+      this.initData?.description1 ?? ""
+    );
+  }
+
+  get description2(): Field {
+    return this.field(
+      "description2",
+      "Description 2",
+      this.initData?.description2 ?? ""
+    );
+  }
+
+  get details(): Field {
+    return this.field("details", "Details", this.initData?.details ?? "");
+  }
+
+  get tables(): Field {
+    return this.field("tables", "Tables", this.initData?.tables ?? "");
+  }
+
+  get supHeaders(): Field {
+    return this.field(
+      "supHeaders",
+      "Sup Headers",
+      this.initData?.supHeaders ?? ""
+    );
   }
 
   get headers(): Field {
@@ -27,30 +67,19 @@ export class ProductModel extends Model {
     return this.field("rows", "Rows", this.initData?.rows ?? "");
   }
 
-  get image(): Field {
-    return this.field("image", "Image", this.initData?.image ?? null);
-  }
-
-  get height(): Field {
-    return this.field("height", "Height", this.initData?.height ?? "");
-  }
-
-  get diameter(): Field {
-    return this.field("diameter", "Diameter", this.initData?.diameter ?? "");
-  }
-
   get rules(): any[] {
     return [
       [
         [
-          this.types,
+          this.subTitle1,
+          this.subTitle2,
+          this.description1,
+          this.description2,
           this.headers,
           this.subHeaders,
+          this.subHeaders,
           this.rows,
-          this.image,
-          this.height,
-          this.diameter,
-          this.specs,
+          this.details,
         ],
         RequiredRule,
       ],

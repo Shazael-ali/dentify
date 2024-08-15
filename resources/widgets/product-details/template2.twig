@@ -28,123 +28,42 @@
                     </ul>
                 </div>
                 <div class="specs">
+                    {% for table in productDetails.tables %}
                     <table class="spec1">
                         <thead>
                             <tr>
-                                <th colspan="12">Standard Monolayer Ø 98,5mm</th>
+                                <th colspan="12">{{ productDetails.headers[0].title }}</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>A1</td>
-                                <td>16mm</td>
-                                <td>Item Nr.: 313-100116</td>
-                                <td>A1</td>
-                                <td>20mm</td>
-                                <td>Item Nr.: 313-100120</td>
-                                <td rowspan="8">
-                                    <div class="height-indicator1">
-                                        <div class="indicator"></div>
-                                        <p class="label">98,5<br>mm</p>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>A2</td>
-                                <td>16mm</td>
-                                <td>Item Nr.: 313-100216</td>
-                                <td>A1</td>
-                                <td>20mm</td>
-                                <td>Item Nr.: 313-100220</td>
-                            </tr>
-                            <tr>
-                                <td>A3</td>
-                                <td>16mm</td>
-                                <td>Item Nr.: 313-100316</td>
-                                <td>A1</td>
-                                <td>20mm</td>
-                                <td>Item Nr.: 313-100320</td>
-                            </tr>
-                            <tr>
-                                <td>A3,5</td>
-                                <td>16mm</td>
-                                <td>Item Nr.: 313-100416</td>
-                                <td>A1</td>
-                                <td>20mm</td>
-                                <td>Item Nr.: 313-100420</td>
-                            </tr>
-                            <tr>
-                                <td>B1</td>
-                                <td>16mm</td>
-                                <td>Item Nr.: 313-100516</td>
-                                <td>A1</td>
-                                <td>20mm</td>
-                                <td>Item Nr.: 313-100520</td>
-                            </tr>
-                            <tr>
-                                <td>B2</td>
-                                <td>16mm</td>
-                                <td>Item Nr.: 313-100616</td>
-                                <td>A1</td>
-                                <td>20mm</td>
-                                <td>Item Nr.: 313-100620</td>
-                            </tr>
-                            <tr>
-                                <td>C3</td>
-                                <td>16mm</td>
-                                <td>Item Nr.: 313-100716</td>
-                                <td>A1</td>
-                                <td>20mm</td>
-                                <td>Item Nr.: 313-100720</td>
-                            </tr>
-                            <tr>
-                                <td>Bleach</td>
-                                <td>16mm</td>
-                                <td>Item Nr.: 313-100116</td>
-                                <td>A1</td>
-                                <td>20mm</td>
-                                <td>Item Nr.: 313-100625</td>
-                            </tr>
-                            <tr>
-                                <td>A1</td>
-                                <td>25mm</td>
-                                <td>Item Nr.: 313-100116</td>
-                                <td>A1</td>
-                                <td>20mm</td>
-                                <td>Item Nr.: 313-100725</td>
-                                <td rowspan="4">
-                                    <div class="height-indicator2">
-                                        <div class="indicator"></div>
-                                        <p class="label">16,20,25<br>mm</p>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>A2</td>
-                                <td>25mm</td>
-                                <td>Item Nr.: 313-101225</td>
-                                <td>A1</td>
-                                <td>20mm</td>
-                                <td>Item Nr.: 313-100120</td>
-                            </tr>
-                            <tr>
-                                <td>A3</td>
-                                <td>25mm</td>
-                                <td>Item Nr.: 313-100116</td>
-                                <td>A1</td>
-                                <td>20mm</td>
-                                <td>Item Nr.: 313-100120</td>
-                            </tr>
-                            <tr>
-                                <td>A3,5</td>
-                                <td>25mm</td>
-                                <td>Item Nr.: 313-100116</td>
-                                <td>A1</td>
-                                <td>20mm</td>
-                                <td>Item Nr.: 313-100120</td>
-                            </tr>
+                            {% for blocks in table.blocks %}
+                                {% for blk in blocks %}
+                                    {% for rows in blk %}
+                                        {% set idx = loop.index %}
+                                        {% for row in rows %}
+                                            <tr class="{{ idx == blk|length ? "separator": ""}}">
+                                            {% for col in row %}
+                                                {% if idx == 1 and loop.last %}
+                                                    <td>{{ col.columnTitle }}</td>
+                                                    <td rowspan="{{ blk|length }}">
+                                                        <div class="height-indicator" style="height: calc({{ blk|length * 25 }}px);">
+                                                            <div class="indicator"></div>
+                                                            <p class="label">{{ blocks.height }}<br>mm</p>
+                                                        </div>
+                                                    </td>
+                                                {% else %}
+                                                    <td>{{ col.columnTitle }}</td>
+                                                {% endif %}
+                                            {% endfor %}
+                                            </tr>
+                                        {% endfor %}
+                                    {% endfor %}
+                                {% endfor %}
+                            {% endfor %}
                         </tbody>
                     </table>
+                    {% endfor %}
+                    {# </table>
                         <table class="spec2">
                         <thead>
                             <tr>
@@ -261,6 +180,7 @@
                                 <td>Item Nr.: 313-100120</td>
                             </tr>
                         </tbody>
+                    
                     </table>
                         <table class="spec3">
                         <thead>
@@ -438,7 +358,7 @@
                                 <td></td>
                             </tr>
                         </tbody>
-                    </table>
+                    </table> #}
                 </div>
             </div>
         </div>  

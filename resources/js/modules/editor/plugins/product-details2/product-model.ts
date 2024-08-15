@@ -12,19 +12,11 @@ export class ProductModel extends Model {
   }
 
   get headers(): Field {
-    return this.field("headers", "Headers", this.initData?.header ?? "");
+    return this.field("headers", "Headers", this.initData?.headers ?? "");
   }
 
-  get subHeaders(): Field {
-    return this.field(
-      "subHeaders",
-      "Sub Headers",
-      this.initData?.subHeader ?? ""
-    );
-  }
-
-  get rows(): Field {
-    return this.field("rows", "Rows", this.initData?.rows ?? "");
+  get tables(): Field {
+    return this.field("tables", "Tables", this.initData?.tables ?? "");
   }
 
   get technicalData(): Field {
@@ -38,13 +30,7 @@ export class ProductModel extends Model {
   get rules(): any[] {
     return [
       [
-        [
-          this.composition,
-          this.technicalData,
-          this.headers,
-          this.subHeaders,
-          this.rows,
-        ],
+        [this.composition, this.technicalData, this.headers, this.tables],
         RequiredRule,
       ],
     ];

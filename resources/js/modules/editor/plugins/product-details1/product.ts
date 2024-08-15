@@ -20,7 +20,7 @@ export default class product {
 
   render() {
     const container: HTMLElement = document.createElement("div");
-    container.classList.add("product");
+    container.classList.add("productt");
     const app: App<Element> = createApp(Product, { data: this.data });
     this.appInstance = app.mount(container);
     return container;
