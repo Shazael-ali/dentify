@@ -22,12 +22,5 @@ return [
             "id" => "cms.contents.default.chairman-letter",
         ],
     ],
-    [
-        "route" => "/default/content",
-        "pattern" => "our-vision",
-        "defaults" => [
-            "id" => "cms.contents.default.our-vision",
-        ]
-    ],
     'contents/<id:.+>' => '/default/content',
 ];

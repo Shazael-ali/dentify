@@ -62,13 +62,16 @@ onUnmounted(() => {
               name: 'title',
               label: 'Title',
               type: 'string',
-              attributes: { placeholder: 'Title', required: true },
+              attributes: { placeholder: 'Title' },
             },
             {
               name: 'cols',
               label: 'Cols',
               type: 'string',
-              attributes: { placeholder: 'Cols', required: true },
+              attributes: { placeholder: 'Cols' },
+              props: {
+                field: model.cols,
+              },
             },
           ],
         ]"
@@ -119,6 +122,9 @@ onUnmounted(() => {
                                       type: 'string',
                                       attributes: {
                                         placeholder: 'Columns',
+                                      },
+                                      props: {
+                                        field: model.cols,
                                       },
                                     },
                                   ],

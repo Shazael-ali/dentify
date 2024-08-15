@@ -41,7 +41,7 @@ onUnmounted(() => {
               name: 'value',
               label: 'Value',
               type: 'string',
-              attributes: { placeholder: 'Value', required: true },
+              attributes: { placeholder: 'Value' },
             },
           ],
         ]"
@@ -56,13 +56,16 @@ onUnmounted(() => {
               name: 'title',
               label: 'Title',
               type: 'string',
-              attributes: { placeholder: 'Title', required: true },
+              attributes: { placeholder: 'Title' },
             },
             {
               name: 'cols',
               label: 'Cols',
               type: 'string',
-              attributes: { placeholder: 'Cols', required: true },
+              attributes: { placeholder: 'Cols' },
+              props: {
+                field: model.cols,
+              },
             },
           ],
         ]"
@@ -77,13 +80,16 @@ onUnmounted(() => {
               name: 'title',
               label: 'Title',
               type: 'string',
-              attributes: { placeholder: 'Title', required: true },
+              attributes: { placeholder: 'Title' },
             },
             {
               name: 'cols',
               label: 'Cols',
               type: 'string',
-              attributes: { placeholder: 'Cols', required: true },
+              attributes: { placeholder: 'Cols' },
+              props: {
+                field: model.cols,
+              },
             },
           ],
         ]"
@@ -98,7 +104,7 @@ onUnmounted(() => {
               name: 'row',
               label: 'Row',
               type: 'repeater',
-              attributes: { placeholder: 'Row', required: true },
+              attributes: { placeholder: 'Row' },
               props: {
                 layout: [
                   [
@@ -106,13 +112,16 @@ onUnmounted(() => {
                       name: 'title',
                       label: 'Title',
                       type: 'string',
-                      attributes: { placeholder: 'Title', required: true },
+                      attributes: { placeholder: 'Title' },
                     },
                     {
                       name: 'cols',
                       label: 'Cols',
                       type: 'string',
-                      attributes: { placeholder: 'Cols', required: true },
+                      attributes: { placeholder: 'Cols' },
+                      props: {
+                        field: model.cols,
+                      },
                     },
                   ],
                 ],

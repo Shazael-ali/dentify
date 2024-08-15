@@ -114,6 +114,9 @@ onUnmounted(() => {
                               name: 'cols',
                               label: 'Columns',
                               type: 'string',
+                              props: {
+                                field: model.cols,
+                              },
                             },
                           ],
                         ],
@@ -135,6 +138,9 @@ onUnmounted(() => {
                               name: 'cols',
                               label: 'Columns',
                               type: 'string',
+                              props: {
+                                field: model.cols,
+                              },
                             },
                           ],
                         ],
@@ -163,6 +169,9 @@ onUnmounted(() => {
                                       name: 'cols',
                                       label: 'Columns',
                                       type: 'string',
+                                      props: {
+                                        field: model.cols,
+                                      },
                                     },
                                   ],
                                 ],
