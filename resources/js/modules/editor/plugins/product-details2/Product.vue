@@ -41,13 +41,13 @@ onUnmounted(() => {
               name: 'title',
               label: 'Title',
               type: 'string',
-              attributes: { placeholder: 'Title', required: true },
+              attributes: { placeholder: 'Title' },
             },
             {
               name: 'value',
               label: 'Value',
               type: 'string',
-              attributes: { placeholder: 'Value', required: true },
+              attributes: { placeholder: 'Value' },
             },
           ],
         ]"
