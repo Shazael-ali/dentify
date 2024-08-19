@@ -93,6 +93,12 @@ define(['./workbox-17d7f0a1'], (function (workbox) { 'use strict';
     "url": "images/hide.svg",
     "revision": "6383e40d8c117b3f30a4f9863ded9b4e"
   }, {
+    "url": "images/like.svg",
+    "revision": "a1d1679e46d27b19a6cf045fa28223aa"
+  }, {
+    "url": "images/location.svg",
+    "revision": "c80b82ba290a09eae1fcf7cdc7716cb4"
+  }, {
     "url": "images/logo-footer.svg",
     "revision": "f6af2b46d728345f9317f80472205eee"
   }, {
@@ -102,8 +108,14 @@ define(['./workbox-17d7f0a1'], (function (workbox) { 'use strict';
     "url": "images/logo.svg",
     "revision": "425f25194460ad1fe05ed919852eba8c"
   }, {
+    "url": "images/map.svg",
+    "revision": "2b219ac2c3c44598bee51722c1bfb392"
+  }, {
     "url": "images/menu.svg",
     "revision": "f07e9e8663b7a0e1d6cd53cc350d053f"
+  }, {
+    "url": "images/phone.svg",
+    "revision": "0eb8ebbfe69f6bd6a4f5f8490aae6b7e"
   }, {
     "url": "images/show.svg",
     "revision": "9e98036eba156e0c79da188d892d9bdf"
