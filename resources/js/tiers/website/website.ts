@@ -10,8 +10,8 @@
 
 import "@scss/tiers/website/website.scss";
 import "@/native";
-import AOS from "aos";
-import "aos/dist/aos.css";
+// import AOS from "aos";
+// import "aos/dist/aos.css";
 import Swiper from "swiper";
 import { Pagination, Autoplay, EffectFade } from "swiper/modules";
 import "swiper/swiper-bundle.css";
@@ -54,18 +54,18 @@ import "swiper/swiper-bundle.css";
   };
 
   function main() {
-    AOS.init({
-      disable: false,
-      debounceDelay: 50,
-      throttleDelay: 99,
-      offset: 150,
-      delay: 250,
-      duration: 800,
-      easing: "ease",
-      once: true,
-      mirror: false,
-      anchorPlacement: "top-bottom",
-    });
+    // AOS.init({
+    //   disable: false,
+    //   debounceDelay: 50,
+    //   throttleDelay: 99,
+    //   offset: 150,
+    //   delay: 250,
+    //   duration: 800,
+    //   easing: "ease",
+    //   once: true,
+    //   mirror: false,
+    //   anchorPlacement: "top-bottom",
+    // });
 
     new Swiper(".swiper", {
       loop: true,

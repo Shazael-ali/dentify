@@ -9,10 +9,11 @@
   }
 
   .header-wrapper {
-    position: sticky;
+    width: 100%;
+    position: absolute;
     top: 0;
     z-index: 3;
-    min-height: 100px;
+    min-height: 6.25rem;
 
     @include xs() {
       position: relative;
@@ -35,7 +36,7 @@
       background-color: #fff;
       margin-top: 2rem;
       padding: 0 4.25rem;
-      height: 5.3rem;
+      height: 5.4rem;
       transition: all 0.9s;
 
       @include xs() {
@@ -86,7 +87,7 @@
       .logo {
         position: relative;
         display: block;
-        height: 4rem;
+        height: 4.2rem;
 
         @include xs() {
           height: 3.2rem;
@@ -501,6 +502,7 @@
       .socials {
         display: flex;
         gap: 1rem;
+        color: $white;
 
         @include xs() {
           justify-content: center;

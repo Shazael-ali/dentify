@@ -1,2 +1,0 @@
-import{c as o}from"../chunk/app.ff34c228.js";import{P as p}from"../chunk/Product.66b7f95e.js";import"../chunk/m498f2e1a95513581.af2aa7ef.js";import"../chunk/mecee8576cc44d404.71ba0ef2.js";import"../chunk/m1a3b047a445ff3a7.3971ca39.js";import"../chunk/mfc8e94adfa474a1f.e0ba3a90.js";import"../chunk/mf6d5ecf21d9abe8d.3c6a9ebd.js";import"../chunk/mb1c3c366dd192d39.afa2bd4d.js";import"../chunk/m49baed854dd4e4cd.88768f0a.js";import"../chunk/_plugin-vue_export-helper.c27b6911.js";const r=o("product",p);r.mount();
-//# sourceMappingURL=product.4eb4a6d2.js.map
