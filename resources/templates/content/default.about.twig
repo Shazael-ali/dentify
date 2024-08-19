@@ -1,14 +1,18 @@
 {{ "About Us" | title }}
 {{ seo('about-' ~ language(), this.title, "", [], true) }}
 
-{{ use('app/widgets/CompanyBanner') }}
-
-{{ company_banner_widget({
-    title: 'Who We Are',
-    description: 'We are a motivated and experienced team. Our passion is dental technology and the idea to provide patients with esthetic and individual dental restaurations to give them back their natural beauty.',
-}) }}
-
 <div class="content-about">
+    <section class="company-banner-section">
+        <div class="company-banner">
+            <div class="container">
+                <div class="content">
+                    <h1 class="title">Who We Are</h1>
+                    <p class="description">We are a motivated and experienced team. Our passion is dental technology and the idea to provide patients with esthetic and individual dental restaurations to give them back their natural beauty.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section class="about-section">
         <div class="container">
             <div class="row">
@@ -136,22 +140,373 @@
         </div>
     </section>
 
-    <section class="company-overview-section">
+    <section class="company-vision-section" id="why-us">
         <div class="container">
-            <div class="row gx-4 gy-5">
-                <div class="col col-6 col-lg-3">
-                    <a href="">Chairman Letter</a>
+            <div class="vision">
+                <div class="section-header">
+                    <h2 class="title">Why US</h2>
+                    <p class="description">“Creating natural-looking teeth“ is your job and our challenge. Our vision is to capture the imperfection of the natural teeth as the base for a unique restoration. Our mission is to support you.</p>
                 </div>
-                <div class="col col-6 col-lg-3">
-                    <a href="">Company vision</a>
+                <div class="row our-vision">
+                    <div class="col col-12 col-sm-12 col-md-6">
+                        <div class="content">
+                            <h2 class="title">our vision</h2>
+                            <h3 class="subtitle">Dentify = Identify yourself in the dental industries</h3>
+                            <p class="description">
+                                Our Vision is to go hand in hand with our partners. A remarkable way of partnership. We believe that integral and long-term success are based on a trusted and cooperative relationship. It is all about your needs. We all put our power together to offer best solutions for you, which is called a real teamwork. Respect and appreciation are indispensable elements for the Spirit of Dentify. We are inspired to work with friends which in turn brings passion and pleasure to what we do.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col col-12 col-sm-12 col-md-6">
+                        <div class="img">
+                            <img src="images/company/whyus/our-vision.png" alt="our vision"/>
+                        </div>
+                    </div>
                 </div>
-                <div class="col col-6 col-lg-3">
-                    <a href="">Why us</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-us-section">
+        <div class="container">
+            <div class="row">
+                <div class="col col-12 col-sm-12 col-md-5">
+                    <div class="img">
+                        <img src="images/company/whyus/whyus1.png" />
+                    </div>
                 </div>
-                <div class="col col-6 col-lg-3">
-                    <a href="">Benefit</a>
+                <div class="col col-12 col-sm-12 col-md-7 d-flex">
+                    <div class="tabs col col-12 col-sm-12 col-md-5">
+                        <div class="tab active" data-tab="about-us">
+                            <p class="title">About us</p>
+                            <svg width="20" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.90998 20.6695C8.71998 20.6695 8.52998 20.5995 8.37998 20.4495C8.08998 20.1595 8.08998 19.6795 8.37998 19.3895L14.9 12.8695C15.38 12.3895 15.38 11.6095 14.9 11.1295L8.37998 4.60953C8.08998 4.31953 8.08998 3.83953 8.37998 3.54953C8.66998 3.25953 9.14998 3.25953 9.43998 3.54953L15.96 10.0695C16.47 10.5795 16.76 11.2695 16.76 11.9995C16.76 12.7295 16.48 13.4195 15.96 13.9295L9.43998 20.4495C9.28998 20.5895 9.09998 20.6695 8.90998 20.6695Z" fill="#292D32"/>
+                            </svg>
+                        </div>
+                        <div class="tab" data-tab="our-mission">
+                            <p class="title">Our Mission</p>
+                            <svg width="20" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.90998 20.6695C8.71998 20.6695 8.52998 20.5995 8.37998 20.4495C8.08998 20.1595 8.08998 19.6795 8.37998 19.3895L14.9 12.8695C15.38 12.3895 15.38 11.6095 14.9 11.1295L8.37998 4.60953C8.08998 4.31953 8.08998 3.83953 8.37998 3.54953C8.66998 3.25953 9.14998 3.25953 9.43998 3.54953L15.96 10.0695C16.47 10.5795 16.76 11.2695 16.76 11.9995C16.76 12.7295 16.48 13.4195 15.96 13.9295L9.43998 20.4495C9.28998 20.5895 9.09998 20.6695 8.90998 20.6695Z" fill="#292D32"/>
+                            </svg>
+                        </div>
+                        <div class="tab" data-tab="touch-of-an-artist">
+                            <p class="title">Touch of an artist</p>
+                            <svg width="20" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.90998 20.6695C8.71998 20.6695 8.52998 20.5995 8.37998 20.4495C8.08998 20.1595 8.08998 19.6795 8.37998 19.3895L14.9 12.8695C15.38 12.3895 15.38 11.6095 14.9 11.1295L8.37998 4.60953C8.08998 4.31953 8.08998 3.83953 8.37998 3.54953C8.66998 3.25953 9.14998 3.25953 9.43998 3.54953L15.96 10.0695C16.47 10.5795 16.76 11.2695 16.76 11.9995C16.76 12.7295 16.48 13.4195 15.96 13.9295L9.43998 20.4495C9.28998 20.5895 9.09998 20.6695 8.90998 20.6695Z" fill="#292D32"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="contents col col-12 col-sm-12 col-md-7">
+                        <div class="tab-content active" id="about-us">
+                            <h2 class="title">About us</h2>
+                            <p class="description">
+                                Years of experience in the dental field led us to build up Dentify. We believe that being unique is the companion of being perfect. The individuality is the secret of nature´s perfection.
+                                <br><br>
+                                This also counts for the dental restoration and this is where we feel at home. Every smile is as unique as the individual fingerprint. And we want to support you in expressing this specialty. Being unique is the central element of our ideology
+                            </p>
+                        </div>
+                        <div class="tab-content" id="our-mission">
+                            <h2 class="title">Our Mission</h2>
+                            <p class="description">
+                                {# Years of experience in the dental field led us to build up Dentify. We believe that being unique is the companion of being perfect. The individuality is the secret of nature´s perfection.
+                                <br><br> #}
+                                This also counts for the dental restoration and this is where we feel at home. Every smile is as unique as the individual fingerprint. And we want to support you in expressing this specialty. Being unique is the central element of our ideology
+                            </p>
+                        </div>
+                        <div class="tab-content" id="touch-of-an-artist">
+                            <h2 class="title">Touch of an artist</h2>
+                            <p class="description">
+                                Years of experience in the dental field led us to build up Dentify. We believe that being unique is the companion of being perfect. The individuality is the secret of nature´s perfection.
+                                <br><br>
+                                This also counts for the dental restoration and this is where we feel at home. Every smile is as unique as the individual fingerprint. And we want to support you in expressing this specialty. Being unique is the central element of our ideology
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="partnership-section">
+        <div class="container">
+            <div class="partnership">
+                <div class="content">
+                    <div class="icon">
+                        <svg width="49" height="68" viewBox="0 0 49 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M24.5001 52.9673C23.0709 52.9673 21.6418 52.416 20.5597 51.334L7.24802 38.0223C6.65593 37.4302 6.65593 36.4502 7.24802 35.8581C7.8401 35.266 8.8201 35.266 9.41218 35.8581L22.7239 49.1698C23.7039 50.1498 25.2964 50.1498 26.2764 49.1698L39.588 35.8581C40.1801 35.266 41.1601 35.266 41.7522 35.8581C42.3443 36.4502 42.3443 37.4302 41.7522 38.0223L28.4405 51.334C27.3584 52.416 25.9293 52.9673 24.5001 52.9673Z" fill="#292D32"/>
+                            <path d="M24.5001 34.3003C23.0709 34.3003 21.6418 33.7491 20.5597 32.667L7.24802 19.3553C6.65593 18.7632 6.65593 17.7832 7.24802 17.1911C7.8401 16.599 8.8201 16.599 9.41218 17.1911L22.7239 30.5028C23.7039 31.4828 25.2964 31.4828 26.2764 30.5028L39.588 17.1911C40.1801 16.599 41.1601 16.599 41.7522 17.1911C42.3443 17.7832 42.3443 18.7632 41.7522 19.3553L28.4405 32.667C27.3584 33.7491 25.9293 34.3003 24.5001 34.3003Z" fill="#292D32"/>
+                        </svg>
+                    </div>
+                    <h2 class="title">You Desire...</h2>
+                    <p class="description">
+                        A trustful and reliable business partner who understands your individual needs and values long-term collaboration. 
+                        You seek more time to concentrate on the important aspects of your business, supported by high-quality products that ensure consistent results. 
+                        You want innovative products that meet modern standards with excellent quality and attractive design. You prefer a simple and familiar way of communication that suits your unique situation, fostering confidence, reliability, respect, and appreciation.
+                        Above all, you aim to increase business through joint efforts and establish a lasting business partnership.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <section class="mission-section" id="vision">
+        <div class="container">
+            <div class="mission">
+                <div class="section-header">
+                    <h2 class="title">OUR VISION</h2>
+                    <p class="description">Our Vision is to go hand in hand with our partners.<br>We believe that integral and long-term success is based on a trusted and cooperative relationship</p>
+                </div>
+                <div class="mission-container">
+                    <div class="img">
+                        <img src="images/company/vision/mission.png" />
+                    </div>
+                    <div class="content">
+                        <h2 class="title">Vision & Mission</h2>
+                        <div class="description">
+                            <p>We believe that integral and long-term success is based on a trusted and cooperative relationship. It is all about your needs. We all put our power together to offer the best solutions for you, which is called real teamwork.</p>
+                            <p>Creating natural-looking teeth“ is your job and our challenge. Capture the imperfection of the natural teeth as the base for a unique restoration.</p>
+                            <p>Our mission is to support you. We are passionate about your different needs and never stop creating new possibilities. Thanks to our up-to-date technology and know-how practice you have more options with us.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="vision-section">
+        <div class="container">
+            <div class="content">
+                <p>“Hand in hand, together with our partners we put the focus on the dental technicians' needs. To create a perfect smile you need the best partners beside you. Please find more about our vision here.”</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="values-section">
+        <div class="container">
+            <div class="values">
+                <h2 class="section-title">Our Value</h2>
+                <div class="row">
+                    <div class="col col-12 col-sm-12 col-md-6 col-lg-4">
+                        <div class="value">
+                            <h3 class="title">Team work</h3>
+                            <div class="img">
+                                <img src="images/company/vision/icon1.svg" />
+                            </div>
+                            <p class="description">
+                                Teamwork is the cornerstone of success in any collaborative endeavor. It involves harnessing the unique strengths and perspectives of each team member to achieve a common goal
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col col-12 col-sm-12 col-md-6 col-lg-4">
+                        <div class="value">
+                            <h3 class="title">Transparency</h3>
+                            <div class="img">
+                                <img src="images/company/vision/icon2.svg" />
+                            </div>
+                            <p class="description">
+                                Transparency is the cornerstone of trust and accountability in any organization. It involves openly sharing information, decisions, and processes with stakeholders, allowing them to understand and participate in the workings of the entity
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col col-12 col-sm-12 col-md-6 col-lg-4">
+                        <div class="value">
+                            <h3 class="title">Integrity and Justice</h3>
+                            <div class="img">
+                                <img src="images/company/vision/icon3.svg" />
+                            </div>
+                            <p class="description">
+                                Integrity and justice are fundamental pillars of a fair and harmonious society. Integrity ensures that individuals and institutions uphold moral and ethical standards, fostering trust and reliability
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefit-section" id="benefit">
+        <div class="container">
+            <div class="benefit">
+                <div class="header">
+                    <div class="tabs-container">
+                        <h2 class="tab-title active">As a dental technician</h2>
+                        <h2 class="tab-title">As dental dealer</h2>
+                    </div>
+                </div>
+                <div class="tabs">
+                    <div class="tab">
+                        <ul>
+                            <li>Empowering Your Daily Needs with Our Modern Product Range</li>
+                            <li>Reliable and Trustworthy Products for Consistent Results</li>
+                            <li>Reliable partnership with direct contact options</li>
+                            <li>Shared passion for dental technology</li>
+                            <li>Mastering the Art</li>
+                            <li>Products based on German quality standards</li>
+                            <li>Attractive product design, with a clear structure</li>
+                            <li>Perfecting Dental Laboratory Technology</li>
+                            <li>Cutting-edge tech at Mainstream Prices</li>
+                            <li>Personal contact</li>
+                            <li>Technical know-how and long years of experience</li>
+                            <li>Support in your daily needs, whenever is required</li>
+                            <li>Fair price structure</li>
+                            <li>1st view information system for a clear identification of all important facts</li>
+                        </ul>
+                        <p class="description">We love what we do, we combine fun with work and create unforgettable moments. Become a member of the dentify-family!</p>
+                    </div>
+                    <div class="tab active">
+                        <ul>
+                            <li>Trusted and reliable partner</li>
+                            <li>Up-to-date technology for smaller quantities and mainstream price level</li>
+                            <li>Interesting product range comprising the most frequent used consumables, focused on dental laboratory technology</li>
+                            <li>A modern and attractive product portfolio with interesting price structure</li>
+                            <li>Sustainable success with longterm business partnership, increasing success hand in hand</li>
+                            <li>Saving costs by combining deliveries</li>
+                            <li>Personal contact, who accompany you all the way long</li>
+                            <li>Flexible availability and easy way of communication via different types of media</li>
+                            <li>We are aware of your needs and wishes, we care for your situation and search for an individual solution</li>
+                            <li>Individual support for market launching with long term assistance</li>
+                            <li>Flat hierarchy and structure enables fast reaction and decision</li>
+                        </ul>
+                        <p class="description">We are truely convinced that a successfull business is based on a faithful partnership.</p>
+                        <div class="form-container">
+                            <h2 class="title">Request as dealer</h2>
+                            <p class="description">Are you interested to work with dentify and distribute our products to your clients? Or do you have any question about our products? Just send us a short mail, we will directly contact you! Please don't forget to give us the necessary information to contact you like your email and maybe phone number!</p>
+                            <form class="col col-12 col-sm-12 col-md-6">
+                                <div class="row mb-3">
+                                    <div class="form-group col-12 col-md-6">
+                                        <label for="fullName">Full Name*</label>
+                                        <input type="text" class="form-control" id="fullName" placeholder="John David" required>
+                                    </div>
+                                    <div class="form-group col-12 col-md-6">
+                                        <label for="email">Email*</label>
+                                        <input type="email" class="form-control" id="email" placeholder="example@yourmail.com" required>
+                                    </div>
+                                </div>
+                                <div class="form-group mb-4">
+                                    <label for="message">We can help you?</label>
+                                    <textarea class="form-control" id="message" rows="6" placeholder="Your message..." required></textarea>
+                                </div>
+                                <div class="form-group mb-4">
+                                    <div class="form-check">
+                                        <input  type="checkbox" class="form-check-input" id="privacyPolicy">
+                                        <label class="form-check-label fw-normal" for="privacyPolicy">
+                                            Data protection is of a particularly high priority for managing Dentify GmbH. I have read the privacy policy of Dentify and agree with it.
+                                        </label>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-secondary">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contacts-section">
+        <div class="container">
+            <div class="contacts">
+                <h2 class="section-title">Contact Us Directly</h2>
+                <div class="contacts-container">
+                    <div class="contact row gx-5">
+                        <div class="col col-12 col-sm-12 col-md-6">
+                            <div class="img">
+                                <img src="images/company/about/p1.png" />
+                                <div class="content">
+                                    <h3 class="name">Elena Wikenhauser</h3>
+                                    <h4 class="role">Sales Manager</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col col-12 col-sm-12 col-md-6">
+                            <div class="details">
+                                <p class="description">Elena Wikenhauser is italian.  She learned forwarding merchant and worked several years in a forwarding company before she changed into the dental branch. She has more than 5 years experience in the dental sales. She was responsible for export management in the european countries but especially for iitaly. And that´s what she is doing at dentify. She is responsible for italy and the european countries and further she manages our backoffice with all customs affairs.  </p>
+                                <div class="contact-info">
+                                    <h2>
+                                    <img src="images/arrow-right.svg" />
+                                        Contact me directly
+                                    </h2>
+                                    <div class="info">
+                                        <div class="phone">
+                                            <img src="images/call.svg" />
+                                            <p>+49 7733 - 977 62 42</p>
+                                        </div>
+                                        <div class="email">
+                                            <img src="images/sms.svg" />
+                                            <p>Elena.Wikenhauser@dentify-gmbh.com</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact row gx-5">
+                        <div class="col col-12 col-sm-12 col-md-6">
+                            <div class="img">
+                                <img src="images/company/about/p2.png" />
+                                <div class="content">
+                                    <h3 class="name">Michel Ayoub</h3>
+                                    <h4 class="role">CEO & Sales Director</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col col-12 col-sm-12 col-md-6">
+                            <div class="details">
+                                <p class="description">Michel Ayoub is born in Lebanon. He studied dental technics at the University Antonine. After some years in german dental labs he changed to an dental industry company. He has more than 15 years experience in the dental branch and his passion is dental technology. He worked as Head of Export and before he followed the idea of dentify. Now he is CEO and Sales Director at dentify. He is responsable for all your demands and is looking forward to get in contact with you.</p>
+                                <div class="contact-info">
+                                    <h2>
+                                        <img src="images/arrow-right.svg" />
+                                        Contact me directly
+                                    </h2>
+                                    <div class="info">
+                                        <div class="phone">
+                                            <img src="images/call.svg" />
+                                            <p>+49 7733 - 977 62 41</p>
+                                        </div>
+                                        <div class="email">
+                                            <img src="images/sms.svg" />
+                                            <p>Michel.Ayoub@dentify-gmbh.com</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 </div>
+
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const tabs = document.querySelectorAll('.tab');
+        const contents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function(event) {
+                event.preventDefault();
+                const target = this.getAttribute('data-tab');
+
+                tabs.forEach(t => t.classList.remove('active'));
+                contents.forEach(c => {
+                    c.classList.remove('active');
+                });
+
+                this.classList.add('active');
+                document.getElementById(target).classList.add('active');
+                contents.forEach(c => {
+                    setTimeout(() => {
+                        }, 2000);
+                    if (c.id === target) {
+                        c.classList.add('active');
+                    } else {
+                        c.classList.remove('active');
+                    }
+                });
+            });
+        });
+    });
+</script>

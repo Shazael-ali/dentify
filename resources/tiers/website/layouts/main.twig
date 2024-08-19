@@ -25,13 +25,13 @@
 						<button class="btn btn-close float-end"></button>
 					</div>
 					<div class="nav-item nav-company">
-						{{ "Company" | link("#")}}
+						{{ "Company" | link("/default/content", {id: 'cms.contents.default.about'}) }}
 						<div class="dropdown">
 							<div class="menu">
 								{{ "Chairman letter" | link("/default/content", {id: 'cms.contents.default.chairman-letter'}) }}
-								{{ "Company vision" | link("/default/content", {id: 'cms.contents.default.our-vision'}) }}
-								{{ "Why us" | link("/default/content", {id: 'cms.contents.default.why-us'}) }}
-								{{ "Benefit" | link("#")}}
+								<a href="/default/content?id=cms.contents.default.about#vision">Company vision</a>
+								<a href="/default/content?id=cms.contents.default.about#why-us">Why us</a>
+								<a href="/default/content?id=cms.contents.default.about#benefit">Benefit</a>
 							</div>
 						</div>
 					</div>

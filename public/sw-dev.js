@@ -84,11 +84,17 @@ define(['./workbox-17d7f0a1'], (function (workbox) { 'use strict';
     "url": "images/arrow-down.svg",
     "revision": "fbbc336c52152c570b5b07301828180d"
   }, {
+    "url": "images/arrow-right.svg",
+    "revision": "838df825feda4706972e60f1535e3fb1"
+  }, {
     "url": "images/arrow-up.svg",
     "revision": "bf4aa356774b2437b1efdf32c37449f3"
   }, {
     "url": "images/arrow.svg",
     "revision": "e20824dd525cf7e79967e94b4549fab0"
+  }, {
+    "url": "images/call.svg",
+    "revision": "af2368f5731324628894628981dbdb99"
   }, {
     "url": "images/hide.svg",
     "revision": "6383e40d8c117b3f30a4f9863ded9b4e"
@@ -119,6 +125,12 @@ define(['./workbox-17d7f0a1'], (function (workbox) { 'use strict';
   }, {
     "url": "images/show.svg",
     "revision": "9e98036eba156e0c79da188d892d9bdf"
+  }, {
+    "url": "images/sms.svg",
+    "revision": "782bba57019e0f7adacfd09c375d536b"
+  }, {
+    "url": "images/tick-circle.svg",
+    "revision": "11e4c73f1359749f193e6100675cee4f"
   }, {
     "url": "manifest.json",
     "revision": "9e00d3d643c8e73256f7fe3919d84c13"
