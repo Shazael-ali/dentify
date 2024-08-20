@@ -183,7 +183,7 @@
 						<div class="dropdown">
 							<div class="menu">
 								{{ "Tips" | link("/default/content", { id: 'cms.contents.default.tips' }) }}
-								{{ "News" | link("/default/content", { id: 'cms.contents.default.news' }) }}
+								{{ "News" | link("/default/contents", { type: 'news' }) }}
 								{{ "Video" | link("/default/content", { id: 'cms.contents.default.videos' }) }}
 								{{ "Downloads" | link("/default/content", { id: 'cms.contents.default.downloads' }) }}
 							</div>
@@ -249,10 +249,10 @@
 				</ul>
 				<ul class="footer-section col col-12 col-sm-4 col-md-2 gy-4">
 					<h3>Services</h3>
-					<a>Tips</a>
-					<a>News</a>
-					<a>Video</a>
-					<a>Downloads</a>
+					{{ "Tips" | link("/default/content", { id: 'cms.contents.default.tips' }) }}
+					{{ "News" | link("/default/contents", { type: 'news' }) }}
+					{{ "Videos" | link("/default/content", { id: 'cms.contents.default.videos' }) }}
+					{{ "Downloads" | link("/default/content", { id: 'cms.contents.default.downloads' }) }}
 				</ul>
 			</div>
 			<div class="info">

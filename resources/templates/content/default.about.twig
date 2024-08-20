@@ -329,12 +329,12 @@
             <div class="benefit">
                 <div class="header">
                     <div class="tabs-container">
-                        <h2 class="tab-title active">As a dental technician</h2>
-                        <h2 class="tab-title">As dental dealer</h2>
+                        <h2 class="tab-title active" data-tab="technician">As a dental technician</h2>
+                        <h2 class="tab-title" data-tab="dealer">As dental dealer</h2>
                     </div>
                 </div>
                 <div class="tabs">
-                    <div class="tab">
+                    <div class="contact-tab active" data-tab="technician">
                         <ul>
                             <li>Empowering Your Daily Needs with Our Modern Product Range</li>
                             <li>Reliable and Trustworthy Products for Consistent Results</li>
@@ -353,7 +353,7 @@
                         </ul>
                         <p class="description">We love what we do, we combine fun with work and create unforgettable moments. Become a member of the dentify-family!</p>
                     </div>
-                    <div class="tab active">
+                    <div class="contact-tab" data-tab="dealer">
                         <ul>
                             <li>Trusted and reliable partner</li>
                             <li>Up-to-date technology for smaller quantities and mainstream price level</li>
@@ -400,6 +400,7 @@
                     </div>
                 </div>
             </div>
+            <a href="#" class="btn contact-btn">How to get in touch with Dentify?</a>
         </div>
     </section>
 
@@ -414,7 +415,7 @@
                                 <img src="images/company/about/p1.png" />
                                 <div class="content">
                                     <h3 class="name">Elena Wikenhauser</h3>
-                                    <h4 class="role">Sales Manager</h4>
+                                    <p class="role">Sales Manager</p>
                                 </div>
                             </div>
                         </div>
@@ -422,8 +423,8 @@
                             <div class="details">
                                 <p class="description">Elena Wikenhauser is italian.  She learned forwarding merchant and worked several years in a forwarding company before she changed into the dental branch. She has more than 5 years experience in the dental sales. She was responsible for export management in the european countries but especially for iitaly. And that´s what she is doing at dentify. She is responsible for italy and the european countries and further she manages our backoffice with all customs affairs.  </p>
                                 <div class="contact-info">
-                                    <h2>
-                                    <img src="images/arrow-right.svg" />
+                                    <h2 class="toggle-contact">
+                                        <img src="images/arrow-right.svg" />
                                         Contact me directly
                                     </h2>
                                     <div class="info">
@@ -446,7 +447,7 @@
                                 <img src="images/company/about/p2.png" />
                                 <div class="content">
                                     <h3 class="name">Michel Ayoub</h3>
-                                    <h4 class="role">CEO & Sales Director</h4>
+                                    <p class="role">CEO & Sales Director</p>
                                 </div>
                             </div>
                         </div>
@@ -454,7 +455,7 @@
                             <div class="details">
                                 <p class="description">Michel Ayoub is born in Lebanon. He studied dental technics at the University Antonine. After some years in german dental labs he changed to an dental industry company. He has more than 15 years experience in the dental branch and his passion is dental technology. He worked as Head of Export and before he followed the idea of dentify. Now he is CEO and Sales Director at dentify. He is responsable for all your demands and is looking forward to get in contact with you.</p>
                                 <div class="contact-info">
-                                    <h2>
+                                    <h2 class="toggle-contact">
                                         <img src="images/arrow-right.svg" />
                                         Contact me directly
                                     </h2>
@@ -508,5 +509,49 @@
                 });
             });
         });
+
+
+        const toggleContact = document.querySelectorAll('.toggle-contact');
+        toggleContact.forEach((toggle) => {
+            toggle.addEventListener('click', (e) => {
+                const info = toggle.nextElementSibling;
+                const icon = toggle.querySelector('img');
+                if(info.style.opacity === '0') {
+                    info.style.opacity = '1';
+                    icon.style.transform = 'rotate(0)';
+                } else {
+                    info.style.opacity = '0';
+                    icon.style.transform = 'rotate(-90deg)';
+                }
+            });
+        });
+
+        const tabTitles = document.querySelectorAll('.tab-title');
+        const contactTabs = document.querySelectorAll('.contact-tab');
+        const contactsSection = document.querySelector('.contacts-section');
+        const contactBtn = document.querySelector('.contact-btn');
+
+
+        tabTitles.forEach(title => {
+            title.addEventListener('click', () => {
+                const targetTab = title.getAttribute('data-tab');
+
+                tabTitles.forEach(t => t.classList.remove('active'));
+                contactTabs.forEach(tab => tab.classList.remove('active'));
+
+                title.classList.add('active');
+                document.querySelector(`.contact-tab[data-tab="${targetTab}"]`).classList.add('active');
+
+                if (targetTab === 'dealer') {
+                    contactsSection.style.display = 'block';
+                    contactBtn.style.display = 'none';
+                } else {
+                    contactsSection.style.display = 'none';
+                    contactBtn.style.display = 'inline-block';
+                }
+            });
+        });
+
+        
     });
 </script>
