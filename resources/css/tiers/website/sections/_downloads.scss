@@ -16,15 +16,18 @@
       background-position: top left;
 
       @include xs() {
-        background-size: auto;
+        background-position: center;
+        height: 75vh;
       }
 
       @include sm() {
-        background-size: auto;
+        background-position: center;
+        height: 75vh;
       }
 
       @include md() {
-        background-size: auto;
+        background-position: center;
+        height: 100vh;
       }
 
       .content {
@@ -49,15 +52,17 @@
           width: 50%;
 
           @include xs() {
-            font-size: 1.5rem;
+            font-size: 1.125rem;
+            width: 85%;
           }
 
           @include sm() {
-            font-size: 1.5rem;
+            font-size: 1.125rem;
+            width: 70%;
           }
 
           @include md() {
-            font-size: 1.8rem;
+            font-size: 1.75rem;
           }
         }
 
@@ -69,15 +74,18 @@
           font-weight: 450;
 
           @include xs() {
-            font-size: 1rem;
+            font-size: 0.875rem;
+            width: 85%;
           }
 
           @include sm() {
-            font-size: 1rem;
+            font-size: 0.875rem;
+            width: 70%;
           }
 
           @include md() {
             font-size: 1.2rem;
+            width: 50%;
           }
         }
       }
@@ -87,6 +95,14 @@
   .downloads-section {
     margin: 5rem 0 7rem;
 
+    @include xs() {
+      margin: 2rem 0 4rem;
+    }
+
+    @include sm() {
+      margin: 2rem 0 4rem;
+    }
+
     .downloads {
       .section-title {
         color: $primary;
@@ -94,26 +110,63 @@
         text-align: center;
         font-weight: bold;
         text-transform: uppercase;
+
+        @include xs() {
+          font-size: 1.25rem;
+        }
+
+        @include sm() {
+          font-size: 1.25rem;
+        }
+
+        @include md() {
+          font-size: 1.75rem;
+        }
       }
 
       .row {
-        margin-top: 3.5rem;
+        margin-top: 2rem;
+
+        @include xs() {
+          margin-top: 1rem;
+        }
+
+        @include sm() {
+          margin-top: 1rem;
+        }
 
         .col {
           .file {
-            border-radius: 1.5rem;
+            @include xs() {
+              width: 90%;
+              margin: 0 auto;
+            }
+
+            @include sm() {
+              width: 60%;
+              margin: 0 auto;
+            }
 
             a {
               text-decoration: none;
 
               .img {
-                height: 468px;
+                height: 475px;
                 overflow: hidden;
+                border-radius: 1.5rem;
+
+                @include xs() {
+                  height: 400px;
+                }
+
+                @include sm() {
+                  height: 400px;
+                }
 
                 img {
                   width: 100%;
                   height: 100%;
-                  object-fit: contain;
+                  object-fit: cover;
                 }
               }
 
@@ -122,6 +175,14 @@
                 font-size: 1.25rem;
                 text-align: center;
                 margin-top: 1rem;
+
+                @include xs() {
+                  font-size: 1rem;
+                }
+
+                @include sm() {
+                  font-size: 1rem;
+                }
               }
             }
           }

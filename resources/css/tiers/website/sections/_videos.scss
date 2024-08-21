@@ -16,15 +16,18 @@
       background-position: top left;
 
       @include xs() {
-        background-size: auto;
+        background-position: center;
+        height: 75vh;
       }
 
       @include sm() {
-        background-size: auto;
+        background-position: center;
+        height: 75vh;
       }
 
       @include md() {
-        background-size: auto;
+        background-position: center;
+        height: 100vh;
       }
 
       .content {
@@ -49,15 +52,17 @@
           width: 50%;
 
           @include xs() {
-            font-size: 1.5rem;
+            font-size: 1.125rem;
+            width: 85%;
           }
 
           @include sm() {
-            font-size: 1.5rem;
+            font-size: 1.125rem;
+            width: 70%;
           }
 
           @include md() {
-            font-size: 1.8rem;
+            font-size: 1.75rem;
           }
         }
 
@@ -69,15 +74,18 @@
           font-weight: 450;
 
           @include xs() {
-            font-size: 1rem;
+            font-size: 0.875rem;
+            width: 85%;
           }
 
           @include sm() {
-            font-size: 1rem;
+            font-size: 0.875rem;
+            width: 70%;
           }
 
           @include md() {
             font-size: 1.2rem;
+            width: 50%;
           }
         }
       }
@@ -85,8 +93,21 @@
   }
 
   .videos-section {
+    margin: 5rem 0 5.7rem;
+
+    @include xs() {
+      margin: 2rem 0 4rem;
+    }
+
+    @include sm() {
+      margin: 2rem 0 4rem;
+    }
+
+    @include md() {
+      margin: 2rem 0 4rem;
+    }
+
     .videos {
-      margin: 5rem 0 5.7rem;
       color: $primary;
 
       .section-title {
@@ -94,6 +115,18 @@
         text-align: center;
         font-weight: bold;
         text-transform: uppercase;
+
+        @include xs() {
+          font-size: 1.25rem;
+        }
+
+        @include sm() {
+          font-size: 1.25rem;
+        }
+
+        @include md() {
+          font-size: 1.75rem;
+        }
       }
 
       .row {
@@ -102,23 +135,69 @@
         flex-direction: column;
         gap: 5rem;
 
+        @include xs() {
+          margin-top: 1rem;
+          gap: 2.5rem;
+        }
+
+        @include sm() {
+          margin-top: 1rem;
+          gap: 2.5rem;
+        }
+
         .video {
           .title {
             color: $secondary;
             font-size: 2.25rem;
             font-weight: 600;
+
+            @include xs() {
+              font-size: 1.2rem;
+            }
+
+            @include sm() {
+              font-size: 1.2rem;
+            }
+
+            @include md() {
+              font-size: 1.75rem;
+            }
           }
 
           .subtitle {
             margin-top: 1rem;
             font-size: 1.125rem;
             font-weight: bold;
+
+            @include xs() {
+              font-size: 1rem;
+              margin-top: 0;
+            }
+
+            @include sm() {
+              font-size: 1rem;
+              margin-top: 0;
+            }
           }
 
           .description {
             margin: 0.875rem 0 1.125rem;
             font-size: 1.125rem;
             line-height: 1.2;
+
+            @include xs() {
+              font-size: 0.875rem;
+              margin: 0 0 1rem;
+            }
+
+            @include sm() {
+              font-size: 0.875rem;
+              margin: 0 0 1rem;
+            }
+
+            @include md() {
+              font-size: 1rem;
+            }
           }
 
           .video {
@@ -127,6 +206,18 @@
             position: relative;
             overflow: hidden;
             border-radius: 1.25rem;
+
+            @include xs() {
+              height: 320px;
+            }
+
+            @include sm() {
+              height: 400px;
+            }
+
+            @include md() {
+              height: 500px;
+            }
 
             iframe {
               width: 100%;

@@ -15,18 +15,6 @@
     z-index: 3;
     min-height: 6.25rem;
 
-    @include xs() {
-      position: relative;
-    }
-
-    @include sm() {
-      position: relative;
-    }
-
-    @include md() {
-      position: relative;
-    }
-
     .navbar {
       display: flex;
       position: relative;
