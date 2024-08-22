@@ -27,7 +27,7 @@
 
       @include md() {
         background-position: center;
-        height: 100vh;
+        height: 75vh;
       }
 
       .content {
@@ -136,17 +136,18 @@
         }
 
         @include sm() {
-          margin-top: 1rem;
+          margin-top: 0;
         }
 
         @include md() {
-          margin-top: 0.5rem;
+          margin-top: 0;
         }
 
         .col {
           .service-link {
             text-decoration: none;
             display: block;
+            height: 100%;
 
             .service {
               height: 100%;
@@ -161,8 +162,6 @@
 
               @include sm() {
                 padding: 2rem 1rem;
-                width: 60%;
-                margin: 0 auto;
               }
 
               @include md() {
@@ -277,7 +276,7 @@
         }
 
         @include md() {
-          height: 100vh;
+          height: 80vh;
         }
 
         img {

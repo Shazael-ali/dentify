@@ -16,15 +16,18 @@
       background-position: top left;
 
       @include xs() {
-        background-size: auto;
+        background-position: center;
+        height: 75vh;
       }
 
       @include sm() {
-        background-size: auto;
+        background-position: center;
+        height: 75vh;
       }
 
       @include md() {
-        background-size: auto;
+        background-position: center;
+        height: 75vh;
       }
 
       .content {
@@ -49,15 +52,17 @@
           width: 50%;
 
           @include xs() {
-            font-size: 1.5rem;
+            font-size: 1.125rem;
+            width: 85%;
           }
 
           @include sm() {
-            font-size: 1.5rem;
+            font-size: 1.125rem;
+            width: 70%;
           }
 
           @include md() {
-            font-size: 1.8rem;
+            font-size: 1.75rem;
           }
         }
 
@@ -69,15 +74,18 @@
           font-weight: 450;
 
           @include xs() {
-            font-size: 1rem;
+            font-size: 0.875rem;
+            width: 85%;
           }
 
           @include sm() {
-            font-size: 1rem;
+            font-size: 0.875rem;
+            width: 70%;
           }
 
           @include md() {
             font-size: 1.2rem;
+            width: 50%;
           }
         }
       }
@@ -86,6 +94,14 @@
 
   .details-section {
     margin: 5rem 0 2.5rem;
+
+    @include xs() {
+      margin: 2rem 0;
+    }
+
+    @include sm() {
+      margin: 2rem 0;
+    }
 
     .row {
       .col {
@@ -98,6 +114,14 @@
           border-radius: 1.5rem;
           background: #fff;
 
+          @include xs() {
+            height: 400px;
+          }
+
+          @include md() {
+            height: 400px;
+          }
+
           img {
             width: 100%;
             height: 72%;
@@ -109,13 +133,39 @@
           margin: 3rem 0;
           color: $primary;
 
+          @include xs() {
+            margin: 0;
+          }
+
+          @include sm() {
+            margin: 0;
+          }
+
           .title {
             font-weight: 600;
             width: 75%;
+
+            @include xs() {
+              font-size: 1.125rem;
+              width: 90%;
+            }
+
+            @include sm() {
+              font-size: 1.125rem;
+              width: 90%;
+            }
           }
 
           .description {
             font-size: 1.2rem;
+
+            @include xs() {
+              font-size: 0.875rem;
+            }
+
+            @include sm() {
+              font-size: 0.875rem;
+            }
           }
 
           .list1 {
@@ -123,6 +173,16 @@
             margin: 2.4rem 0 1.5rem;
             list-style-type: none;
             font-size: 1.1rem;
+
+            @include xs() {
+              font-size: 0.875rem;
+              margin: 1rem 0;
+            }
+
+            @include sm() {
+              font-size: 0.875rem;
+              margin: 1rem 0;
+            }
 
             li {
               &::before {
@@ -139,6 +199,14 @@
             padding: 0;
             margin: 0;
             font-size: 1.1rem;
+
+            @include xs() {
+              font-size: 0.875rem;
+            }
+
+            @include sm() {
+              font-size: 0.875rem;
+            }
           }
 
           .socials {
@@ -146,8 +214,26 @@
             display: flex;
             gap: 2rem;
 
+            @include xs() {
+              margin-top: 1rem;
+              gap: 1rem;
+            }
+
+            @include sm() {
+              margin-top: 1rem;
+              gap: 1rem;
+            }
+
             img {
               width: 28px;
+
+              @include xs() {
+                width: 20px;
+              }
+
+              @include sm() {
+                width: 20px;
+              }
             }
           }
         }
