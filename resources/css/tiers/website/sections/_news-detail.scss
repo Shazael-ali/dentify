@@ -118,7 +118,7 @@
             height: 400px;
           }
 
-          @include md() {
+          @include sm() {
             height: 400px;
           }
 
@@ -251,8 +251,6 @@
       }
 
       .row {
-        margin-top: 1rem;
-
         .item {
           color: $primary;
           background: $white;
@@ -263,6 +261,14 @@
             height: 315px;
             width: 100%;
             overflow: hidden;
+
+            @include xs() {
+              height: 220px;
+            }
+
+            @include sm() {
+              height: 240px;
+            }
 
             img {
               width: 100%;
