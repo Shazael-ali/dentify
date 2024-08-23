@@ -6,14 +6,17 @@
     height: 110vh;
 
     @include xs() {
+      height: 75vh;
       background-size: auto;
     }
 
     @include sm() {
+      height: 75vh;
       background-size: auto;
     }
 
     @include md() {
+      height: 75vh;
       background-size: auto;
     }
 
@@ -38,11 +41,11 @@
         font-weight: 600;
 
         @include xs() {
-          font-size: 1.5rem;
+          font-size: 1.125rem;
         }
 
         @include sm() {
-          font-size: 1.5rem;
+          font-size: 1.125rem;
         }
 
         @include md() {
@@ -56,15 +59,15 @@
         line-height: 1.2;
 
         @include xs() {
-          font-size: 1rem;
+          font-size: 0.875rem;
         }
 
         @include sm() {
-          font-size: 1rem;
+          font-size: 0.875rem;
         }
 
         @include md() {
-          font-size: 1.2rem;
+          font-size: 1rem;
         }
       }
     }

@@ -7,10 +7,20 @@
   gap: 0.5rem;
   color: $primary;
   margin-bottom: 1rem;
+  flex-wrap: wrap;
+  line-height: 1;
 
   .item {
     font-size: 1.25rem;
     font-weight: 500;
+
+    @include xs() {
+      font-size: 1rem;
+    }
+
+    @include sm() {
+      font-size: 1rem;
+    }
 
     a {
       text-decoration: none;
