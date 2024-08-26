@@ -23,7 +23,7 @@
       border-radius: 1rem;
       background-color: #fff;
       margin-top: 2rem;
-      padding: 0 4.25rem;
+      padding-left: 4.25rem;
       height: 5.4rem;
       transition: all 0.9s;
 
@@ -387,6 +387,7 @@
 
         .languages {
           position: relative;
+          padding-right: 4.25rem;
 
           &:hover {
             color: $primary;
@@ -420,13 +421,16 @@
             background: #fff;
             flex-direction: column;
             position: absolute;
-            width: 220px;
-            right: -58%;
+            width: 100%;
             top: 100%;
             transition: all 0.5s ease-out;
 
             .active {
               background-color: #eaeaf0;
+            }
+
+            a {
+              padding: 0;
             }
 
             .language {

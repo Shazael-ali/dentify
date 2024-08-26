@@ -184,7 +184,7 @@
 							<div class="menu">
 								{{ "Tips" | link("/default/content", { id: 'cms.contents.default.tips' }) }}
 								{{ "News" | link("/default/contents", { type: 'news' }) }}
-								{{ "Video" | link("/default/contents", { type: 'videos' }) }}
+								{{ "Videos" | link("/default/content", { id: 'cms.contents.default.videos' }) }}
 								{{ "Downloads" | link("/default/content", { id: 'cms.contents.default.downloads' }) }}
 							</div>
 						</div>
@@ -192,25 +192,28 @@
 					<div class="nav-item">
 						{{ "Contact Us" | link("/default/content", { id: 'cms.contents.default.contact' }) }}
 					</div>
+					{% if languages() | length > 1 %}
 					<div class="nav-item languages">
 						<a class="selected">
-							<img src="images/flags/4x3/gb.svg"/> English
+							<img src="images/flags/4x3/{{ language() == "en" ? "gb" : language() }}.svg"/>
+							{% for lang in languages() %}
+								{% if lang.value == language() %}
+									{{ lang.label }}
+								{% endif %}
+							{% endfor %}
 						</a>
 						<div class="languages-dropdown">
-							<div class="language active">
-								<img src="images/flags/4x3/gb.svg"/>
-								<a>English</a>
-							</div>
-							<div class="language">
-								<img src="images/flags/4x3/fr.svg"/>
-								<a>French</a>
-							</div>
-							<div class="language">
-								<img src="images/flags/4x3/de.svg"/>
-								<a>German</a>
-							</div>
+						{% for lang in languages() %}
+							<a href="{{ url.current({ language: lang.value }) }}">
+								<div class="language {{ language() == lang.value ? "active" : ""}}">
+									<img src="images/flags/4x3/{{ lang.value == "en" ? "gb" : lang.value }}.svg"/>
+									<span>{{ lang.label }}</span>
+								</div>
+							</a>
+						{% endfor %}
 						</div>
 					</div>
+					{% endif %}
 				</div>
 			</div>
 		</div>

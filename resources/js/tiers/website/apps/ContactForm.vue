@@ -21,7 +21,9 @@ const send = () => {
         .track()
         .post("/send-form", { data })
         .then(async (res: any) => {
-          successToast("Your form has been submitted successfully");
+          successToast(
+            "Thank you! Your message has been successfully submitted."
+          );
           destroyModel();
           await nextTick();
           newModel();
