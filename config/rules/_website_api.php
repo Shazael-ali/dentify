@@ -1,3 +1,5 @@
-<?php 
+<?php
 
-return [];
+return [
+    'POST send-form' => '/form/send-form',
+];

@@ -3,11 +3,18 @@
 
 <div class="content-services">
     <section class="services-banner-section">
-        <div class="services-banner">
+        <div class="services-banner" style="
+        background: linear-gradient(
+            to left,
+            rgba(42, 39, 96, 0.3) 0%,
+            rgba(42, 39, 96, 0.5) 100%
+        ), url({{ model.attrs.pageBanner.url }}) no-repeat;
+        background-size: cover;
+        background-position: top left;">
             <div class="container">
                 <div class="content">
-                    <h1 class="title">we are glad to present you with the following service area.</h1>
-                    <p class="description">It provides you with technical tips, and novelties, and introduces our partners.</p>
+                    <h1 class="title">{{ model.local.pageTitle }}</h1>
+                    <p class="description">{{ model.local.pageDesc }}</p>
                 </div>
             </div>
         </div>
@@ -16,14 +23,14 @@
     <section class="services-section">
         <div class="container">
             <div class="services">
-                <h2 class="section-title">Big Range Of Services</h2>
+                <h2 class="section-title">{{ model.local.sectionTitle }}</h2>
                 <div class="row">
                     <div class="col col-12 col-sm-6 col-md-6 gx-3 gy-sm-4">
                         <a href="/default/content?id=cms.contents.default.tips" class="service-link">
                             <div class="service">
-                                <img src="images/services/service/icon1.svg" class="icon" />
-                                <h3 class="title">GOOD TO KNOW</h3>
-                                <p class="description">Some technical tips</p>
+                                <img src="{{ model.attrs.serviceIcon1.url }}" class="icon" />
+                                <h3 class="title">{{ model.local.serviceTitle1 }}</h3>
+                                <p class="description">{{ model.local.serviceDesc1 }}</p>
                                 <span class="link">
                                     Read more
                                     <svg width="5" height="13" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -36,9 +43,9 @@
                     <div class="col col-12 col-sm-6 col-md-6 gx-3 gy-4">
                         <a href="/default/contents?type=news" class="service-link">
                             <div class="service">
-                                <img src="images/services/service/icon2.svg" class="icon" />
-                                <h3 class="title">What's New</h3>
-                                <p class="description">Interesting news about our products</p>
+                                <img src="{{ model.attrs.serviceIcon2.url }}" class="icon" />
+                                <h3 class="title">{{ model.local.serviceTitle2 }}</h3>
+                                <p class="description">{{ model.local.serviceDesc2 }}</p>
                                 <span class="link">
                                     Read more
                                     <svg width="5" height="13" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -49,11 +56,11 @@
                         </a>
                     </div>
                     <div class="col col-12 col-sm-6 col-md-6 gx-3 gy-4">
-                        <a href="/default/content?id=cms.contents.default.videos" class="service-link">
+                        <a href="/default/contents?type=videos" class="service-link">
                             <div class="service">
-                                <img src="images/services/service/icon3.svg" class="icon" />
-                                <h3 class="title">Videos</h3>
-                                <p class="description">Technical videos</p>
+                                <img src="{{ model.attrs.serviceIcon3.url }}" class="icon" />
+                                <h3 class="title">{{ model.local.serviceTitle3 }}</h3>
+                                <p class="description">{{ model.local.serviceDesc3 }}</p>
                                 <span class="link">
                                     Read more
                                     <svg width="5" height="13" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -66,9 +73,9 @@
                     <div class="col col-12 col-sm-6 col-md-6 gx-3 gy-4">
                         <a href="/default/content?id=cms.contents.default.downloads" class="service-link">
                             <div class="service">
-                                <img src="images/services/service/icon4.svg" class="icon" />
-                                <h3 class="title">Downloads</h3>
-                                <p class="description">General documents for download</p>
+                                <img src="{{ model.attrs.serviceIcon4.url }}" class="icon" />
+                                <h3 class="title">{{ model.local.serviceTitle4 }}</h3>
+                                <p class="description">{{ model.local.serviceDesc4 }}</p>
                                 <span class="link">
                                     Read more
                                     <svg width="5" height="13" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -87,15 +94,11 @@
         <div class="container">
             <div class="offer">
                 <div class="img">
-                    <img src="images/services/service/image.png" />
+                    <img src="{{ model.attrs.section2Image.url }}" />
                 </div>
                 <div class="content">
-                    <h3 class="title">We provide high-quality & cost-effective services</h3>
-                    <p class="description">
-                        Your comfort is our priority, Dentures improve our smiles and overall appearance.
-                        Not only do they make us look better, but they also make our lives easier.
-                        Enjoy simple things such as food, conversation, and smile. Forget about uncomfortable social encounters.
-                    </p>
+                    <h3 class="title">{{ model.local.section2Title }}</h3>
+                    <p class="description">{{ model.local.section2Desc }}</p>
                 </div>
             </div>
         </div>

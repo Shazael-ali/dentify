@@ -3,11 +3,18 @@
 
 <div class="content-contact">
     <section class="contact-banner-section">
-        <div class="contact-banner">
+        <div class="contact-banner" style="
+        background: linear-gradient(
+            to left,
+            rgba(42, 39, 96, 0.3) 0%,
+            rgba(42, 39, 96, 0.5) 100%
+        ), url({{ model.attrs.pageBanner.url }}) no-repeat;
+        background-size: cover;
+        background-position: top left;">
             <div class="container">
                 <div class="content">
-                    <h1 class="title">Contact Us</h1>
-                    <p class="description">You can book an appointment immediately, or feel free to contact us via email or phone.</p>
+                    <h1 class="title">{{ model.local.pageTitle }}</h1>
+                    <p class="description">{{ model.local.pageDesc }}</p>
                 </div>
             </div>
         </div>
@@ -18,37 +25,11 @@
             <div class="contact-form">
                 <div class="row">
                     <div class="content col col-12 col-sm-12 col-md-6">
-                        <h2 class="title">Let's talk with us</h2>
-                        <p class="description">"Have questions or need assistance? We're here to help! Reach out to us through our contact form, email, or phone, and our friendly support team will get back to you as soon as possible."</p>
+                        <h2 class="title">{{ model.local.contactTitle }}</h2>
+                        <p class="description">{{ model.local.contactDesc }}</p>
                     </div>
                     <div class="form col col-12 col-sm-12 col-md-6">
-                        <form>
-                            <div class="row mb-sm-3">
-                                <div class="form-group col-12 col-sm-6 col-md-6">
-                                    <label for="fullName">Full Name*</label>
-                                    <input type="text" class="form-control" id="fullName" placeholder="John David" required>
-                                </div>
-                                <div class="form-group col-12 col-sm-6 col-md-6">
-                                    <label for="email">Email*</label>
-                                    <input type="email" class="form-control" id="email" placeholder="example@yourmail.com" required>
-                                </div>
-                            </div>
-                            <div class="row mb-sm-3">
-                                <div class="form-group col-12 col-sm-6 col-md-6">
-                                    <label for="phoneNumber">Phone number*</label>
-                                    <input type="tel" class="form-control" id="phoneNumber" placeholder="Your number here" required>
-                                </div>
-                                <div class="form-group col-12 col-sm-6 col-md-6">
-                                    <label for="subject">Subject*</label>
-                                    <input type="text" class="form-control" id="subject" placeholder="How we can help" required>
-                                </div>
-                            </div>
-                            <div class="form-group mb-4">
-                                <label for="message">We can help you?</label>
-                                <textarea class="form-control" id="message" rows="6" placeholder="Your message..." required></textarea>
-                            </div>
-                            <button type="submit" class="btn btn-secondary">Send Message</button>
-                        </form>
+                        {{ "ContactForm" | vue }}
                     </div>
                 </div>
             </div>
@@ -58,7 +39,7 @@
     <section class="contact-details-section">
         <div class="container">
             <div class="details">
-                <h2 class="section-title">We are ready to care you in 24x7</h2>
+                <h2 class="section-title">{{ model.local.infoTitle }}</h2>
                 <div class="row">
                     <div class="col col-12 col-sm-6 col-md-6 col-lg-3 gy-4">
                         <div class="item">
@@ -67,10 +48,7 @@
                             </div>
                             <h3 class="title">Address</h3>
                             <div class="content">
-                                <p class="address">
-                                    Scheffelstr. 22
-                                    78234 Engen / Germany
-                                <p>
+                                <p class="address">{{ "address.address" | setting('') }}<p>
                             </div>
                         </div>
                     </div>
@@ -82,9 +60,9 @@
                             <h3 class="title">Contact Us</h3>
                             <div class="content">
                                 <p>
-                                    Tel.: +49 - 7733 977 62 40 <br>
-                                    Fax: +49 - 7733 977 62 44 <br>
-                                    info@dentify-gmbh.com
+                                    Tel.: {{ "contact.tel" | setting('') }}  <br>
+                                    Fax: {{ "contact.fax" | setting('') }}  <br>
+                                    {{ "contact.email" | setting('') }} 
                                 </p>
                             </div>
                         </div>
@@ -97,9 +75,21 @@
                             <h3 class="title">Follow Us</h3>
                             <div class="content">
                                 <div class="socials">
-                                    <img src="images/socials/instagram2.svg" />
-                                    <img src="images/socials/twitter2.svg" />
-                                    <img src="images/socials/facebook2.svg" />
+                                    {% set instagramLink = "social.instagram" | setting('#') %}
+                                    {% set twitterLink = "social.twitter" | setting('#') %}
+                                    {% set facebookLink = "social.facebook" | setting('#') %}
+
+                                    {% if instagramLink != '#' %}
+                                        <a href="{{ instagramLink }}"><img src="images/socials/instagram2.svg" /></a>
+                                    {% endif %}
+                                    
+                                    {% if twitterLink != '#' %}
+                                        <a href="{{ twitterLink }}"><img src="images/socials/twitter2.svg" /></a>
+                                    {% endif %}
+                                    
+                                    {% if facebookLink != '#' %}
+                                        <a href="{{ facebookLink }}"><img src="images/socials/facebook2.svg" /></a>
+                                    {% endif %}
                                 </div>
                             </div>
                         </div>
@@ -112,7 +102,11 @@
                             <h3 class="title">Locate Us</h3>
                             <div class="content content-map">
                                 <p>Discover our prime location for best dental care.</p>
-                                <a class="map-link" href="https://www.google.com/maps/place/Dentify+GmbH/@47.8572258,8.7721055,18z/data=!4m14!1m7!3m6!1s0x479a797106ba8ab5:0xc321b0286996a0a7!2sDentify+GmbH!8m2!3d47.8572258!4d8.772871!16s%2Fg%2F11cls975r5!3m5!1s0x479a797106ba8ab5:0xc321b0286996a0a7!8m2!3d47.8572258!4d8.772871!16s%2Fg%2F11cls975r5?entry=ttu" target="_blank">View map</a>
+                                {% set latitude = "address.latitude" | setting('') %}
+                                {% set longitude = "address.longitude" | setting('') %}
+                                {% if latitude is defined and longitude is defined %}
+                                    <a class="map-link" href="https://www.google.com/maps/place/@{{ latitude }},{{ longitude }},18z" target="_blank">View map</a>
+                                {% endif %}
                             </div>
                         </div>
                     </div>

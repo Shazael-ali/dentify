@@ -1,0 +1,37 @@
+{{ "Videos" | title }}
+{{ seo('videos-' ~ language(), this.title, "", [], true) }}
+
+<div class="content-videos">
+    <section class="banner-section">
+        <div class="services-banner">
+            <div class="container">
+                <div class="content">
+                    <h1 class="title">we are glad to present you with the following service area.</h1>
+                    <p class="description">It provides you with technical tips, and novelties, and introduces our partners.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="videos-section">
+        <div class="container">
+            <div class="videos">
+                <h2 class="section-title">Videos</h2>
+                {% contents type=type sort="position,title" limit="50" %}
+                    {% for video in contents %}
+                    <div class="row">
+                        <div class="video">
+                            <h3 class="title">{{ video.local.title }} </h3>
+                            <h4 class="subtitle">{{ video.local.subtitle }}</h4>
+                            <p class="description">{{ video.local.excerpt }}</p>
+                            <div class="video">
+                                <iframe src="{{ video.attrs.url | replace({'watch?v=': 'embed/'}) }}" title="{{ video.local.title }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% endcontents %}
+            </div>
+        </div>
+    </section>
+</div>
