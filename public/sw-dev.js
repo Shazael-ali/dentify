@@ -96,6 +96,9 @@ define(['./workbox-17d7f0a1'], (function (workbox) { 'use strict';
     "url": "images/call.svg",
     "revision": "af2368f5731324628894628981dbdb99"
   }, {
+    "url": "images/file-download.svg",
+    "revision": "9c78abd71b92d2252ad9e435ed5d19e1"
+  }, {
     "url": "images/hide.svg",
     "revision": "6383e40d8c117b3f30a4f9863ded9b4e"
   }, {

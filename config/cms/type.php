@@ -10,6 +10,10 @@ return [
         'label' => 'Videos',
     ],
     [
+        'name' => 'downloads',
+        'label' => 'Downloads',
+    ],
+    [
         'name' => 'tips',
         'label' => 'Tips',
     ],

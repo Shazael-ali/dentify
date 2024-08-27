@@ -1,10 +1,11 @@
 {
-  "_Button.dfe92a10.js": {
-    "file": "chunk/Button.dfe92a10.js",
+  "_Button.dbdccfae.js": {
+    "file": "chunk/Button.dbdccfae.js",
     "imports": [
       "_mb1c3c366dd192d39.0cbdaf2c.js",
       "_m49baed854dd4e4cd.600bd326.js",
-      "_mfc8e94adfa474a1f.cf78a555.js"
+      "_mfc8e94adfa474a1f.cf78a555.js",
+      "__plugin-vue_export-helper.c27b6911.js"
     ]
   },
   "_EditorView.vue_vue_type_style_index_0_lang.30164385.js": {
@@ -16,6 +17,9 @@
       "_mb1c3c366dd192d39.0cbdaf2c.js",
       "_mfc8e94adfa474a1f.cf78a555.js"
     ]
+  },
+  "__plugin-vue_export-helper.c27b6911.js": {
+    "file": "chunk/_plugin-vue_export-helper.c27b6911.js"
   },
   "_app.d939c59f.js": {
     "file": "chunk/app.d939c59f.js",
@@ -78,6 +82,15 @@
       "_m110db13e4dc1cf62.8746c87e.js"
     ]
   },
+  "_mca8b86521a50d49d.10c13808.js": {
+    "dynamicImports": [
+      "resources/js/dev/go/__vite-browser-external",
+      "resources/js/dev/go/__vite-browser-external",
+      "resources/js/dev/go/__vite-browser-external",
+      "resources/js/dev/go/__vite-browser-external"
+    ],
+    "file": "chunk/mca8b86521a50d49d.10c13808.js"
+  },
   "_mdb1766a8926614b5.f64753a5.js": {
     "file": "chunk/mdb1766a8926614b5.f64753a5.js"
   },
@@ -96,17 +109,27 @@
   "_strings.bf0433fd.js": {
     "file": "chunk/strings.bf0433fd.js"
   },
+  "node_modules/.pnpm/pdfjs-dist@4.5.136/node_modules/pdfjs-dist/build/pdf.worker.min.mjs": {
+    "file": "pdf.worker.min.mjs",
+    "src": "node_modules/.pnpm/pdfjs-dist@4.5.136/node_modules/pdfjs-dist/build/pdf.worker.min.mjs"
+  },
+  "resources/js/dev/go/__vite-browser-external": {
+    "file": "chunk/__vite-browser-external.b25bb000.js",
+    "isDynamicEntry": true,
+    "src": "resources/js/dev/go/__vite-browser-external"
+  },
   "resources/js/tiers/website/startup/ContactForm.ts": {
-    "file": "apps/contactform.82591680.js",
+    "file": "apps/contactform.ebc24456.js",
     "imports": [
       "_app.d939c59f.js",
       "_m49baed854dd4e4cd.600bd326.js",
       "_mb65ad4d611c0eddb.9a34c1d6.js",
-      "_Button.dfe92a10.js",
+      "_Button.dbdccfae.js",
       "_mb1c3c366dd192d39.0cbdaf2c.js",
       "_mfc8e94adfa474a1f.cf78a555.js",
       "_mf6d5ecf21d9abe8d.d2b34d69.js",
       "_m7ff43e3c2ceb3da7.2f27f8a1.js",
+      "__plugin-vue_export-helper.c27b6911.js",
       "_strings.bf0433fd.js",
       "_mdb1766a8926614b5.f64753a5.js",
       "_m498f2e1a95513581.4d206280.js",
@@ -134,18 +157,57 @@
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/Content.ts"
   },
+  "resources/js/tiers/website/startup/File.ts": {
+    "assets": [
+      "pdf.worker.min.mjs"
+    ],
+    "file": "apps/file.bb4ec9bf.js",
+    "imports": [
+      "_app.d939c59f.js",
+      "_mca8b86521a50d49d.10c13808.js",
+      "_mb1c3c366dd192d39.0cbdaf2c.js",
+      "_mfc8e94adfa474a1f.cf78a555.js",
+      "_mf6d5ecf21d9abe8d.d2b34d69.js",
+      "__plugin-vue_export-helper.c27b6911.js",
+      "_m498f2e1a95513581.4d206280.js",
+      "_mecee8576cc44d404.71ba0ef2.js",
+      "_m49baed854dd4e4cd.600bd326.js"
+    ],
+    "isEntry": true,
+    "src": "resources/js/tiers/website/startup/File.ts"
+  },
+  "resources/js/tiers/website/startup/Files.ts": {
+    "assets": [
+      "pdf.worker.min.mjs"
+    ],
+    "file": "apps/files.63c294f1.js",
+    "imports": [
+      "_app.d939c59f.js",
+      "_mca8b86521a50d49d.10c13808.js",
+      "_mb1c3c366dd192d39.0cbdaf2c.js",
+      "_mfc8e94adfa474a1f.cf78a555.js",
+      "_mf6d5ecf21d9abe8d.d2b34d69.js",
+      "__plugin-vue_export-helper.c27b6911.js",
+      "_m498f2e1a95513581.4d206280.js",
+      "_mecee8576cc44d404.71ba0ef2.js",
+      "_m49baed854dd4e4cd.600bd326.js"
+    ],
+    "isEntry": true,
+    "src": "resources/js/tiers/website/startup/Files.ts"
+  },
   "resources/js/tiers/website/website.ts": {
-    "file": "website.682d217e.js",
+    "file": "website.22167fa3.js",
     "imports": [
       "_m49baed854dd4e4cd.600bd326.js",
       "_m4b0a411a2715d124.59c4217e.js",
       "_mb1c3c366dd192d39.0cbdaf2c.js",
       "_mfc8e94adfa474a1f.cf78a555.js",
-      "_Button.dfe92a10.js",
+      "__plugin-vue_export-helper.c27b6911.js",
       "_mf6d5ecf21d9abe8d.d2b34d69.js",
       "_EditorView.vue_vue_type_style_index_0_lang.30164385.js",
       "_strings.bf0433fd.js",
       "_m42ac71b54805d852.ba72a800.js",
+      "_Button.dbdccfae.js",
       "_mb65ad4d611c0eddb.9a34c1d6.js",
       "_m3f4393ee064415a4.b59bae9d.js",
       "_m5348b4e690de72fb.548abb9e.js",

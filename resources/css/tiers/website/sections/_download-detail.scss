@@ -1,0 +1,126 @@
+.content-downloads {
+  .banner-section {
+    .services-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      height: 110vh;
+      background: linear-gradient(
+          to left,
+          rgba($color: $primary, $alpha: 0.3) 0%,
+          rgba($color: $primary, $alpha: 0.5) 100%
+        ),
+        url("#{$imagesPath}/services/service/banner.png") no-repeat;
+      background-size: cover;
+      background-position: top left;
+
+      @include xs() {
+        background-position: center;
+        height: 75vh;
+      }
+
+      @include sm() {
+        background-position: center;
+        height: 75vh;
+      }
+
+      @include md() {
+        background-position: center;
+        height: 75vh;
+      }
+
+      .content {
+        margin-top: 2rem;
+
+        @include xs() {
+          width: 90%;
+        }
+
+        @include sm() {
+          width: 90%;
+        }
+
+        @include md() {
+          width: 90%;
+        }
+
+        .title {
+          font-size: 2.3rem;
+          line-height: 1.3;
+          font-weight: bold;
+          width: 50%;
+
+          @include xs() {
+            font-size: 1.125rem;
+            width: 85%;
+          }
+
+          @include sm() {
+            font-size: 1.125rem;
+            width: 70%;
+          }
+
+          @include md() {
+            font-size: 1.75rem;
+          }
+        }
+
+        .description {
+          margin-top: 1.2rem;
+          font-size: 1.55rem;
+          line-height: 1.25;
+          width: 40%;
+          font-weight: 450;
+
+          @include xs() {
+            font-size: 0.875rem;
+            width: 85%;
+          }
+
+          @include sm() {
+            font-size: 0.875rem;
+            width: 70%;
+          }
+
+          @include md() {
+            font-size: 1.2rem;
+            width: 50%;
+          }
+        }
+      }
+    }
+  }
+
+  .files-section {
+    margin: 5rem 0;
+
+    @include xs() {
+      margin: 2rem 0;
+    }
+
+    @include sm() {
+      margin: 2rem 0;
+    }
+
+    .section-title {
+      color: $primary;
+      font-size: 2rem;
+      text-align: center;
+      font-weight: bold;
+      text-transform: uppercase;
+
+      @include xs() {
+        font-size: 1.25rem;
+      }
+
+      @include sm() {
+        font-size: 1.25rem;
+      }
+
+      @include md() {
+        font-size: 1.75rem;
+      }
+    }
+  }
+}
