@@ -16,7 +16,7 @@
     <section class="downloads-section">
         <div class="container">
             <div class="downloads">
-            {% contents type="downloads" sort="position,title" limit="50" %}
+            {% contents type="downloads" sort="position" limit="50" %}
                 <h2 class="section-title">Download</h2>
                 {{ "Files" | vue({ pdfs: contents  })}}
             {% endcontents %}
