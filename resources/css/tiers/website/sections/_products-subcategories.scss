@@ -127,6 +127,12 @@
                 margin-bottom: 0.5rem;
                 text-align: left;
                 line-height: 1.2;
+                color: $primary;
+                line-clamp: 1;
+                -webkit-line-clamp: 1;
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
 
                 &:last-child {
                   margin: 0;
@@ -135,7 +141,7 @@
 
               a {
                 svg {
-                  vertical-align: text-bottom;
+                  vertical-align: baseline;
                 }
               }
             }

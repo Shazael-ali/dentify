@@ -13,10 +13,30 @@
           border-radius: 1.5rem;
           background: #fff;
 
+          @include xs() {
+            height: 400px;
+          }
+
+          @include sm() {
+            height: 400px;
+          }
+
+          @include md() {
+            height: 400px;
+          }
+
           img {
             width: 100%;
             height: 80%;
             object-fit: contain;
+
+            @include xs() {
+              height: 70%;
+            }
+
+            @include sm() {
+              height: 70%;
+            }
           }
         }
 
@@ -24,9 +44,47 @@
           margin: 3rem 0;
           color: $primary;
 
+          @include xs() {
+            margin: 1rem 0;
+          }
+
+          @include sm() {
+            margin: 1rem 0;
+          }
+
+          @include md() {
+            margin: 0;
+          }
+
+          .title {
+            @include xs() {
+              font-size: 1.25rem;
+            }
+
+            @include sm() {
+              font-size: 1.25rem;
+            }
+
+            @include md() {
+              font-size: 1.5rem;
+            }
+          }
+
           .description {
             font-size: 1.2rem;
             font-weight: 300;
+
+            @include xs() {
+              font-size: 0.875rem;
+            }
+
+            @include sm() {
+              font-size: 0.875rem;
+            }
+
+            @include md() {
+              font-size: 1rem;
+            }
           }
 
           ul {
@@ -35,6 +93,20 @@
             list-style-type: none;
             font-size: 1.1rem;
             font-weight: 300;
+
+            @include xs() {
+              font-size: 0.9rem;
+              margin: 1.2rem 0;
+            }
+
+            @include sm() {
+              font-size: 0.9rem;
+              margin: 1.2rem 0;
+            }
+
+            @include md() {
+              font-size: 1rem;
+            }
 
             li {
               &::before {
@@ -69,6 +141,7 @@
             justify-content: center;
             align-items: start;
             width: 50%;
+            max-width: 50%;
             height: 0px;
             margin-top: 0.75rem;
             border-radius: 0.5rem;
@@ -80,11 +153,32 @@
               display: flex;
               justify-content: space-between;
               width: 100%;
+              padding-top: 0.25rem;
+              border-bottom: 1px solid $primary;
 
-              p {
-                margin-bottom: 0.5rem;
+              &:first-child {
+                padding-top: 0;
+              }
+
+              &:last-child {
+                border-bottom: none;
+              }
+
+              &:only-child {
+                svg {
+                  vertical-align: text-bottom;
+                }
+              }
+
+              .file-name {
                 text-align: left;
                 line-height: 1.2;
+                line-clamp: 1;
+                width: 75%;
+                -webkit-line-clamp: 1;
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
 
                 &:last-child {
                   margin: 0;
@@ -93,7 +187,7 @@
 
               a {
                 svg {
-                  vertical-align: text-bottom;
+                  vertical-align: baseline;
                 }
               }
             }
@@ -106,11 +200,29 @@
   .description-section {
     margin: 5.75rem 0;
 
+    @include xs() {
+      margin: 2rem 0;
+    }
+
+    @include sm() {
+      margin: 2rem 0;
+    }
+
     .description {
       background: #fff;
       border-radius: 1.5rem;
       padding: 2rem 1.25rem;
       color: $primary;
+
+      @include xs() {
+        padding: 1rem;
+        border-radius: 1.25rem;
+      }
+
+      @include sm() {
+        padding: 1rem;
+        border-radius: 1.25rem;
+      }
 
       .header {
         display: flex;
@@ -118,6 +230,18 @@
 
         .section-title {
           font-weight: 600;
+
+          @include xs() {
+            font-size: 1.25rem;
+          }
+
+          @include sm() {
+            font-size: 1.25rem;
+          }
+
+          @include md() {
+            font-size: 1.25rem;
+          }
         }
 
         .icon {
@@ -131,6 +255,14 @@
               background: #000;
               border-radius: 1rem;
               transform: translateY(3px);
+
+              @include xs() {
+                width: 20px;
+              }
+
+              @include sm() {
+                width: 20px;
+              }
             }
 
             .vertical {
@@ -139,6 +271,14 @@
               height: 3px;
               background: #000;
               border-radius: 1rem;
+
+              @include xs() {
+                width: 20px;
+              }
+
+              @include sm() {
+                width: 20px;
+              }
             }
           }
         }
@@ -155,11 +295,35 @@
             .title {
               font-size: 1.5rem;
               font-weight: normal;
+
+              @include xs() {
+                font-size: 1rem;
+              }
+
+              @include sm() {
+                font-size: 1rem;
+              }
+
+              @include md() {
+                font-size: 1.25rem;
+              }
             }
 
             p {
               color: $secondary;
               font-size: 1.1rem;
+
+              @include xs() {
+                font-size: 0.85rem;
+              }
+
+              @include sm() {
+                font-size: 0.85rem;
+              }
+
+              @include md() {
+                font-size: 1rem;
+              }
             }
 
             .details-content {
@@ -168,6 +332,18 @@
 
               ul {
                 font-size: 1.4rem;
+
+                @include xs() {
+                  font-size: 1rem;
+                }
+
+                @include sm() {
+                  font-size: 1rem;
+                }
+
+                @include md() {
+                  font-size: 1.125rem;
+                }
               }
 
               .item {
@@ -203,6 +379,7 @@
 
           .details-table {
             margin-top: 1rem;
+            overflow-x: auto;
 
             table {
               table-layout: fixed;
@@ -352,11 +529,29 @@
   .description-section2 {
     margin: 5.75rem 0;
 
+    @include xs() {
+      margin: 2rem 0;
+    }
+
+    @include sm() {
+      margin: 2rem 0;
+    }
+
     .description {
       background: #fff;
       border-radius: 1.5rem;
       padding: 2rem 1.25rem;
       color: $primary;
+
+      @include xs() {
+        padding: 1rem;
+        border-radius: 1.25rem;
+      }
+
+      @include sm() {
+        padding: 1rem;
+        border-radius: 1.25rem;
+      }
 
       .header {
         display: flex;
@@ -364,6 +559,14 @@
 
         .section-title {
           font-weight: 600;
+
+          @include xs() {
+            font-size: 1.25rem;
+          }
+
+          @include sm() {
+            font-size: 1.25rem;
+          }
         }
 
         .icon {
@@ -377,6 +580,14 @@
               background: #000;
               border-radius: 1rem;
               transform: translateY(3px);
+
+              @include xs() {
+                width: 20px;
+              }
+
+              @include sm() {
+                width: 20px;
+              }
             }
 
             .vertical {
@@ -385,6 +596,14 @@
               height: 3px;
               background: #000;
               border-radius: 1rem;
+
+              @include xs() {
+                width: 20px;
+              }
+
+              @include sm() {
+                width: 20px;
+              }
             }
           }
         }
@@ -398,16 +617,40 @@
           color: $primary;
           margin-top: 2.75rem;
 
+          @include xs() {
+            margin-top: 1rem;
+          }
+
+          @include sm() {
+            margin-top: 1rem;
+          }
+
           .title {
             color: $secondary;
             font-weight: 500;
             font-size: 1.5rem;
+
+            @include xs() {
+              font-size: 1.25rem;
+            }
+
+            @include sm() {
+              font-size: 1.25rem;
+            }
           }
 
           p {
             font-size: 1.2rem;
             color: $primary;
             font-weight: 500;
+
+            @include xs() {
+              font-size: 0.875rem;
+            }
+
+            @include sm() {
+              font-size: 0.875rem;
+            }
           }
         }
 
@@ -416,10 +659,28 @@
           color: $primary;
           margin-top: 3rem;
 
+          @include xs() {
+            width: 100%;
+            margin-top: 0.5rem;
+          }
+
+          @include sm() {
+            width: 100%;
+            margin-top: 0.5rem;
+          }
+
           .title {
             color: $secondary;
             font-weight: 500;
             font-size: 1.5rem;
+
+            @include xs() {
+              font-size: 1.25rem;
+            }
+
+            @include sm() {
+              font-size: 1.25rem;
+            }
           }
 
           ul {
@@ -434,6 +695,14 @@
               font-weight: 500;
               font-size: 1.2rem;
               padding: 0.5rem 0;
+
+              @include xs() {
+                font-size: 0.875rem;
+              }
+
+              @include sm() {
+                font-size: 0.875rem;
+              }
 
               &:last-child {
                 border: none;
@@ -472,6 +741,14 @@
         box-shadow: 0 9px 18px rgba($color: #000000, $alpha: 0.03);
         border-radius: 0.5rem;
 
+        @include xs() {
+          width: 100%;
+        }
+
+        @include sm() {
+          width: 100%;
+        }
+
         thead {
           width: 100%;
           background: $secondary;
@@ -486,6 +763,14 @@
                 font-size: 1.5rem;
                 font-weight: 500;
                 padding: 0.5rem 0.75rem;
+
+                @include xs() {
+                  font-size: 1.125rem;
+                }
+
+                @include sm() {
+                  font-size: 1.125rem;
+                }
               }
             }
           }
@@ -518,6 +803,14 @@
               font-weight: 500;
               font-size: 1.1rem;
               border-bottom: 1px solid $secondary;
+
+              @include xs() {
+                font-size: 0.875rem;
+              }
+
+              @include sm() {
+                font-size: 0.875rem;
+              }
 
               &:nth-child(3) {
                 border-right: 1px solid #d1d1d1;
@@ -595,11 +888,29 @@
   .description-section3 {
     margin: 5.75rem 0;
 
+    @include xs() {
+      margin: 2rem 0;
+    }
+
+    @include sm() {
+      margin: 2rem 0;
+    }
+
     .description {
       background: #fff;
       border-radius: 1.5rem;
       padding: 2rem 1.25rem;
       color: $primary;
+
+      @include xs() {
+        padding: 1rem;
+        border-radius: 1.25rem;
+      }
+
+      @include sm() {
+        padding: 1rem;
+        border-radius: 1.25rem;
+      }
 
       .header {
         display: flex;
@@ -620,6 +931,14 @@
               background: #000;
               border-radius: 1rem;
               transform: translateY(3px);
+
+              @include xs() {
+                width: 20px;
+              }
+
+              @include sm() {
+                width: 20px;
+              }
             }
 
             .vertical {
@@ -628,6 +947,14 @@
               height: 3px;
               background: #000;
               border-radius: 1rem;
+
+              @include xs() {
+                width: 20px;
+              }
+
+              @include sm() {
+                width: 20px;
+              }
             }
           }
         }
@@ -641,6 +968,14 @@
           margin-top: 2.6rem;
           width: 50%;
 
+          @include xs() {
+            width: 100%;
+          }
+
+          @include sm() {
+            width: 100%;
+          }
+
           &:last-child {
             margin-top: 2rem;
           }
@@ -648,12 +983,28 @@
           .title {
             font-size: 1.5rem;
             font-weight: 550;
+
+            @include xs() {
+              font-size: 1.25rem;
+            }
+
+            @include sm() {
+              font-size: 1.25rem;
+            }
           }
 
           .subtitle {
             font-size: 1.2rem;
             margin: 0.8rem 0;
             color: $secondary;
+
+            @include xs() {
+              font-size: 1rem;
+            }
+
+            @include sm() {
+              font-size: 1rem;
+            }
           }
 
           .description {
@@ -661,11 +1012,27 @@
             font-size: 1.2rem;
             line-height: 1.2;
             padding: 0;
+
+            @include xs() {
+              font-size: 0.875rem;
+            }
+
+            @include sm() {
+              font-size: 0.875rem;
+            }
           }
 
           ul {
             li {
               font-weight: 550;
+            }
+
+            @include xs() {
+              font-size: 0.875rem;
+            }
+
+            @include sm() {
+              font-size: 0.875rem;
             }
           }
         }
@@ -675,6 +1042,7 @@
 
           .details-table {
             margin-top: 4rem;
+            overflow-x: auto;
 
             table {
               table-layout: fixed;
@@ -711,6 +1079,14 @@
                     padding: 0.6rem 1rem;
                     font-weight: bold;
 
+                    @include xs() {
+                      padding: 0.5rem;
+                    }
+
+                    @include sm() {
+                      padding: 0.5rem;
+                    }
+
                     &:first-child {
                       border-top-left-radius: 0.5rem;
                       text-align: left;
@@ -731,6 +1107,14 @@
                     text-align: center;
                     padding: 0.5rem 1rem;
                     font-size: 0.75rem;
+
+                    @include xs() {
+                      padding: 0.25rem;
+                    }
+
+                    @include sm() {
+                      padding: 0.25rem;
+                    }
 
                     &:first-child {
                       text-align: left;
@@ -774,12 +1158,28 @@
   .similar-products-section {
     margin-bottom: 4rem;
 
+    @include xs() {
+      margin-bottom: 2rem;
+    }
+
+    @include sm() {
+      margin-bottom: 2rem;
+    }
+
     .similar-products {
       .section-title {
         color: $primary;
         margin-bottom: 1rem;
         font-weight: 600;
         font-size: 1.75rem;
+
+        @include xs() {
+          font-size: 1.25rem;
+        }
+
+        @include sm() {
+          font-size: 1.25rem;
+        }
       }
 
       .row {
@@ -797,10 +1197,34 @@
               border-radius: 1.5rem;
               padding: 1.25rem;
 
+              @include xs() {
+                height: 300px;
+              }
+
+              @include sm() {
+                height: 300px;
+              }
+
+              @include md() {
+                height: 300px;
+              }
+
               img {
                 object-fit: contain;
                 height: 80%;
                 width: 100%;
+
+                @include xs() {
+                  height: 75%;
+                }
+
+                @include sm() {
+                  height: 75%;
+                }
+
+                @include md() {
+                  height: 75%;
+                }
               }
             }
 
@@ -810,6 +1234,21 @@
               font-weight: 600;
               color: $primary;
               text-align: center;
+
+              @include xs() {
+                margin-top: 1rem;
+                font-size: 0.875rem;
+              }
+
+              @include sm() {
+                margin-top: 1rem;
+                font-size: 0.875rem;
+              }
+
+              @include md() {
+                margin-top: 1rem;
+                font-size: 0.875rem;
+              }
             }
           }
         }

@@ -276,10 +276,26 @@
                 font-size: 1rem;
                 font-weight: bold;
                 margin: 0;
+
+                @include xs() {
+                  font-size: 0.875rem;
+                }
+
+                @include sm() {
+                  font-size: 0.875rem;
+                }
               }
 
               .position {
                 font-style: italic;
+
+                @include xs() {
+                  font-size: 0.875rem;
+                }
+
+                @include sm() {
+                  font-size: 0.875rem;
+                }
               }
 
               .img {
@@ -424,10 +440,16 @@
 
           @include xs() {
             padding: 1.25rem;
+            height: 100%;
           }
 
           @include sm() {
             padding: 1.25rem;
+            height: 100%;
+          }
+
+          @include md() {
+            height: 100%;
           }
 
           &:hover {
@@ -492,6 +514,11 @@
                 height: 120px;
               }
 
+              @include sm() {
+                width: 120px;
+                height: 120px;
+              }
+
               @include md() {
                 width: 120px;
                 height: 120px;
@@ -508,7 +535,7 @@
               font-size: 0.875rem;
             }
 
-            @include md() {
+            @include sm() {
               padding: 0;
               font-size: 0.875rem;
             }
@@ -588,6 +615,11 @@
           height: 40%;
         }
 
+        @include md() {
+          width: 50%;
+          height: 50%;
+        }
+
         .description {
           color: #fff;
           font-size: 1.75em;
@@ -603,6 +635,12 @@
 
           @include sm() {
             font-size: 1.125rem;
+            text-align: center;
+            width: 75%;
+          }
+
+          @include md() {
+            font-size: 1.5rem;
             text-align: center;
             width: 75%;
           }
@@ -810,6 +848,8 @@
     }
 
     .row {
+      align-items: center;
+
       @include xs() {
         gap: 2rem;
       }
@@ -946,17 +986,8 @@
         .contents {
           display: flex;
           align-items: center;
-          margin-top: 8rem;
           position: relative;
-          min-height: 300px;
-
-          @include xs() {
-            margin-top: 1rem;
-          }
-
-          @include sm() {
-            margin-top: 1rem;
-          }
+          min-height: 200px;
 
           .tab-content {
             opacity: 0;
@@ -1755,6 +1786,14 @@
       }
 
       @include sm() {
+        padding: 0;
+      }
+
+      @include md() {
+        padding: 0;
+      }
+
+      @include lg() {
         padding: 0;
       }
 
