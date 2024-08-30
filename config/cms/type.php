@@ -14,6 +14,10 @@ return [
         'label' => 'Downloads',
     ],
     [
+        'name' => 'about',
+        'label' => 'About',
+    ],
+    [
         'name' => 'tips',
         'label' => 'Tips',
     ],

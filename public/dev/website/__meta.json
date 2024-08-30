@@ -8,6 +8,17 @@
       "_mfc8e94adfa474a1f.695fa78d.js"
     ]
   },
+  "_EditorView.5c4c710d.js": {
+    "file": "chunk/EditorView.5c4c710d.js",
+    "imports": [
+      "_m49baed854dd4e4cd.1e92a061.js",
+      "_strings.bf0433fd.js",
+      "_m4b0a411a2715d124.59c4217e.js",
+      "_mb1c3c366dd192d39.e40b5fea.js",
+      "_mfc8e94adfa474a1f.695fa78d.js",
+      "__plugin-vue_export-helper.c27b6911.js"
+    ]
+  },
   "_EditorView.da1bde1a.js": {
     "file": "chunk/EditorView.da1bde1a.js",
     "imports": [

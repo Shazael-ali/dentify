@@ -62,7 +62,7 @@
                                 <p>
                                     Tel.: {{ "contact.tel" | setting('') }}  <br>
                                     Fax: {{ "contact.fax" | setting('') }}  <br>
-                                    {{ "contact.email" | setting('') }} 
+                                    <a href="mailto:{{ "contact.email" | setting('') }}" class="text-decoration-none">{{ "contact.email" | setting('') }}</a>
                                 </p>
                             </div>
                         </div>

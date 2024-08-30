@@ -30,7 +30,7 @@
 				{% categories type=type limit=50 sort="position" %} 
 					{% for category in categories %}
 					<div class="col col-12 col-sm-12 col-md-6 mx-auto">
-						<div class="product">
+						<div class="product" style="background: {{ category.color }}">
 							<div class="img">
 								<img src="{{ category.attrs.image.url }}"/>
 							</div>
@@ -39,7 +39,7 @@
 								<p class="description">{{ category.local.excerpt }}</p>
 								<a href="{{ category.url }}">
 									view product
-									<svg width="5" height="12" viewbox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<svg width="5" height="12" viewbox="0 0 6 11" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
 										<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="currentColor"/>
 									</svg>
 								</a>

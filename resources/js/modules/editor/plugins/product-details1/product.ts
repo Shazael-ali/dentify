@@ -20,7 +20,6 @@ export default class product {
 
   render() {
     const container: HTMLElement = document.createElement("div");
-    container.classList.add("productt");
     const app: App<Element> = createApp(Product, { data: this.data });
     this.appInstance = app.mount(container);
     return container;
@@ -32,6 +31,6 @@ export default class product {
     return { ...this.appInstance?.form() };
     // }
     // dangerToast('Error','Invalid Form Data')
-    return {};
+    // return {};
   }
 }

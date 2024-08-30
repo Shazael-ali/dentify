@@ -19,4 +19,5 @@ $setting->col2()->field("files")->label("Product Files")->type("repeater")->defa
         $content->field('file')->label('File')->type('file')->prop("accept", ["application/pdf"])->toArray(),
     ],
 ]);
+
 return $setting();
