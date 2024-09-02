@@ -117,10 +117,11 @@ onUnmounted(() => {
       margin-bottom: 0.25rem;
     }
 
-    label {
+    .form-label {
       color: $primary;
       font-weight: 600;
       font-size: 0.8rem;
+      margin-bottom: 0.25rem;
     }
 
     input,

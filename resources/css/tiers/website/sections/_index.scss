@@ -455,8 +455,6 @@
 
     .team {
       height: 700px;
-      background: url("#{$imagesPath}/home/team.png") no-repeat center;
-      background-size: 100% 100%;
       border-radius: 20px;
       display: flex;
       flex-direction: column;
@@ -641,9 +639,8 @@
                 height: 75px;
               }
 
-              .hidden {
-                height: 65px;
-                visibility: visible;
+              .description {
+                height: 80px;
               }
             }
 
@@ -670,6 +667,9 @@
             .description {
               font-size: 0.8rem;
               margin-bottom: 0;
+              height: 35px;
+              overflow: hidden;
+              transition: all 0.4s;
             }
 
             .hidden {

@@ -13,4 +13,10 @@ $setting->local()->field('infoTitle')->type('string')->label('Contact Info Secti
 
 $setting->col1()->field('pageBanner')->type('image')->label('Page Banner')->prop("accept", ["image/png", "image/jpeg"])->prop("aspect-ratio", 4 / 3);
 
+$setting->local()->field('addressLabel')->type('string')->label('Address Label');
+$setting->local()->field('contactLabel')->type('string')->label('Contact Label');
+$setting->local()->field('followLabel')->type('string')->label('Follow Label');
+$setting->local()->field('locationLabel')->type('string')->label('Location Label');
+$setting->local()->field('locationDesc')->type('string')->label('Location Description');
+
 return $setting();

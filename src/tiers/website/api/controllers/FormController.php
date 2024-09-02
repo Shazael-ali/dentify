@@ -14,4 +14,12 @@ class FormController extends Controller
         sendEmail([param('senderEmail') => param('senderName')], $subject, 'contact-form', ['data' => $data]);
         return 'success';
     }
+
+    public function actionSendDealerForm()
+    {
+        $data = post('data');
+        $subject = 'Dentify dealer contact form message';
+        sendEmail([param('senderEmail') => param('senderName')], $subject, 'dealer-contact-form', ['data' => $data]);
+        return 'success';
+    }
 }

@@ -8,6 +8,7 @@ $setting->max(1);
 
 $setting->local()->field('pageTitle')->type('string')->label('Page Title');
 $setting->local()->field('pageDesc')->type('text')->label('Page Description')->prop('rows', 8);
+$setting->col1()->field('pageBanner')->type('image')->label('Page Banner')->prop("accept", ["image/png", "image/jpeg"])->prop("aspect-ratio", 4 / 3);
 
 $setting->local()->field('aboutDescription')->type('text')->label('About Description')->prop('rows', 8);
 $setting->local()->field('aboutSignature')->type('string')->label('About Signature');

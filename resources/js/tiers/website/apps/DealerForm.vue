@@ -1,0 +1,150 @@
+<script setup lang="ts">
+import { DealerForm } from "@/forms/dealer-form";
+import { api } from "@/lib/api";
+import Button from "@/modules/bootstrap/components/Button.vue";
+import { successToast } from "@/modules/bootstrap/lib/toast";
+import StringInput from "@/modules/form/components/StringInput.vue";
+import TextInput from "@/modules/form/components/TextInput.vue";
+import { createModel } from "@/modules/form/hooks/model";
+import { computed, nextTick, onMounted, onUnmounted, ref } from "vue";
+
+const buttonRef = ref<any>(null);
+const isPrivacyChecked = ref(false);
+
+const [model, newModel, destroyModel] = createModel(DealerForm);
+
+const isFormValid = computed(() => {
+  return isPrivacyChecked.value;
+});
+
+const send = () => {
+  const data = model.value?.data;
+  model.value?.validate()?.then((valid: boolean) => {
+    if (valid) {
+      buttonRef.value.start();
+      api()
+        .track()
+        .post("/send-dealer-form", { data })
+        .then(async (res: any) => {
+          successToast(
+            "Thank you! Your message has been successfully submitted."
+          );
+          destroyModel();
+          await nextTick();
+          newModel();
+          isPrivacyChecked.value = false;
+          buttonRef.value.stop();
+        })
+        .catch((err) => {
+          buttonRef.value.stop();
+        });
+    }
+  });
+};
+
+onMounted(() => {
+  newModel();
+});
+
+onUnmounted(() => {
+  destroyModel();
+});
+</script>
+
+<template>
+  <form
+    @submit.prevent="send"
+    v-if="model"
+    class="col col-12 col-sm-12 col-md-6 dealer-form"
+  >
+    <div class="row mb-3">
+      <div class="form-group col-12 col-md-6">
+        <StringInput
+          :field="model.fullName"
+          :placeholder="model.fullName.hint"
+        />
+      </div>
+      <div class="form-group col-12 col-md-6">
+        <StringInput :field="model.email" :placeholder="model.email.hint" />
+      </div>
+    </div>
+    <div class="form-group mb-4">
+      <TextInput
+        :field="model.message"
+        :placeholder="model.message.hint"
+        rows="6"
+      />
+    </div>
+    <div class="form-group mb-4">
+      <div class="form-check">
+        <input
+          type="checkbox"
+          class="form-check-input"
+          id="privacyPolicy"
+          v-model="isPrivacyChecked"
+        />
+        <label class="form-check-label fw-normal" for="privacyPolicy">
+          Data protection is of a particularly high priority for managing
+          Dentify GmbH. I have read the privacy policy of Dentify and agree with
+          it.
+        </label>
+      </div>
+    </div>
+    <Button
+      type="submit"
+      class="btn btn-secondary submit-btn"
+      :spinner-small="true"
+      ref="buttonRef"
+      :disabled="!isFormValid"
+    >
+      Send Message
+    </Button>
+  </form>
+</template>
+
+<style lang="scss">
+@import "@scss/bootstrap";
+@import "@scss/mixins/responsive";
+
+.dealer-form {
+  margin-top: 1.6rem;
+
+  textarea {
+    resize: none;
+  }
+
+  .form-group {
+    .form-label {
+      color: $primary;
+      font-weight: 500;
+      font-size: 0.8rem;
+      margin-bottom: 0.25rem;
+    }
+
+    input:not([type="checkbox"]),
+    textarea {
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      padding: 0.5rem 1rem;
+
+      &::placeholder {
+        font-size: 0.75rem;
+        color: #bfbfbf;
+      }
+    }
+  }
+
+  .btn {
+    color: $white;
+    width: 100%;
+    border-radius: 4rem;
+    padding: 0.65rem 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .text-muted {
+    display: none;
+  }
+}
+</style>

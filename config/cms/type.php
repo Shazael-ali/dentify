@@ -6,6 +6,10 @@ return [
         'label' => 'Products',
     ],
     [
+        'name' => 'contacts',
+        'label' => 'Contacts'
+    ],
+    [
         'name' => 'videos',
         'label' => 'Videos',
     ],

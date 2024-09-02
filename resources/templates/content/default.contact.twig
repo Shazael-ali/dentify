@@ -46,7 +46,7 @@
                             <div class="img">
                                 <img src="images/location.svg" />
                             </div>
-                            <h3 class="title">Address</h3>
+                            <h3 class="title">{{ model.local.addressLabel }}</h3>
                             <div class="content">
                                 <p class="address">{{ "address.address" | setting('') }}<p>
                             </div>
@@ -57,7 +57,7 @@
                             <div class="img">
                                 <img src="images/phone.svg" />
                             </div>
-                            <h3 class="title">Contact Us</h3>
+                            <h3 class="title">{{ model.local.contactLabel }}</h3>
                             <div class="content">
                                 <p>
                                     Tel.: {{ "contact.tel" | setting('') }}  <br>
@@ -72,7 +72,7 @@
                             <div class="img">
                                 <img src="images/like.svg" />
                             </div>
-                            <h3 class="title">Follow Us</h3>
+                            <h3 class="title">{{ model.local.followLabel }}</h3>
                             <div class="content">
                                 <div class="socials">
                                     {% set instagramLink = "social.instagram" | setting('#') %}
@@ -99,9 +99,9 @@
                             <div class="img">
                                 <img src="images/map.svg" />
                             </div>
-                            <h3 class="title">Locate Us</h3>
+                            <h3 class="title">{{ model.local.locationLabel }}</h3>
                             <div class="content content-map">
-                                <p>Discover our prime location for best dental care.</p>
+                                <p>{{ model.local.locationDesc }}</p>
                                 {% set latitude = "address.latitude" | setting('') %}
                                 {% set longitude = "address.longitude" | setting('') %}
                                 {% if latitude is defined and longitude is defined %}

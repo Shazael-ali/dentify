@@ -1,3 +1,4 @@
+import { translate } from "@/lib/metadata";
 import { Field } from "@/modules/form/lib/field";
 import { Model } from "@/modules/form/lib/model";
 import { EmailRule } from "@/modules/form/rules/email";
@@ -8,7 +9,7 @@ export class ContactForm extends Model {
   get fullName(): Field {
     return this.field(
       "fullName",
-      "Full Name",
+      translate("Full Name"),
       this.initData?.fullName ?? "",
       "John David"
     );
@@ -17,7 +18,7 @@ export class ContactForm extends Model {
   get email(): Field {
     return this.field(
       "email",
-      "Email",
+      translate("Email"),
       this.initData?.email ?? "",
       "example@yourmail.com"
     );
@@ -26,7 +27,7 @@ export class ContactForm extends Model {
   get phone(): Field {
     return this.field(
       "phone",
-      "Phone Number",
+      translate("Phone Number"),
       this.initData?.phone ?? "",
       "Your number here"
     );
@@ -35,7 +36,7 @@ export class ContactForm extends Model {
   get subject(): Field {
     return this.field(
       "subject",
-      "Subject",
+      translate("Subject"),
       this.initData?.subject ?? "",
       "How we can help"
     );
@@ -44,7 +45,7 @@ export class ContactForm extends Model {
   get message(): Field {
     return this.field(
       "message",
-      "We can help you?",
+      translate("We can help you?"),
       this.initData?.message ?? "",
       "Your message..."
     );

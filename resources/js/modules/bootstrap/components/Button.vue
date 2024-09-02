@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, nextTick } from "vue";
+import { computed, ref, nextTick, watch } from "vue";
 import type {
   ButtonColor,
   ButtonType,
@@ -72,10 +72,30 @@ const stop = () => {
   });
 };
 
-defineExpose({ enable, disable, start, stop, spinning: () => loading.value, element: () => btn.value });
+watch(
+  () => disabled,
+  (newVal: boolean) => {
+    isDisabled.value = newVal;
+  }
+);
+
+defineExpose({
+  enable,
+  disable,
+  start,
+  stop,
+  spinning: () => loading.value,
+  element: () => btn.value,
+});
 </script>
 <template>
-  <button :type="type" :class="classes" :disabled="isDisabled" v-bind="$attrs" ref="btn">
+  <button
+    :type="type"
+    :class="classes"
+    :disabled="isDisabled"
+    v-bind="$attrs"
+    ref="btn"
+  >
     <template v-if="loading">
       <Spinner
         :color="spinnerColor"
