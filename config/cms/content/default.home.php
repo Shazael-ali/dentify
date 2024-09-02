@@ -30,4 +30,6 @@ $setting->local()->field("values")->label("Values")->type("repeater")->defaultVa
     ],
 ]);
 
+$setting->local()->field('footerDesc')->type('text')->label('Footer Description')->prop('rows', 8);
+
 return $setting();

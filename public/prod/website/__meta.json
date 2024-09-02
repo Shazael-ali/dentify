@@ -194,7 +194,7 @@
     "src": "resources/js/tiers/website/startup/DealerForm.ts"
   },
   "resources/js/tiers/website/startup/File.ts": {
-    "file": "apps/file.aed8be12.js",
+    "file": "apps/file.5fa3cd4a.js",
     "imports": [
       "_app.06003e38.js",
       "_init.8c12d7b4.js",
@@ -211,7 +211,7 @@
     "src": "resources/js/tiers/website/startup/File.ts"
   },
   "resources/js/tiers/website/startup/Files.ts": {
-    "file": "apps/files.91a2be05.js",
+    "file": "apps/files.1870ce24.js",
     "imports": [
       "_app.06003e38.js",
       "_init.8c12d7b4.js",

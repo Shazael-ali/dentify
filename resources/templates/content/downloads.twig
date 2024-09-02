@@ -1,14 +1,23 @@
 <div class="content-downloads">
- <section class="banner-section">
-        <div class="services-banner">
+    {% content "cms.contents.default.downloads" %}
+    <section class="banner-section">
+        <div class="services-banner" style="
+                background: linear-gradient(
+                    to left,
+                    rgba(42, 39, 96, 0.3) 0%,
+                    rgba(42, 39, 96, 0.5) 100%
+                ), url({{ content.attrs.pageBanner.url }}) no-repeat;
+                background-size: cover;
+                background-position: top left;">
             <div class="container">
                 <div class="content">
-                    <h1 class="title">we are glad to present you with the following service area.</h1>
-                    <p class="description">It provides you with technical tips, and novelties, and introduces our partners.</p>
+                    <h1 class="title">{{ content.local.pageTitle }}</h1>
+                    <p class="description">{{ content.local.pageDesc }}</p>
                 </div>
             </div>
         </div>
     </section>
+    {% endcontent %}
 
     <section class="files-section">
         <div class="container">

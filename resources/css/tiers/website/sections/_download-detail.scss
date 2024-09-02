@@ -5,15 +5,7 @@
       align-items: center;
       justify-content: center;
       color: #fff;
-      height: 110vh;
-      background: linear-gradient(
-          to left,
-          rgba($color: $primary, $alpha: 0.3) 0%,
-          rgba($color: $primary, $alpha: 0.5) 100%
-        ),
-        url("#{$imagesPath}/services/service/banner.png") no-repeat;
-      background-size: cover;
-      background-position: top left;
+      height: 100vh;
 
       @include xs() {
         background-position: center;

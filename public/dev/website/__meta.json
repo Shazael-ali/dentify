@@ -97,6 +97,34 @@
     ],
     "file": "chunk/mca8b86521a50d49d.10c13808.js"
   },
+  "_mca8b86521a50d49d.bb8ad9d6.js": {
+    "dynamicImports": [
+      "resources/js/dev/go/__vite-browser-external",
+      "resources/js/dev/go/__vite-browser-external",
+      "resources/js/dev/go/__vite-browser-external",
+      "resources/js/dev/go/__vite-browser-external",
+      "resources/js/dev/go/__vite-browser-external",
+      "resources/js/dev/go/__vite-browser-external",
+      "resources/js/dev/go/__vite-browser-external",
+      "resources/js/dev/go/__vite-browser-external"
+    ],
+    "file": "chunk/mca8b86521a50d49d.bb8ad9d6.js",
+    "isDynamicEntry": true
+  },
+  "_mca8b86521a50d49d.d9d36179.js": {
+    "dynamicImports": [
+      "resources/js/dev/go/__vite-browser-external",
+      "resources/js/dev/go/__vite-browser-external",
+      "resources/js/dev/go/__vite-browser-external",
+      "resources/js/dev/go/__vite-browser-external",
+      "resources/js/dev/go/__vite-browser-external",
+      "resources/js/dev/go/__vite-browser-external",
+      "resources/js/dev/go/__vite-browser-external",
+      "resources/js/dev/go/__vite-browser-external"
+    ],
+    "file": "chunk/mca8b86521a50d49d.d9d36179.js",
+    "isDynamicEntry": true
+  },
   "_mdb1766a8926614b5.f64753a5.js": {
     "file": "chunk/mdb1766a8926614b5.f64753a5.js"
   },
@@ -202,7 +230,7 @@
     "src": "resources/js/tiers/website/startup/DealerForm.ts"
   },
   "resources/js/tiers/website/startup/File.ts": {
-    "file": "apps/file.9afd353b.js",
+    "file": "apps/file.c55aa5e5.js",
     "imports": [
       "_app.35ed3535.js",
       "_init.8c12d7b4.js",
@@ -220,7 +248,7 @@
     "src": "resources/js/tiers/website/startup/File.ts"
   },
   "resources/js/tiers/website/startup/Files.ts": {
-    "file": "apps/files.06b2dbda.js",
+    "file": "apps/files.bd3158e2.js",
     "imports": [
       "_app.35ed3535.js",
       "_init.8c12d7b4.js",

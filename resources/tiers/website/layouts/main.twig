@@ -43,6 +43,7 @@
 							<div class="products-menu">
 								<a href="{{ categorie.url }}">{{ categorie.local.title }}</a>
 								{% categories type="products" sort="position" parent=categorie.id %}
+									{% if categories | length > 0 %}
 									<div class="menu">
 										{% for subCat in categories %}
 										<div class="product">
@@ -57,6 +58,7 @@
 										</div>
 										{% endfor %}
 									</div>
+									{% endif %}
 							 	{% endcategories %}
 							</div>
 							{% endfor %}
@@ -113,7 +115,9 @@
 					<a href="#">
 						<img src="images/logo-footer.svg" />
 					</a>
-					<p>Our passion is dental technology and the idea to provide patients with esthetic and individual dental restorations to give them back their natural beauty</p>
+					{% content "cms.contents.default.home" %}
+						<p>{{ content.local.footerDesc }}</p>
+					{% endcontent %}
 					<div class="socials">
 						<img src="images/socials/instagram.svg" />
 						<img src="images/socials/twitter.svg" />

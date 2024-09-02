@@ -51,9 +51,9 @@ const pdfs = ref([
 ]);
 
 onMounted(() => {
-  pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
-    baseUrl + "/public/prod/website/pdf.worker.min.mjs"
-  ).href;
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.worker.min.mjs";
+
   renderPDFs();
 });
 

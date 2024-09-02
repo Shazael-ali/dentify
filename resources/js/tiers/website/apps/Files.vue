@@ -19,8 +19,8 @@
 
 <script setup lang="ts">
 import { info } from "@/lib/init";
-import * as pdfjsLib from "pdfjs-dist";
 import { onMounted, ref } from "vue";
+import * as pdfjsLib from "pdfjs-dist";
 
 const baseUrl = info().url?.base.absolute;
 
@@ -34,9 +34,8 @@ const props = defineProps({
 const canvasRefs = ref<any[]>([]);
 
 onMounted(() => {
-  pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
-    baseUrl + "/public/prod/website/pdf.worker.min.mjs"
-  ).href;
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.worker.min.mjs";
 
   renderPDFs();
 });
