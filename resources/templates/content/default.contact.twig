@@ -80,15 +80,21 @@
                                     {% set facebookLink = "social.facebook" | setting('#') %}
 
                                     {% if instagramLink != '#' %}
-                                        <a href="{{ instagramLink }}"><img src="images/socials/instagram2.svg" /></a>
+                                        <a href="{{ instagramLink }}">
+                                            <img src="images/socials/Instagram2.svg" alt="Instagram"/>
+                                        </a>
                                     {% endif %}
                                     
                                     {% if twitterLink != '#' %}
-                                        <a href="{{ twitterLink }}"><img src="images/socials/twitter2.svg" /></a>
+                                        <a href="{{ twitterLink }}">
+                                            <img src="images/socials/Twitter2.svg" alt="Twitter"/>
+                                        </a>
                                     {% endif %}
                                     
                                     {% if facebookLink != '#' %}
-                                        <a href="{{ facebookLink }}"><img src="images/socials/facebook2.svg" /></a>
+                                        <a href="{{ facebookLink }}">
+                                            <img src="images/socials/Facebook2.svg" alt="Facebook"/>
+                                        </a>
                                     {% endif %}
                                 </div>
                             </div>

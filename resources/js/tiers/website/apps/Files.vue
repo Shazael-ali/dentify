@@ -18,8 +18,11 @@
 </template>
 
 <script setup lang="ts">
+import { info } from "@/lib/init";
 import * as pdfjsLib from "pdfjs-dist";
 import { onMounted, ref } from "vue";
+
+const baseUrl = info().url?.base.absolute;
 
 const props = defineProps({
   pdfs: {
@@ -31,10 +34,8 @@ const props = defineProps({
 const canvasRefs = ref<any[]>([]);
 
 onMounted(() => {
-  console.log(props.pdfs);
   pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
-    "/node_modules/pdfjs-dist/build/pdf.worker.min.mjs",
-    import.meta.url
+    baseUrl + "/public/prod/website/pdf.worker.min.mjs"
   ).href;
 
   renderPDFs();

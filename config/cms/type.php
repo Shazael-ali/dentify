@@ -6,10 +6,6 @@ return [
         'label' => 'Products',
     ],
     [
-        'name' => 'contacts',
-        'label' => 'Contacts'
-    ],
-    [
         'name' => 'videos',
         'label' => 'Videos',
     ],
@@ -18,12 +14,16 @@ return [
         'label' => 'Downloads',
     ],
     [
+        'name' => 'tips',
+        'label' => 'Tips',
+    ],
+    [
         'name' => 'about',
         'label' => 'About',
     ],
     [
-        'name' => 'tips',
-        'label' => 'Tips',
+        'name' => 'contacts',
+        'label' => 'Contacts'
     ],
     [
         'name' => 'default',

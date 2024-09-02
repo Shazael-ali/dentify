@@ -22,8 +22,8 @@
 
 <script setup lang="ts">
 import { info } from "@/lib/init";
-import * as pdfjsLib from "pdfjs-dist";
 import { onMounted, ref } from "vue";
+import * as pdfjsLib from "pdfjs-dist";
 
 const baseUrl = info().url?.base.absolute;
 
@@ -52,10 +52,8 @@ const pdfs = ref([
 
 onMounted(() => {
   pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
-    "/node_modules/pdfjs-dist/build/pdf.worker.min.mjs",
-    import.meta.url
+    baseUrl + "/public/prod/website/pdf.worker.min.mjs"
   ).href;
-
   renderPDFs();
 });
 
