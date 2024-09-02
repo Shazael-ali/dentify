@@ -18,12 +18,12 @@ return [
         'label' => 'Tips',
     ],
     [
-        'name' => 'about',
-        'label' => 'About',
-    ],
-    [
         'name' => 'contacts',
         'label' => 'Contacts'
+    ],
+    [
+        'name' => 'about',
+        'label' => 'About',
     ],
     [
         'name' => 'default',

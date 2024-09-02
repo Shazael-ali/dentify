@@ -37,146 +37,31 @@
 					</div>
 					<div class="nav-item nav-products">
 						{{ "Products" | link("/default/categories", { type: 'products' })}}
+						{% categories type="products" sort="position" %} 
 						<div class="products-dropdown">
+							{% for categorie in categories %}
 							<div class="products-menu">
-								{{ "CAD CAM Technology" | link("#")}}
-								<div class="menu">
-									<div class="product">
-										<img src="images/home/prods/product1.png" />
-										<p class="title">Shape / cad cam burs</p>
-										<a>
-											view products
-											<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-												<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
-											</svg>
-										</a>
+								<a href="{{ categorie.url }}">{{ categorie.local.title }}</a>
+								{% categories type="products" sort="position" parent=categorie.id %}
+									<div class="menu">
+										{% for subCat in categories %}
+										<div class="product">
+											<img src="{{ subCat.attrs.image.url }}" />
+											<p class="title">{{ subCat.local.title }}</p>
+											<a href="{{ 'default/contents?type=products&cid=' ~ (subCat.id) }}">
+												view products
+												<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+													<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
+												</svg>
+											</a>
+										</div>
+										{% endfor %}
 									</div>
-									<div class="product">
-										<img src="images/home/prods/product2.png" />
-										<p class="title">Elements / Card cam blanks</p>
-											<a>
-											view products
-											<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-												<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
-											</svg>
-										</a>
-									</div>
-									<div class="product">
-										<img src="images/home/prods/product3.png" />
-										<p class="title">D-Scan / Scan spray</p>
-										<a>
-											view products
-											<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-												<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
-											</svg>
-										</a>
-									</div>
-									<div class="product">
-										<img src="images/home/prods/product4.png" />
-											<p class="title">Dentiprint / Light cure resin for 3D printer</p>
-											<a>
-											view products
-											<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-												<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
-											</svg>
-										</a>
-									</div>
-								</div>
+							 	{% endcategories %}
 							</div>
-							<div class="products-menu">
-								{{ "Polishing & Grinding" | link("#")}}
-								<div class="menu">
-									<div class="product">
-										<img src="images/home/prods/product1.png" />
-										<p class="title">Shape / cad cam burs</p>
-										<a>
-											view products
-											<svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-												<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
-											</svg>
-										</a>
-									</div>
-									<div class="product">
-										<img src="images/home/prods/product2.png" />
-										<p class="title">Elements / Card cam blanks</p>
-											<a>
-											view products
-											<svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-												<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
-											</svg>
-										</a>
-									</div>
-									<div class="product">
-										<img src="images/home/prods/product3.png" />
-										<p class="title">D-Scan / Scan spray</p>
-										<a>
-											view products
-											<svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-												<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
-											</svg>
-										</a>
-									</div>
-									<div class="product">
-										<img src="images/home/prods/product4.png" />
-											<p class="title">Dentiprint / Light cure resin for 3D printer</p>
-											<a>
-											view products
-											<svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-												<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
-											</svg>
-										</a>
-									</div>
-								</div>
-							</div>
-							<div class="products-menu">
-								{{ "Model Preparation" | link("#")}}
-								<div class="menu">
-									<div class="product">
-										<img src="images/home/prods/product1.png" />
-										<p class="title">Shape / cad cam burs</p>
-										<a>
-											view products
-											<svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-												<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
-											</svg>
-										</a>
-									</div>
-									<div class="product">
-										<img src="images/home/prods/product2.png" />
-										<p class="title">Elements / Card cam blanks</p>
-											<a>
-											view products
-											<svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-												<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
-											</svg>
-										</a>
-									</div>
-									<div class="product">
-										<img src="images/home/prods/product3.png" />
-										<p class="title">D-Scan / Scan spray</p>
-										<a>
-											view products
-											<svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-												<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
-											</svg>
-										</a>
-									</div>
-									<div class="product">
-										<img src="images/home/prods/product4.png" />
-											<p class="title">Dentiprint / Light cure resin for 3D printer</p>
-											<a>
-											view products
-											<svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-												<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
-											</svg>
-										</a>
-									</div>
-								</div>
-							</div>
-							<div class="products-menu">
-								{{ "Casting Technique" | link("#")}}
-							</div>
+							{% endfor %}
 						</div>
+						{% endcategories %}
 					</div>
 					<div class="nav-item nav-services">
 						{{ "Services" | link("/default/content", { id: 'cms.contents.default.services' }) }}
@@ -257,8 +142,16 @@
 				</ul>
 			</div>
 			<div class="info">
-				<p class="company">Dentify</p>
-				<p class="date">Copyright © {{ "now" | date('Y') }}. All rights reserved</p>
+				<div class="rights">
+					&copy;
+					{{ 'All rights reserved' | t }},
+					<span class="name">{{ app().name }}</span>
+					<span class="year">{{ "now" | date("Y") }}</span>
+				</div>				
+				<div class="power">
+					{{ 'Powered by' | t }}
+					<a href="https://codendot.com" target="_blank">Codendot</a>
+				</div>
 			</div>
 		</div>
 	</footer>
