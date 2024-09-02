@@ -33,7 +33,7 @@
                                             <h2 class="title">{{ c.local.title }}</h2>
                                         </div>
                                     </a>
-                                    {% if category.attrs.files is not empty %}
+                                    {% if category.local.files is not empty %}
                                         <button class="download">
                                             <span>download</span>
                                             <svg class="icon" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -43,7 +43,7 @@
                                             </svg>
                                         </button>
                                         <div class="files">
-                                            {% for file in category.attrs.files %}
+                                            {% for file in category.local.files %}
                                                 <div class="file">
                                                     <p>{{ file.file.name }}</p>
                                                     <a href="{{ file.file.url }}" target="_blank">

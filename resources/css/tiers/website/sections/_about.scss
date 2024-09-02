@@ -30,12 +30,12 @@
         }
 
         @include sm() {
-          width: 90%;
+          width: 80%;
           margin-left: 0;
         }
 
         @include md() {
-          width: 90%;
+          width: 75%;
           margin-left: 0;
         }
 
@@ -54,6 +54,10 @@
           @include md() {
             font-size: 1.8rem;
           }
+
+          @include lg() {
+            font-size: 2.5rem;
+          }
         }
 
         .description {
@@ -71,6 +75,10 @@
 
           @include md() {
             font-size: 1.2rem;
+          }
+
+          @include lg() {
+            font-size: 1.25rem;
           }
         }
       }
@@ -111,6 +119,11 @@
 
         @include md() {
           display: none;
+        }
+
+        @include lg() {
+          width: 375px;
+          height: 375px;
         }
 
         img {
@@ -211,7 +224,7 @@
               font-weight: 500;
 
               @include md() {
-                font-size: 1.75rem;
+                font-size: 2rem;
               }
             }
 
@@ -220,8 +233,8 @@
               height: 125px;
 
               @include md() {
-                width: 175px;
-                height: 175px;
+                width: 200px;
+                height: 200px;
               }
 
               img {
@@ -241,10 +254,17 @@
 
             @include xs() {
               margin-top: 1rem;
+              gap: 0;
             }
 
             @include sm() {
               margin-top: 1rem;
+              gap: 0;
+            }
+
+            @include md() {
+              margin-top: 1rem;
+              gap: 0;
             }
 
             .content {
@@ -263,6 +283,14 @@
 
             .signature {
               margin-top: 1rem;
+
+              @include xs() {
+                margin-top: 0;
+              }
+
+              @include sm() {
+                margin-top: 0;
+              }
 
               .name {
                 font-size: 1rem;
@@ -332,7 +360,7 @@
         border-radius: 1.5rem;
 
         @include xs() {
-          height: 500px;
+          height: 400px;
         }
 
         @include sm() {
@@ -352,14 +380,12 @@
         border-radius: 1.5rem;
         padding: 1.2rem;
 
-        p {
-          @include xs() {
-            font-size: 0.875rem;
-          }
+        @include xs() {
+          font-size: 0.875rem;
+        }
 
-          @include sm() {
-            font-size: 0.875rem;
-          }
+        @include sm() {
+          font-size: 0.875rem;
         }
 
         .p5 {
@@ -437,9 +463,29 @@
             background: $secondary;
 
             .img {
+              position: relative;
+
               img {
-                filter: brightness(1);
+                transition: filter 0.3s;
               }
+
+              &::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: #fff;
+                opacity: 0;
+                transition: opacity 0.3s;
+              }
+            }
+          }
+
+          .img {
+            &::after {
+              opacity: 1;
             }
           }
 
@@ -563,6 +609,10 @@
           height: 400px;
         }
 
+        @include md() {
+          height: 650px;
+        }
+
         img {
           width: 100%;
           height: 100%;
@@ -596,7 +646,7 @@
 
         @include md() {
           width: 50%;
-          height: 50%;
+          height: 70%;
         }
 
         .description {
@@ -636,6 +686,10 @@
           @include sm() {
             width: 75px;
           }
+
+          @include md() {
+            width: 100px;
+          }
         }
       }
     }
@@ -660,6 +714,10 @@
           @include sm() {
             font-size: 1.5rem;
           }
+
+          @include md() {
+            font-size: 2rem;
+          }
         }
 
         .description {
@@ -681,13 +739,17 @@
             font-size: 0.875rem;
             margin-top: 0.875rem;
           }
+
+          @include md() {
+            margin-top: 1rem;
+          }
         }
       }
 
       .our-vision {
         border-radius: 1.5rem;
         background: linear-gradient(to bottom, #ffffff, #f3f2f2);
-        height: 100vh;
+        min-height: 720px;
         overflow: hidden;
 
         @include xs() {
@@ -885,8 +947,13 @@
             margin: 0;
           }
 
+          @include md() {
+            margin-right: 0.5rem;
+          }
+
           .tab {
             display: flex;
+            align-items: center;
             border-bottom: 2px solid #8e8ca9;
             cursor: pointer;
             text-decoration: none;
@@ -937,9 +1004,14 @@
               border-right: 2px solid #8e8ca9;
             }
 
+            @include md() {
+              padding: 1rem;
+            }
+
             .title {
               margin: 0;
               font-size: 1.6rem;
+              line-height: 1.1;
 
               @include xs() {
                 font-size: 1rem;
@@ -947,6 +1019,10 @@
 
               @include sm() {
                 font-size: 1rem;
+              }
+
+              @include md() {
+                font-size: 1.25rem;
               }
             }
 
@@ -996,6 +1072,10 @@
               @include sm() {
                 font-size: 1rem;
               }
+
+              @include md() {
+                font-size: 1.25rem;
+              }
             }
 
             .description {
@@ -1006,6 +1086,10 @@
               }
 
               @include sm() {
+                font-size: 0.85rem;
+              }
+
+              @include md() {
                 font-size: 0.85rem;
               }
             }
@@ -1113,6 +1197,10 @@
           @include sm() {
             font-size: 1.25rem;
           }
+
+          @include md() {
+            font-size: 1.75rem;
+          }
         }
 
         .description {
@@ -1131,6 +1219,10 @@
           @include sm() {
             font-size: 0.85rem;
             width: 100%;
+          }
+
+          @include md() {
+            font-size: 1rem;
           }
         }
       }
@@ -1340,13 +1432,17 @@
       @include xs() {
         font-size: 1.125rem;
         width: 85%;
-        min-height: 20rem;
+        min-height: 12rem;
       }
 
       @include sm() {
-        font-size: 1.125rem;
+        font-size: 1.25em;
         width: 85%;
-        min-height: 20rem;
+        min-height: 16rem;
+      }
+
+      @include md() {
+        font-size: 1.4rem;
       }
 
       p {
@@ -1535,6 +1631,10 @@
 
             @include sm() {
               font-size: 1rem;
+            }
+
+            @include md() {
+              font-size: 1.4rem;
             }
           }
 
