@@ -175,12 +175,14 @@
             > .dropdown {
               opacity: 1;
               visibility: visible;
+              z-index: 9999;
             }
 
             > .products-dropdown {
               opacity: 1;
               visibility: visible;
               border-top: 1px solid #f1f1f1;
+              z-index: 9999;
             }
 
             > a {
@@ -311,6 +313,15 @@
                 }
               }
 
+              &:first-child {
+                .menu {
+                  background-image: url("#{$imagesPath}/navbar-bg.png");
+                  background-repeat: no-repeat;
+                  background-position: bottom right;
+                  background-size: contain;
+                }
+              }
+
               .menu {
                 background-color: #fff;
                 display: none;
@@ -326,10 +337,6 @@
                 top: 100%;
                 width: 100%;
                 box-shadow: 0 4px 4px rgba(0, 0, 0, 0.12) inset;
-                background-image: url("#{$imagesPath}/navbar-bg.png");
-                background-repeat: no-repeat;
-                background-position: bottom right;
-                background-size: contain;
 
                 .product {
                   display: flex;
@@ -337,8 +344,8 @@
                   flex-direction: column;
 
                   img {
-                    width: 150px;
-                    height: 150px;
+                    width: 120px;
+                    height: 120px;
                     object-fit: contain;
                   }
 
@@ -373,8 +380,8 @@
               &:first-child {
                 .menu {
                   visibility: visible;
-                  opacity: 1;
                   display: flex;
+                  opacity: 1;
                 }
               }
             }
