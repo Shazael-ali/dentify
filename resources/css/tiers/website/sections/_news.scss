@@ -118,7 +118,7 @@
       }
 
       .main {
-        margin-top: 3.4rem;
+        margin-top: 2.5rem;
         background: $white;
         border-radius: 1.5rem;
         padding: 4.5rem 4rem 5rem 4.25rem;
@@ -138,109 +138,114 @@
           padding: 1rem 2rem;
         }
 
-        .content {
-          color: $primary;
-          margin-top: 2rem;
+        .row {
+          row-gap: 1rem;
+          margin-top: 0;
 
-          @include xs() {
-            margin-top: 0;
-          }
-
-          @include sm() {
-            margin-top: 0;
-          }
-
-          .title {
-            font-weight: bold;
-            margin-bottom: 1rem;
-            width: 82%;
-
-            @include xs() {
-              font-size: 1.125rem;
-              width: 100%;
-            }
-
-            @include sm() {
-              font-size: 1.125rem;
-              width: 100%;
-            }
-
-            @include md() {
-              font-size: 1.25rem;
-              width: 90%;
-            }
-          }
-
-          .description {
-            font-size: 1.4rem;
-            line-height: 1.3;
-            width: 88%;
-
-            @include xs() {
-              font-size: 0.875rem;
-              width: 100%;
-            }
-
-            @include sm() {
-              font-size: 0.875rem;
-              width: 100%;
-            }
-
-            @include md() {
-              font-size: 1rem;
-              width: 90%;
-            }
-          }
-
-          .view-btn {
-            background: $secondary;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.2rem;
-            color: $white;
-            border-radius: 0.25rem;
-            width: 70%;
-            padding: 0.7rem 0;
+          .content {
+            color: $primary;
             margin-top: 2rem;
 
             @include xs() {
-              font-size: 0.85rem;
-              margin-top: 0.5rem;
-              padding: 0.5rem 0;
-              width: 50%;
+              margin-top: 0;
             }
 
             @include sm() {
-              font-size: 0.85rem;
-              margin-top: 0.5rem;
-              padding: 0.5rem 0;
-              width: 50%;
+              margin-top: 0;
             }
 
-            @include md() {
-              font-size: 1rem;
-              margin-top: 1rem;
-              padding: 0.5rem 0;
-              width: 60%;
+            .title {
+              font-weight: bold;
+              margin-bottom: 1rem;
+              width: 82%;
+
+              @include xs() {
+                font-size: 1.125rem;
+                width: 100%;
+              }
+
+              @include sm() {
+                font-size: 1.125rem;
+                width: 100%;
+              }
+
+              @include md() {
+                font-size: 1.25rem;
+                width: 90%;
+              }
+            }
+
+            .description {
+              font-size: 1.4rem;
+              line-height: 1.3;
+              width: 88%;
+
+              @include xs() {
+                font-size: 0.875rem;
+                width: 100%;
+              }
+
+              @include sm() {
+                font-size: 0.875rem;
+                width: 100%;
+              }
+
+              @include md() {
+                font-size: 1rem;
+                width: 90%;
+              }
+            }
+
+            .view-btn {
+              background: $secondary;
+              text-decoration: none;
+              font-weight: 600;
+              font-size: 1.2rem;
+              color: $white;
+              border-radius: 0.25rem;
+              width: 70%;
+              padding: 0.7rem 0;
+              margin-top: 2rem;
+
+              @include xs() {
+                font-size: 0.85rem;
+                margin-top: 0.5rem;
+                padding: 0.5rem 0;
+                width: 50%;
+              }
+
+              @include sm() {
+                font-size: 0.85rem;
+                margin-top: 0.5rem;
+                padding: 0.5rem 0;
+                width: 50%;
+              }
+
+              @include md() {
+                font-size: 1rem;
+                margin-top: 1rem;
+                padding: 0.5rem 0;
+                width: 60%;
+              }
             }
           }
-        }
 
-        .img {
-          height: 370px;
+          .img {
+            height: 370px;
 
-          @include xs() {
-            height: 350px;
-          }
+            @include xs() {
+              height: 350px;
+            }
 
-          @include sm() {
-            height: 350px;
-          }
+            @include sm() {
+              height: 350px;
+            }
 
-          img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
+            img {
+              width: 100%;
+              height: 100%;
+              object-fit: contain;
+            }
           }
         }
       }
@@ -250,8 +255,20 @@
   .news-section {
     margin-bottom: 5rem;
 
+    @include xs() {
+      margin-bottom: 3rem;
+    }
+
+    @include sm() {
+      margin-bottom: 3rem;
+    }
+
     .news {
+      row-gap: 1rem;
+
       .row {
+        row-gap: 1rem;
+
         .item {
           color: $primary;
           background: $white;

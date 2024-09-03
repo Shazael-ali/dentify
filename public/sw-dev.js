@@ -123,6 +123,9 @@ define(['./workbox-17d7f0a1'], (function (workbox) { 'use strict';
     "url": "images/menu.svg",
     "revision": "f07e9e8663b7a0e1d6cd53cc350d053f"
   }, {
+    "url": "images/navbar-bg.png",
+    "revision": "6a9f40c5fab7a7b1a55f679f0027b73d"
+  }, {
     "url": "images/phone.svg",
     "revision": "0eb8ebbfe69f6bd6a4f5f8490aae6b7e"
   }, {

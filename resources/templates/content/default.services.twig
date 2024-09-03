@@ -25,7 +25,7 @@
             <div class="services">
                 <h2 class="section-title">{{ model.local.sectionTitle }}</h2>
                 <div class="row">
-                    <div class="col col-12 col-sm-6 col-md-6 gx-3 gy-sm-4">
+                    <div class="col col-12 col-sm-6 col-md-6 gx-3">
                         <a href="{{ path('/default/content', { id: 'cms.contents.default.tips' }) }}" class="service-link">
                             <div class="service">
                                 <img src="{{ model.attrs.serviceIcon1.url }}" class="icon" />
@@ -40,8 +40,8 @@
                             </div>
                         </a>
                     </div>
-                    <div class="col col-12 col-sm-6 col-md-6 gx-3 gy-4">
-                        <a href="/default/contents?type=news" class="service-link">
+                    <div class="col col-12 col-sm-6 col-md-6 gx-3">
+                        <a href="{{ path('/default/content', { id: 'cms.contents.default.news' }) }}" class="service-link">
                             <div class="service">
                                 <img src="{{ model.attrs.serviceIcon2.url }}" class="icon" />
                                 <h3 class="title">{{ model.local.serviceTitle2 }}</h3>
@@ -55,7 +55,7 @@
                             </div>
                         </a>
                     </div>
-                    <div class="col col-12 col-sm-6 col-md-6 gx-3 gy-4">
+                    <div class="col col-12 col-sm-6 col-md-6 gx-3">
                         <a href="{{ path('/default/content', { id: 'cms.contents.default.videos' }) }}" class="service-link">
                             <div class="service">
                                 <img src="{{ model.attrs.serviceIcon3.url }}" class="icon" />
@@ -70,7 +70,7 @@
                             </div>
                         </a>
                     </div>
-                    <div class="col col-12 col-sm-6 col-md-6 gx-3 gy-4">
+                    <div class="col col-12 col-sm-6 col-md-6 gx-3">
                         <a href="{{ path('/default/content', { id: 'cms.contents.default.downloads' }) }}" class="service-link">
                             <div class="service">
                                 <img src="{{ model.attrs.serviceIcon4.url }}" class="icon" />

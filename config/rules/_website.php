@@ -47,6 +47,13 @@ return [
             "id" => "cms.contents.default.downloads",
         ],
     ],
+    [
+        "route" => "/default/content",
+        "pattern" => "news",
+        "defaults" => [
+            "id" => "cms.contents.default.news",
+        ],
+    ],
     "content/<id:.+>" => "/default/content",
     "category/<id:.+>" => "/default/category",
     "categories/<type:.+>" => "/default/categories",

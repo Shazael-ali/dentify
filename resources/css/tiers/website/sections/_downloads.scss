@@ -88,11 +88,15 @@
     margin: 5rem 0 7rem;
 
     @include xs() {
-      margin: 2rem 0 4rem;
+      margin: 2rem 0 3rem;
     }
 
     @include sm() {
-      margin: 2rem 0 4rem;
+      margin: 2rem 0 3rem;
+    }
+
+    @include md() {
+      margin: 2rem 0 3rem;
     }
 
     .downloads {

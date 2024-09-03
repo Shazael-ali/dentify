@@ -95,6 +95,10 @@
       margin: 2rem 0;
     }
 
+    @include md() {
+      margin: 2rem 0;
+    }
+
     .row {
       .col {
         .img {
@@ -112,6 +116,10 @@
 
           @include sm() {
             height: 400px;
+          }
+
+          @include md() {
+            height: 500px;
           }
 
           img {
@@ -133,6 +141,10 @@
             margin: 0;
           }
 
+          @include md() {
+            margin: 1rem;
+          }
+
           .title {
             font-weight: 600;
             width: 75%;
@@ -146,6 +158,11 @@
               font-size: 1.125rem;
               width: 90%;
             }
+
+            @include md() {
+              font-size: 1.6rem;
+              width: 100%;
+            }
           }
 
           .description {
@@ -157,6 +174,10 @@
 
             @include sm() {
               font-size: 0.875rem;
+            }
+
+            @include md() {
+              font-size: 1rem;
             }
           }
 
@@ -176,6 +197,11 @@
               margin: 1rem 0;
             }
 
+            @include md() {
+              font-size: 1rem;
+              margin: 1rem 0;
+            }
+
             li {
               &::before {
                 content: "•";
@@ -187,7 +213,6 @@
           }
 
           .details {
-            padding: 0;
             margin: 0;
             font-size: 1.1rem;
 
@@ -197,6 +222,10 @@
 
             @include sm() {
               font-size: 0.875rem;
+            }
+
+            @include md() {
+              font-size: 1rem;
             }
           }
 
@@ -215,6 +244,11 @@
               gap: 1rem;
             }
 
+            @include md() {
+              margin-top: 1.5rem;
+              gap: 1.5rem;
+            }
+
             img {
               width: 28px;
 
@@ -224,6 +258,10 @@
 
               @include sm() {
                 width: 20px;
+              }
+
+              @include md() {
+                width: 25px;
               }
             }
           }
@@ -235,6 +273,18 @@
   .recommendation-section {
     margin-bottom: 5rem;
 
+    @include xs() {
+      margin-bottom: 3rem;
+    }
+
+    @include sm() {
+      margin-bottom: 3rem;
+    }
+
+    @include md() {
+      margin-bottom: 3rem;
+    }
+
     .news {
       .section-title {
         color: $primary;
@@ -242,6 +292,8 @@
       }
 
       .row {
+        row-gap: 1rem;
+
         .item {
           color: $primary;
           background: $white;
@@ -260,6 +312,10 @@
 
             @include sm() {
               height: 240px;
+            }
+
+            @include lg() {
+              height: 275px;
             }
 
             img {

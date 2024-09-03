@@ -95,6 +95,10 @@
       margin: 2rem 0;
     }
 
+    @include md() {
+      margin: 2rem 0;
+    }
+
     .section-title {
       color: $primary;
       font-size: 2rem;

@@ -186,6 +186,12 @@
             > a {
               color: $secondary;
             }
+
+            ~ .dropdown,
+            ~ .products-dropdown {
+              opacity: 0;
+              visibility: hidden;
+            }
           }
 
           a {
@@ -320,6 +326,10 @@
                 top: 100%;
                 width: 100%;
                 box-shadow: 0 4px 4px rgba(0, 0, 0, 0.12) inset;
+                background-image: url("#{$imagesPath}/navbar-bg.png");
+                background-repeat: no-repeat;
+                background-position: bottom right;
+                background-size: contain;
 
                 .product {
                   display: flex;
@@ -358,6 +368,18 @@
         }
 
         .nav-products {
+          &:hover {
+            .products-menu {
+              &:first-child {
+                .menu {
+                  visibility: visible;
+                  opacity: 1;
+                  display: flex;
+                }
+              }
+            }
+          }
+
           .products-dropdown {
             padding-left: 0;
             background-color: $secondary;

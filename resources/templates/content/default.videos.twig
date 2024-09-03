@@ -26,8 +26,8 @@
                 <h2 class="section-title">{{ model.local.sectionTitle }}</h2>
                 {% contents type="videos" sort="position,title" limit="50" %}
                     {% for video in contents %}
-                    <div class="row">
-                        <div class="video">
+                    <div class="items">
+                        <div class="video-item">
                             <h3 class="title">{{ video.local.title }} </h3>
                             <h4 class="subtitle">{{ video.local.subtitle }}</h4>
                             <p class="description">{{ video.local.excerpt }}</p>

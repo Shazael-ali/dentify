@@ -24,10 +24,10 @@
         <div class="container">
              <div class="tips">
                 <h2 class="section-title">{{ model.local.sectionTitle }}</h2>
-                <div class="row gy-4">
-                {% contents type="tips" sort="position,title" limit="50" %}
+                <div class="row">
+                {% contents type="tips" sort="position,title" %}
                     {% for tip in contents %}
-                    <div class="col col-12 col-sm-12 col-md-6 gx-3 gy-md-4">
+                    <div class="col col-12 col-sm-12 col-md-6 gx-3">
                         <div class="tip">
                             <div class="heading">
                                 <div class="img">

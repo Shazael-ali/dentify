@@ -79,19 +79,19 @@
                                     {% set twitterLink = "social.twitter" | setting('#') %}
                                     {% set facebookLink = "social.facebook" | setting('#') %}
 
-                                    {% if instagramLink != '#' %}
+                                    {% if instagramLink and instagramLink != '#' %}
                                         <a href="{{ instagramLink }}" target="_blank">
                                             <img src="images/socials/Instagram2.svg" alt="Instagram"/>
                                         </a>
                                     {% endif %}
                                     
-                                    {% if twitterLink != '#' %}
+                                    {% if twitterLink and twitterLink != '#' %}
                                         <a href="{{ twitterLink }}" target="_blank">
                                             <img src="images/socials/Twitter2.svg" alt="Twitter"/>
                                         </a>
                                     {% endif %}
                                     
-                                    {% if facebookLink != '#' %}
+                                    {% if facebookLink and  facebookLink != '#' %}
                                         <a href="{{ facebookLink }}" target="_blank">
                                             <img src="images/socials/Facebook2.svg" alt="Facebook"/>
                                         </a>

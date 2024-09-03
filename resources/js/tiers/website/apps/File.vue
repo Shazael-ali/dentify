@@ -1,5 +1,5 @@
 <template>
-  <div class="row gy-4">
+  <div class="row">
     <div
       v-for="(pdf, i) in props.model.locals"
       :key="i"
@@ -86,7 +86,8 @@ const renderPDFs = async () => {
 @import "@scss/mixins/responsive";
 
 .row {
-  margin-top: 1rem;
+  margin-top: 2rem;
+  row-gap: 1rem;
 
   @include xs() {
     margin-top: 0;

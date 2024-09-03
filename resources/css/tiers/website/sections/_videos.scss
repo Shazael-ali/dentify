@@ -88,15 +88,15 @@
     margin: 5rem 0 5.7rem;
 
     @include xs() {
-      margin: 2rem 0 4rem;
+      margin: 2rem 0 3rem;
     }
 
     @include sm() {
-      margin: 2rem 0 4rem;
+      margin: 2rem 0 3rem;
     }
 
     @include md() {
-      margin: 2rem 0 4rem;
+      margin: 2rem 0 3rem;
     }
 
     .videos {
@@ -121,7 +121,7 @@
         }
       }
 
-      .row {
+      .items {
         margin-top: 3.2rem;
         display: flex;
         flex-direction: column;
@@ -129,15 +129,20 @@
 
         @include xs() {
           margin-top: 1rem;
-          gap: 2.5rem;
+          gap: 2rem;
         }
 
         @include sm() {
           margin-top: 1rem;
-          gap: 2.5rem;
+          gap: 2rem;
         }
 
-        .video {
+        @include md() {
+          margin-top: 1rem;
+          gap: 3rem;
+        }
+
+        .video-item {
           .title {
             color: $secondary;
             font-size: 2.25rem;

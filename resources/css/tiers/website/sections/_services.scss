@@ -122,17 +122,18 @@
 
       .row {
         margin-top: 1.75rem;
+        row-gap: 1rem;
 
         @include xs() {
           margin-top: 1rem;
         }
 
         @include sm() {
-          margin-top: 0;
+          margin-top: 1rem;
         }
 
         @include md() {
-          margin-top: 0;
+          margin-top: 1rem;
         }
 
         .col {

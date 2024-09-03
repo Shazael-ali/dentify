@@ -45,8 +45,8 @@
                                {{ model.local.details | nl2br }}
                             </p>
                             <div class="socials">
-                                <a href="" title="Instagram" target="_blank">
-                                    <img src="images/socials/Instagram2.svg" />
+                                <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ model.url }}" title="Linkedin" target="_blank">
+                                    <img src="images/socials/Linkedin.svg" />
                                 </a>
                                 <a href="http://twitter.com/share?url={{ model.url }}" target="_blank" title="Twitter">
                                     <img src="images/socials/Twitter2.svg" />
@@ -68,9 +68,9 @@
             <div class="news">
                 <h2 class="section-title">Recommendation</h2>
                 <div class="row">
-                {% for news in contents %}
-                {% if news.id != model.id %}
-                    <div class="col col-12 col-sm-6 col-md-6 col-lg-4 gy-4">
+                {% set filtered_contents = contents|filter(news => news.id != model.id)|slice(0, 3) %}
+                {% for news in filtered_contents %}
+                    <div class="col col-12 col-sm-6 col-md-6 col-lg-4">
                         <div class="item">
                             <div class="img">
                                 <img src="{{ news.attrs.image.url }}" alt="{{ news.local.title }}" />
@@ -87,7 +87,6 @@
                             </div>
                         </div>
                     </div>
-                {% endif %}
                 {% endfor %}
                 </div> 
             </div>

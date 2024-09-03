@@ -70,7 +70,7 @@
 						<div class="dropdown">
 							<div class="menu">
 								{{ "Tips" | link("/default/content", { id: 'cms.contents.default.tips' }) }}
-								{{ "News" | link("/default/contents", { type: 'news' }) }}
+								{{ "News" | link("/default/content", { id: 'cms.contents.default.news' }) }}
 								{{ "Videos" | link("/default/content", { id: 'cms.contents.default.videos' }) }}
 								{{ "Downloads" | link("/default/content", { id: 'cms.contents.default.downloads' }) }}
 							</div>
@@ -119,9 +119,27 @@
 						<p>{{ content.local.footerDesc }}</p>
 					{% endcontent %}
 					<div class="socials">
-						<img src="images/socials/instagram.svg" />
-						<img src="images/socials/twitter.svg" />
-						<img src="images/socials/facebook.svg" />
+						{% set instagramLink = "social.instagram" | setting('#') %}
+						{% set twitterLink = "social.twitter" | setting('#') %}
+						{% set facebookLink = "social.facebook" | setting('#') %}
+
+						{% if instagramLink  and instagramLink != '#' %}
+							<a href="{{ instagramLink }}" target="_blank">
+								<img src="images/socials/instagram.svg" alt="Instagram"/>
+							</a>
+						{% endif %}
+						
+						{% if twitterLink and twitterLink != '#' %}
+							<a href="{{ twitterLink }}" target="_blank">
+								<img src="images/socials/twitter.svg" alt="Twitter"/>
+							</a>
+						{% endif %}
+						
+						{% if facebookLink and facebookLink != '#' %}
+							<a href="{{ facebookLink }}" target="_blank">
+								<img src="images/socials/facebook.svg" alt="Facebook"/>
+							</a>
+						{% endif %}
 					</div>
 				</div>
 				<ul class="footer-section col col-6 col-sm-4 col-md-3 gy-4">
@@ -140,7 +158,7 @@
 				<ul class="footer-section col col-12 col-sm-4 col-md-2 gy-4">
 					<h3>Services</h3>
 					{{ "Tips" | link("/default/content", { id: 'cms.contents.default.tips' }) }}
-					{{ "News" | link("/default/contents", { type: 'news' }) }}
+					{{ "News" | link("/default/content", { id: 'cms.contents.default.news' }) }}
 					{{ "Videos" | link("/default/content", { id: 'cms.contents.default.videos' }) }}
 					{{ "Downloads" | link("/default/content", { id: 'cms.contents.default.downloads' }) }}
 				</ul>

@@ -1,7 +1,7 @@
 {{ "News" | title }}
 {{ seo('news-' ~ language(), this.title, "", [], true) }}
 
-{% content "cms.contents.default.news" %}
+{# {% content "cms.contents.default.news" %} #}
 <div class="contents-news">
     <section class="banner-section">
         <div class="services-banner" style="
@@ -9,44 +9,46 @@
                 to left,
                 rgba(42, 39, 96, 0.3) 0%,
                 rgba(42, 39, 96, 0.5) 100%
-            ), url({{ content.attrs.pageBanner.url }}) no-repeat;
+            ), url({{ model.attrs.pageBanner.url }}) no-repeat;
             background-size: cover;
             background-position: top left;">
             <div class="container">
                 <div class="content">
-                    <h1 class="title">{{ content.local.pageTitle }}</h1>
-                    <p class="description">{{ content.local.pageDesc }}<p>
+                    <h1 class="title">{{ model.local.pageTitle }}</h1>
+                    <p class="description">{{ model.local.pageDesc }}<p>
                 </div>
             </div>
         </div>
     </section>
-{% endcontent %}
+{# {% endcontent %} #}
 
-    {% contents type=type sort="position" %}
+    {% contents type="news" sort="position" %}
     {% set featured = contents | filter(content => content.isFeatured) | first %}
-    <section class="main-news-section">
-        <div class="container">
-            <div class="news">
-                <h2 class="section-title">{{ model.local.sectionTitle }} </h2>
-                <div class="main">
-                    <div class="row">
-                        <div class="col col-12 col-sm-12 col-md-7">
-                            <div class="content">
-                                <h2 class="title">{{ featured.local.title }}</h2>
-                                <p class="description">{{ featured.local.excerpt }}</p>
-                                <a href="{{ featured.url }}" class="btn view-btn">View product</a>
+    {% if featured is defined %}
+        <section class="main-news-section">
+            <div class="container">
+                <div class="news">
+                    <h2 class="section-title">{{ model.local.sectionTitle }} </h2>
+                    <div class="main">
+                        <div class="row">
+                            <div class="col col-12 col-sm-12 col-md-7">
+                                <div class="content">
+                                    <h2 class="title">{{ featured.local.title }}</h2>
+                                    <p class="description">{{ featured.local.excerpt }}</p>
+                                    <a href="{{ featured.url }}" class="btn view-btn">View product</a>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col col-12 col-sm-12 col-md-5">
-                            <div class="img">
-                                <img src="{{ featured.attrs.image.url }}" alt="{{ featured.local.title }}" />
+                            <div class="col col-12 col-sm-12 col-md-5">
+                                <div class="img">
+                                    <img src="{{ featured.attrs.image.url }}" alt="{{ featured.local.title }}" />
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    {% endif %}
 
     <section class="news-section">
         <div class="container">
@@ -55,7 +57,7 @@
                     <div class="row">
                         {% for news in contents %}
                             {% if not news.attrs.isFeatured %}
-                            <div class="col col-12 col-sm-6 col-md-6 col-lg-4 gy-4">
+                            <div class="col col-12 col-sm-6 col-md-6 col-lg-4">
                                 <div class="item">
                                     <div class="img">
                                         <img src="{{ news.attrs.image.url }}" alt="{{ news.local.title }}" />
@@ -74,14 +76,14 @@
                             </div>
                             {% endif %}
                         {% endfor %}
-                    </div>                  
+                    </div>    
                 </div>
-                <div class="col col-12 col-sm-12 col-md-3 gy-4">
+                <div class="col col-12 col-sm-12 col-md-3">
                     <div class="archive">
                         <h2 class="title">Archive</h2>
                         <ul class="items">
-                            <li>November 2017 (1) </li>
-                            <li>May 2016 (3) </li>
+                            <li>November 2017 (1)</li>
+                            <li>May 2016 (3)</li>
                         </ul>
                     </div>
                 </div>
