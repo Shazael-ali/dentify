@@ -1,6 +1,7 @@
 {{ "News" | title }}
 {{ seo('news-' ~ language(), this.title, "", [], true) }}
 
+{% content "cms.contents.default.news" %}
 <div class="contents-news">
     <section class="banner-section">
         <div class="services-banner" style="
@@ -8,18 +9,21 @@
                 to left,
                 rgba(42, 39, 96, 0.3) 0%,
                 rgba(42, 39, 96, 0.5) 100%
-            ), url({{ model.attrs.pageBanner.url }}) no-repeat;
+            ), url({{ content.attrs.pageBanner.url }}) no-repeat;
             background-size: cover;
             background-position: top left;">
             <div class="container">
                 <div class="content">
-                    <h1 class="title">{{ model.local.pageTitle }}</h1>
-                    <p class="description">{{ model.local.pageDesc }}<p>
+                    <h1 class="title">{{ content.local.pageTitle }}</h1>
+                    <p class="description">{{ content.local.pageDesc }}<p>
                 </div>
             </div>
         </div>
     </section>
+{% endcontent %}
 
+    {% contents type=type sort="position" %}
+    {% set featured = contents | filter(content => content.isFeatured) | first %}
     <section class="main-news-section">
         <div class="container">
             <div class="news">
@@ -28,14 +32,14 @@
                     <div class="row">
                         <div class="col col-12 col-sm-12 col-md-7">
                             <div class="content">
-                                <h2 class="title">XPRESS - Precision investment for all pressable ceramics</h2>
-                                <p class="description">Dentify XPRESS is a phosphate-bounded precision investment, which has been especially developed for all pressable ceramics as well as Lithium-Disilicate. The Dentify XPRESS investment can be used in conventional or Speed casting method.</p>
-                                <a href="/default/content?id=cms.contents.default.news" class="btn view-btn">View product</a>
+                                <h2 class="title">{{ featured.local.title }}</h2>
+                                <p class="description">{{ featured.local.excerpt }}</p>
+                                <a href="{{ featured.url }}" class="btn view-btn">View product</a>
                             </div>
                         </div>
                         <div class="col col-12 col-sm-12 col-md-5">
                             <div class="img">
-                                <img src="images/services/product-news.png" />
+                                <img src="{{ featured.attrs.image.url }}" alt="{{ featured.local.title }}" />
                             </div>
                         </div>
                     </div>
@@ -49,57 +53,27 @@
             <div class="news row">
                 <div class="col col-12 col-sm-12 col-md-9 mr-lg-5">
                     <div class="row">
-                        <div class="col col-12 col-sm-6 col-md-6 col-lg-4 gy-4">
-                            <div class="item">
-                                <div class="img">
-                                    <img src="images/services/prod-news1.png" />
-                                </div>
-                                <div class="content">
-                                    <h2 class="title">DIA Polisher for the finishing of zircone</h2>
-                                    <p class="description">Zircone oxide becomes nowadays a very standard material with high demands</p>
-                                    <a class="link">
-                                        View product
-                                        <svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
-                                        </svg>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col col-12 col-sm-6 col-md-6 col-lg-4 gy-4">
-                            <div class="item">
-                                <div class="img">
-                                    <img src="images/services/prod-news2.png" />
-                                </div>
-                                <div class="content">
-                                    <h2 class="title">SKYROCK XT IV</h2>
-                                    <p class="description">The new dentify SKYROCK XT IV offers many advantages. The modern composition provides united characteristics</p>
-                                    <a class="link">
-                                        View product
-                                        <svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
-                                        </svg>
-                                    </a>
+                        {% for news in contents %}
+                            {% if not news.attrs.isFeatured %}
+                            <div class="col col-12 col-sm-6 col-md-6 col-lg-4 gy-4">
+                                <div class="item">
+                                    <div class="img">
+                                        <img src="{{ news.attrs.image.url }}" alt="{{ news.local.title }}" />
+                                    </div>
+                                    <div class="content">
+                                        <h2 class="title">{{ news.local.title }}</h2>
+                                        <p class="description">{{ news.local.excerpt }}</p>
+                                        <a class="link" href="{{ news.url }}">
+                                            View product
+                                            <svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
+                                            </svg>
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col col-12 col-sm-6 col-md-6 col-lg-4 gy-4">
-                            <div class="item">
-                                <div class="img">
-                                    <img src="images/services/prod-news3.png" />
-                                </div>
-                                <div class="content">
-                                <h2 class="title">SHINE 2-in-1 Polisher</h2>
-                                    <p class="description">2 Step Polisher for pre-sintered Zirconia The new SHINE 2in1 polisher enables a quick and easy handling of the presintered Zirconia. The ds dsd sd sd sd sd sd </p>
-                                    <a class="link">
-                                        View product
-                                        <svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
-                                        </svg>
-                                    </a>
-                                </div>
-                            </div>
-                        </div> 
+                            {% endif %}
+                        {% endfor %}
                     </div>                  
                 </div>
                 <div class="col col-12 col-sm-12 col-md-3 gy-4">
@@ -114,4 +88,5 @@
             </div>
         </div>
     </section>
+    {% endcontents %}
 </div>

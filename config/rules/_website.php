@@ -47,7 +47,7 @@ return [
             "id" => "cms.contents.default.downloads",
         ],
     ],
-    "contents/<id:.+>" => "/default/content",
+    "content/<id:.+>" => "/default/content",
     "category/<id:.+>" => "/default/category",
     "categories/<type:.+>" => "/default/categories",
     "contents/<type:.+>" => "/default/contents",

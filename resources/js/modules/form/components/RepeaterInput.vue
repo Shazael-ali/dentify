@@ -2,7 +2,7 @@
 import { Field } from "../lib/field";
 import { GroupSlots } from "./base/FieldWrapper.vue";
 import FieldWrapper from "@/modules/form/components/base/FieldWrapper.vue";
-import { ref, onMounted } from "vue";
+import { ref, onMounted, nextTick } from "vue";
 import Button from "@/modules/bootstrap/components/Button.vue";
 import Icon from "@/components/Icon.vue";
 import { mdiClose, mdiPlusThick } from "@mdi/js";
@@ -21,10 +21,11 @@ type Props = {
   noLabel?: boolean;
   base?: 10 | 12;
   layout?: any[][];
+  sameRow?: boolean;
 };
 const props = defineProps<Props>();
 
-const { field, noLabel = false, base = 12, layout } = props;
+const { field, noLabel = false, base = 12, layout, sameRow = true } = props;
 
 let models: any = [];
 const u = ref<number>(0);
@@ -63,6 +64,10 @@ const findField = (model: any, name: string) => {
   return model.fields.find((fld) => fld.name === name);
 };
 
+const getColumnClass = (row: number) => {
+  return props.sameRow ? `col-md-${base / row}` : "col-md-12";
+};
+
 onMounted(() => {
   if (Array.isArray(field.value) && field.value.length > 0) {
     field.value.forEach((data) => {
@@ -87,7 +92,7 @@ onMounted(() => {
                 <template v-for="(row, i) in layout" :key="i">
                   <div class="row">
                     <template v-for="(fld, c) in row" :key="c">
-                      <div :class="{ [`col-md-${base / row.length}`]: true }">
+                      <div :class="getColumnClass(row.length)">
                         <AttrsInput
                           :type="fld.type"
                           :field="findField(model, fld.name)"

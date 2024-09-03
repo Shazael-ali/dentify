@@ -1,0 +1,97 @@
+{{ "og:image" | og(model.attrs.image.url) }}
+{{ "og:url" | og(model.url) }}
+{{ "og:title" | og(model.local.title) }}
+{{ "og:description" | og(model.local.excerpt) }}
+{{ "og:type" | og("article") }}
+
+<div class="content-news">
+{% content "cms.contents.default.news" %}
+     <section class="banner-section">
+        <div class="services-banner" style="
+            background: linear-gradient(
+                to left,
+                rgba(42, 39, 96, 0.3) 0%,
+                rgba(42, 39, 96, 0.5) 100%
+            ), url({{ content.attrs.pageBanner.url }}) no-repeat;
+            background-size: cover;
+            background-position: top left;">
+            <div class="container">
+                <div class="content">
+                    <h1 class="title">{{ content.local.pageTitle }}</h1>
+                    <p class="description">{{ content.local.pageDesc }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endcontent %}
+
+    <section class="details-section">
+        <div class="container">
+            <div class="details">
+                <div class="row gx-4 gy-4">
+                    <div class="col col-12 col-sm-12 col-md-6">
+                        <div class="img">
+                            <img src="{{ model.attrs.image.url }}" alt="{{ model.local.title }}" />
+                        </div>
+                    </div>
+                    <div class="col col-12 col-sm-12 col-md-6">
+                        <div class="content">
+                            <h2 class="title">{{ model.local.title }}</h2>
+                            <p class="description">{{ model.local.excerpt }}</p>
+                            <ul class="features">
+                               {{ model.local.features | nl2li }}
+                            </ul>
+                            <p class="details">
+                               {{ model.local.details | nl2br }}
+                            </p>
+                            <div class="socials">
+                                <a href="" title="Instagram" target="_blank">
+                                    <img src="images/socials/Instagram2.svg" />
+                                </a>
+                                <a href="http://twitter.com/share?url={{ model.url }}" target="_blank" title="Twitter">
+                                    <img src="images/socials/Twitter2.svg" />
+                                </a>
+                                <a href="https://www.facebook.com/sharer/sharer.php?u={{ model.url }}" target="_blank" title="Facebook">
+                                    <img src="images/socials/Facebook2.svg" />
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    {% contents type="news" sort="position" %}
+    <section class="recommendation-section">
+        <div class="container">
+            <div class="news">
+                <h2 class="section-title">Recommendation</h2>
+                <div class="row">
+                {% for news in contents %}
+                {% if news.id != model.id %}
+                    <div class="col col-12 col-sm-6 col-md-6 col-lg-4 gy-4">
+                        <div class="item">
+                            <div class="img">
+                                <img src="{{ news.attrs.image.url }}" alt="{{ news.local.title }}" />
+                            </div>
+                            <div class="content">
+                                <h2 class="title">{{ news.local.title }}</h2>
+                                <p class="description">{{ news.local.excerpt }}</p>
+                                <a class="link" href="{{ news.url }}">
+                                    View product
+                                    <svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+                {% endfor %}
+                </div> 
+            </div>
+        </div>
+    </section>
+    {% endcontents %}
+</div>

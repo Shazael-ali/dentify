@@ -47,7 +47,7 @@ const blur = (e) => {
           @input="update"
           @focus="touch"
           @blur="blur"
-          :checked="field.value === trueValue"
+          :checked="field.value == trueValue"
         />
         <label class="form-check-label" :for="id">
           <slot>{{ field.label }}</slot>
