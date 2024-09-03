@@ -26,7 +26,7 @@
                 <h2 class="section-title">{{ model.local.sectionTitle }}</h2>
                 <div class="row">
                     <div class="col col-12 col-sm-6 col-md-6 gx-3 gy-sm-4">
-                        <a href="/default/content?id=cms.contents.default.tips" class="service-link">
+                        <a href="{{ path('/default/content', { id: 'cms.contents.default.tips' }) }}" class="service-link">
                             <div class="service">
                                 <img src="{{ model.attrs.serviceIcon1.url }}" class="icon" />
                                 <h3 class="title">{{ model.local.serviceTitle1 }}</h3>
@@ -56,7 +56,7 @@
                         </a>
                     </div>
                     <div class="col col-12 col-sm-6 col-md-6 gx-3 gy-4">
-                        <a href="/default/contents?type=videos" class="service-link">
+                        <a href="{{ path('/default/content', { id: 'cms.contents.default.videos' }) }}" class="service-link">
                             <div class="service">
                                 <img src="{{ model.attrs.serviceIcon3.url }}" class="icon" />
                                 <h3 class="title">{{ model.local.serviceTitle3 }}</h3>
@@ -71,7 +71,7 @@
                         </a>
                     </div>
                     <div class="col col-12 col-sm-6 col-md-6 gx-3 gy-4">
-                        <a href="/default/content?id=cms.contents.default.downloads" class="service-link">
+                        <a href="{{ path('/default/content', { id: 'cms.contents.default.downloads' }) }}" class="service-link">
                             <div class="service">
                                 <img src="{{ model.attrs.serviceIcon4.url }}" class="icon" />
                                 <h3 class="title">{{ model.local.serviceTitle4 }}</h3>

@@ -25,7 +25,11 @@
             <div class="downloads">
             {% contents type="downloads" sort="position" limit="50" %}
                 <h2 class="section-title">{{ model.local.sectionTitle }}</h2>
-                {{ "Files" | vue({ pdfs: contents  })}}
+                {% set pdfs = [] %}
+                {% for content in contents %}
+                    {% set pdfs = pdfs | merge([content.toArray([], ['locals'])]) %}
+                {% endfor %}
+                {{ "Files" | vue({ pdfs: pdfs }) }}
             {% endcontents %}
             </div>
         </div>

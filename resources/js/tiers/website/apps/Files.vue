@@ -10,7 +10,7 @@
           <div class="img">
             <canvas :ref="(el: any) => (canvasRefs[i] = el)"></canvas>
           </div>
-          <h2 class="title">{{ pdf.attrs.en_file.name }}</h2>
+          <h2 class="title">{{ pdf.title }}</h2>
         </a>
       </div>
     </div>
@@ -18,11 +18,8 @@
 </template>
 
 <script setup lang="ts">
-import { info } from "@/lib/init";
 import { onMounted, ref } from "vue";
 import * as pdfjsLib from "pdfjs-dist";
-
-const baseUrl = info().url?.base.absolute;
 
 const props = defineProps({
   pdfs: {
@@ -40,6 +37,7 @@ onMounted(() => {
   renderPDFs();
 });
 
+console.log(props.pdfs);
 const renderPDF = async (url: string, index: number) => {
   try {
     const loadingTask = pdfjsLib.getDocument(url);
@@ -67,7 +65,7 @@ const renderPDF = async (url: string, index: number) => {
 
 const renderPDFs = async () => {
   for (let i = 0; i < props.pdfs.length; i++) {
-    await renderPDF(props.pdfs[i].attrs.en_file.url, i);
+    await renderPDF(props.pdfs[i].locals[0].attrs.file.url, i);
   }
 };
 </script>

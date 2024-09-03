@@ -1,26 +1,54 @@
 <?php
 
 return [
-    // [
-    //     "route" => "/default/content",
-    //     "pattern" => "about",
-    //     "defaults" => [
-    //         "id" => "cms.contents.default.about",
-    //     ],
-    // ],
-    // [
-    //     "route" => "/default/content",
-    //     "pattern" => "why-us",
-    //     "defaults" => [
-    //         "id" => "cms.contents.default.why-us",
-    //     ],
-    // ],
-    // [
-    //     "route" => "/default/content",
-    //     "pattern" => "chairman-letter",
-    //     "defaults" => [
-    //         "id" => "cms.contents.default.chairman-letter",
-    //     ],
-    // ],
-    // 'contents/<id:.+>' => '/default/content',
+    [
+        "route" => "/",
+        "pattern" => "",
+    ],
+    [
+        "route" => "/default/content",
+        "pattern" => "about",
+        "defaults" => [
+            "id" => "cms.contents.default.about",
+        ],
+    ],
+    [
+        "route" => "/default/content",
+        "pattern" => "contact",
+        "defaults" => [
+            "id" => "cms.contents.default.contact",
+        ],
+    ],
+    [
+        "route" => "/default/content",
+        "pattern" => "services",
+        "defaults" => [
+            "id" => "cms.contents.default.services",
+        ],
+    ],
+    [
+        "route" => "/default/content",
+        "pattern" => "tips",
+        "defaults" => [
+            "id" => "cms.contents.default.tips",
+        ],
+    ],
+    [
+        "route" => "/default/content",
+        "pattern" => "videos",
+        "defaults" => [
+            "id" => "cms.contents.default.videos",
+        ],
+    ],
+    [
+        "route" => "/default/content",
+        "pattern" => "downloads",
+        "defaults" => [
+            "id" => "cms.contents.default.downloads",
+        ],
+    ],
+    "contents/<id:.+>" => "/default/content",
+    "category/<id:.+>" => "/default/category",
+    "categories/<type:.+>" => "/default/categories",
+    "contents/<type:.+>" => "/default/contents",
 ];

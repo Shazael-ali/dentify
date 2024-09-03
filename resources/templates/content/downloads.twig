@@ -21,8 +21,8 @@
 
     <section class="files-section">
         <div class="container">
-            <h2 class="section-title">{{ model.attrs.en_file.name }}</h2>
-            {{ "File" | vue({ model: model }) }}
+            <h2 class="section-title">{{ model.locals[0].attrs.file.name }}</h2>
+            {{ "File" | vue({ model: model.toArray([], ['locals']) }) }}
         </div>
     </section>
 </div>

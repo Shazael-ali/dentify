@@ -28,9 +28,6 @@
       "_m49baed854dd4e4cd.42eb6039.js"
     ]
   },
-  "_init.8c12d7b4.js": {
-    "file": "chunk/init.8c12d7b4.js"
-  },
   "_m110db13e4dc1cf62.8746c87e.js": {
     "file": "chunk/m110db13e4dc1cf62.8746c87e.js"
   },
@@ -194,10 +191,9 @@
     "src": "resources/js/tiers/website/startup/DealerForm.ts"
   },
   "resources/js/tiers/website/startup/File.ts": {
-    "file": "apps/file.5fa3cd4a.js",
+    "file": "apps/file.fe635d92.js",
     "imports": [
       "_app.06003e38.js",
-      "_init.8c12d7b4.js",
       "_mca8b86521a50d49d.10c13808.js",
       "_mb1c3c366dd192d39.c5e09be6.js",
       "_mfc8e94adfa474a1f.a0613b7d.js",
@@ -211,10 +207,9 @@
     "src": "resources/js/tiers/website/startup/File.ts"
   },
   "resources/js/tiers/website/startup/Files.ts": {
-    "file": "apps/files.1870ce24.js",
+    "file": "apps/files.6425023e.js",
     "imports": [
       "_app.06003e38.js",
-      "_init.8c12d7b4.js",
       "_mca8b86521a50d49d.10c13808.js",
       "_mb1c3c366dd192d39.c5e09be6.js",
       "_mfc8e94adfa474a1f.a0613b7d.js",

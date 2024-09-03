@@ -1,17 +1,17 @@
 <template>
   <div class="row gy-4">
     <div
-      v-for="(pdf, i) in pdfs"
+      v-for="(pdf, i) in props.model.locals"
       :key="i"
       class="col col-12 col-sm-12 col-md-6 col-lg-4"
     >
-      <div class="file" v-if="pdf.pdf">
-        <a :href="pdf.pdf.url" target="_blank">
+      <div class="file" v-if="pdf">
+        <a :href="pdf.attrs.file.url" target="_blank">
           <div class="img">
             <canvas :ref="(el: any) => (canvasRefs[i] = el)"></canvas>
             <div class="overlay">
               <img :src="baseUrl + '/images/file-download.svg'" class="icon" />
-              <span class="file-language">{{ pdf.language }}</span>
+              <span class="file-language">{{ languages[pdf.language] }}</span>
             </div>
           </div>
         </a>
@@ -34,21 +34,13 @@ const props = defineProps({
   },
 });
 
+const languages = {
+  en: "English",
+  fr: "French",
+  de: "German",
+};
+
 const canvasRefs = ref<any[]>([]);
-const pdfs = ref([
-  {
-    language: "English",
-    pdf: props.model.attrs.en_file,
-  },
-  {
-    language: "German",
-    pdf: props.model.attrs.de_file,
-  },
-  {
-    language: "French",
-    pdf: props.model.attrs.fr_file,
-  },
-]);
 
 onMounted(() => {
   pdfjsLib.GlobalWorkerOptions.workerSrc =
@@ -83,8 +75,8 @@ const renderPDF = async (url: string, index: number) => {
 };
 
 const renderPDFs = async () => {
-  for (let i = 0; i < pdfs.value.length; ++i) {
-    await renderPDF(pdfs.value[i].pdf.url, i);
+  for (let i = 0; i < props.model.locals.length; ++i) {
+    await renderPDF(props.model.locals[i].attrs.file.url, i);
   }
 };
 </script>
