@@ -1,7 +1,6 @@
 {{ "News" | title }}
 {{ seo('news-' ~ language(), this.title, "", [], true) }}
 
-{# {% content "cms.contents.default.news" %} #}
 <div class="contents-news">
     <section class="banner-section">
         <div class="services-banner" style="
@@ -20,11 +19,9 @@
             </div>
         </div>
     </section>
-{# {% endcontent %} #}
 
     {% contents type="news" sort="position" %}
-    {% set featured = contents | filter(content => content.isFeatured) | first %}
-    {% if featured is defined %}
+        {% set latest = contents|first %}
         <section class="main-news-section">
             <div class="container">
                 <div class="news">
@@ -33,14 +30,14 @@
                         <div class="row">
                             <div class="col col-12 col-sm-12 col-md-7">
                                 <div class="content">
-                                    <h2 class="title">{{ featured.local.title }}</h2>
-                                    <p class="description">{{ featured.local.excerpt }}</p>
-                                    <a href="{{ featured.url }}" class="btn view-btn">View product</a>
+                                    <h2 class="title">{{ latest.local.title }}</h2>
+                                    <p class="description">{{ latest.local.excerpt }}</p>
+                                    <a href="{{ latest.url }}" class="btn view-btn">View product</a>
                                 </div>
                             </div>
                             <div class="col col-12 col-sm-12 col-md-5">
                                 <div class="img">
-                                    <img src="{{ featured.attrs.image.url }}" alt="{{ featured.local.title }}" />
+                                    <img src="{{ latest.attrs.image.url }}" alt="{{ latest.local.title }}" />
                                 </div>
                             </div>
                         </div>
@@ -48,47 +45,46 @@
                 </div>
             </div>
         </section>
-    {% endif %}
 
-    <section class="news-section">
-        <div class="container">
-            <div class="news row">
-                <div class="col col-12 col-sm-12 col-md-9 mr-lg-5">
-                    <div class="row">
-                        {% for news in contents %}
-                            {% if not news.attrs.isFeatured %}
-                            <div class="col col-12 col-sm-6 col-md-6 col-lg-4">
-                                <div class="item">
-                                    <div class="img">
-                                        <img src="{{ news.attrs.image.url }}" alt="{{ news.local.title }}" />
-                                    </div>
-                                    <div class="content">
-                                        <h2 class="title">{{ news.local.title }}</h2>
-                                        <p class="description">{{ news.local.excerpt }}</p>
-                                        <a class="link" href="{{ news.url }}">
-                                            View product
-                                            <svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
-                                            </svg>
-                                        </a>
+        <section class="news-section">
+            <div class="container">
+                <div class="news row">
+                    <div class="col col-12 col-sm-12 col-md-9 mr-lg-5">
+                        <div class="row">
+                            {% for news in contents %}
+                                {% if news.id != latest.id %}
+                                <div class="col col-12 col-sm-6 col-md-6 col-lg-4">
+                                    <div class="item">
+                                        <div class="img">
+                                            <img src="{{ news.attrs.image.url }}" alt="{{ news.local.title }}" />
+                                        </div>
+                                        <div class="content">
+                                            <h2 class="title">{{ news.local.title }}</h2>
+                                            <p class="description">{{ news.local.excerpt }}</p>
+                                            <a class="link" href="{{ news.url }}">
+                                                View product
+                                                <svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
+                                                </svg>
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            {% endif %}
-                        {% endfor %}
-                    </div>    
-                </div>
-                <div class="col col-12 col-sm-12 col-md-3">
-                    <div class="archive">
-                        <h2 class="title">Archive</h2>
-                        <ul class="items">
-                            <li>November 2017 (1)</li>
-                            <li>May 2016 (3)</li>
-                        </ul>
+                                {% endif %}
+                            {% endfor %}
+                        </div>    
+                    </div>
+                    <div class="col col-12 col-sm-12 col-md-3">
+                        <div class="archive">
+                            <h2 class="title">Archive</h2>
+                            <ul class="items">
+                                <li>November 2017 (1)</li>
+                                <li>May 2016 (3)</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
     {% endcontents %}
 </div>

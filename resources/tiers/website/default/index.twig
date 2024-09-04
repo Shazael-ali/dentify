@@ -23,51 +23,47 @@
 			</div>
 		</div>
 	</section>
+
 	<section class="products-section" data-aos="zoom-in-up">
 		<div class="container">
 			<div class="featured-products">
 				<h2 class="section-title">{{ content.local.featuredProductsTitle }}</h2>
 				<div class="products row">
-					<div class="product col col-12 col-md-6 col-lg-6 col-xl-4">
-						<div class="img">
-							<img src="images/home/products/img1.png" />
-						</div>
-						<h3 class="title">CAD/CAM Bur Type Si</h3>
-						<a>
-							view product 
-							<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-								<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
-							</svg>
-						</a>
-					</div>
-					<div class="product col col-12 col-md-6 col-lg-6 col-xl-4 gy-4">
-						<div class="img">
-							<div class="product-hightlight">
-								<img src="images/home/stars.svg" />
-								<p>Product of the month</p>
+					{% contents type="products" sort="position" limit="1000" %}
+					{% set productOfMonth = null %}
+					{% set featuredProducts = [] %}
+					
+					{% for product in contents %}
+						{% if product.isProductOfMonth and not productOfMonth %}
+							{% set productOfMonth = product %}
+						{% endif %}
+						{% if product.isFeatured %}
+							{% set featuredProducts = featuredProducts|merge([product]) %}
+						{% endif %}
+					{% endfor %}
+					{% set featuredProducts = featuredProducts|slice(0, 3) %}
+					
+					{% for product in featuredProducts %}
+						<div class="product {{ product.id == productOfMonth.id ? "product-of-month" : ""}} col col-12 col-md-6 col-lg-6 col-xl-4">
+							<div class="img">
+								{% if product.id == productOfMonth.id %}
+									<div class="product-hightlight">
+										<img src="images/home/stars.svg" />
+										<p>Product of the month</p>
+									</div>
+								{% endif %}
+								<img src="{{ product.attrs.image.url }}" />
 							</div>
-							<img src="images/home/products/img2.png" />
+							<h3 class="title">{{ product.local.title }}</h3>
+							<a href="{{ product.url }}">
+								view product
+								<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
+								</svg>
+							</a>
 						</div>
-						<h3 class="title">Relax</h3>
-						<a>
-							view product 
-							<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-								<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
-							</svg>
-						</a>
-					</div>
-					<div class="product col col-12 col-md-6 col-lg-6 col-xl-4 gy-4">
-						<div class="img">
-							<img src="images/home/products/img3.png" />
-						</div>
-						<h3 class="title">Spot Occlusal Sprays</h3>
-						<a>
-							view product 
-							<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-								<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
-							</svg>
-						</a>
-					</div>
+					{% endfor %}	
+					{% endcontents %}
 				</div>
 			</div>
 		</div>
@@ -77,55 +73,28 @@
 		<div class="container">
 			<h2 class="section-title">{{ content.local.newsTitle }}</h2>
 			<div class="events row g-4 gy-lg-0">
-				<div class="col col-12 col-md-5 col-lg-3">
-					<div class="event">
-						<div class="img">
-							<img src="images/home/events/event1.png" />
+				{% contents type="news" sort="position" limit="1000" %}
+				    {% set featuredNews = contents|filter(news => news.isFeatured)|slice(0, 3) %}
+					{% for news in featuredNews %}
+						<div class="col col-12 col-md-5 {{ loop.index == 2 ? "col-lg-6" : "col-lg-3"}}">
+							<div class="event">
+								<div class="img">
+									<img src="{{ news.attrs.image.url }}" alt={{ news.local.title }}/>
+								</div>
+								<div class="content">
+									<h3 class="title">{{ news.local.title }}</h3>
+									<p class="description">{{ news.local.excerpt }}</p>
+									<a href="{{ news.url }}">
+										read more
+										<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="white"/>
+										</svg>
+									</a>
+								</div>
+							</div>
 						</div>
-						<div class="content">
-							<h3 class="title">SKYROCK XT IV</h3>
-							<p class="description">The new dentify SKYROCK XT IV offers many advantages</p>
-							<a>
-								read more
-								<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-									<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="white"/>
-								</svg>
-							</a>
-						</div>
-					</div>
-				</div>
-				<div class="col col-12 col-md-7 col-lg-6">
-					<div class="event">
-						<img src="images/home/events/event2.png" />
-						<div class="content">
-							<h3 class="title">XPRESS - Precision investment for all pressable ceramics</h3>
-							<p class="description">Dentify XPRESS is a phosphate-bounded precision investment, which has been especially developed for all pressable ceramics as well as Lithium-Disilicate.</p>
-							<a>
-								read more
-								<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-									<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="white"/>
-								</svg>
-							</a>
-						</div>
-					</div>
-				</div>
-				<div class="col col-12 col-md-5 col-lg-3">
-					<div class="event">
-						<div class="img">
-							<img src="images/home/events/event3.png" />				
-						</div>
-						<div class="content">
-							<h3 class="title">SHINE 2-in-1 Polisher</h3>
-							<p class="description">The new SHINE 2in1 polisher enables a quick and easy handling of the presintered Zirconia</p>
-							<a>
-								read more
-								<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-									<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="white"/>
-								</svg>
-							</a>
-						</div>
-					</div>
-				</div>
+					{% endfor %}
+				{% endcontents %}
 			</div>
 		</div>
 	</section>
@@ -138,7 +107,7 @@
 				<div class="content">
 					<h2 class="title">{{ content.local.teamTitle }}</h2>
 					<p class="description">{{ content.local.teamDesc }}</p>
-					<a>
+					<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}">
 						read more 
 						<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
 							<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2a2760"/>
@@ -160,7 +129,7 @@
 				<div class="overview col col-12 col-sm-12 col-lg-6 gy-5">
 					<div class="values row g-3">
 						{% for value in content.local.values %}
-						<div class="col col-12 col-sm-12 col-md-6 col-lg-6">
+						<div class="col col-12 col-sm-6">
 							<div class="value">
 								<h3>{{ value.title }}</h3>
 								<img src="{{ value.icon.url }}" />
@@ -171,7 +140,7 @@
 						</div>
 						{% endfor %}
 					</div>
-					<a>
+					<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#why-us">
 						Read More
 						<svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
 							<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#fff"/>

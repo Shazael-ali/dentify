@@ -166,7 +166,7 @@
 
               &:only-child {
                 svg {
-                  vertical-align: text-bottom;
+                  vertical-align: baseline;
                 }
               }
 
@@ -179,6 +179,7 @@
                 display: -webkit-box;
                 -webkit-box-orient: vertical;
                 overflow: hidden;
+                height: fit-content;
 
                 &:last-child {
                   margin: 0;

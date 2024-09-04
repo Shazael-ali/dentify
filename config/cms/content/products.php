@@ -20,4 +20,7 @@ $setting->local()->field("files")->label("Product Files")->type("repeater")->def
     ],
 ]);
 
+$setting->col3()->field('isFeatured')->label('Mark as Featured')->type('toggle')->defaultValue(0);
+$setting->col3()->field('isProductOfMonth')->label('Mark as Product of the Month')->type('toggle')->defaultValue(0);
+
 return $setting();
