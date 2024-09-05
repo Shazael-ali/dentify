@@ -21,39 +21,111 @@
 					</div>
 				</div>
 				<div class="mobile-menu">
-					<div class="menu-item">
-						<a href="#">Company</a>
+					<button type="button" class="btn-close btn-close-white" aria-label="Close"></button>
+					<div class="menu-item menu-item1">
+						<a class="item">Company</a>
 						<div class="submenu">
-							<a href="#">About Us</a>
-							<a href="#">Careers</a>
+							<div class="row text-center">
+								<div class="col col-6">
+									<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#chairman-letter">Chairman Letter</a>
+								</div>
+								<div class="col col-6">
+									<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#vision">Company vision</a>
+								</div>
+								<div class="col col-6">
+									<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#why-us">Why us</a>
+								</div>
+								<div class="col col-6">
+									<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#benefit">Benefit</a>
+								</div>
+							</div>
 						</div>
 					</div>
 					<div class="menu-item">
-						<a href="#">Products</a>
+						<a class="item">Products</a>
 						<div class="submenu">
-							<a href="#">Product 1</a>
-							<a href="#">Product 2</a>
+							<div class="row text-center">
+							{% categories type="products" sort="position" %} 
+								{% for category in categories %}
+								<div class="col col-6">
+									<a href="{{ category.url }}">{{ category.local.title }}</a>
+								</div>
+								{% endfor %}
+							{% endcategories %}
+							</div>
 						</div>
 					</div>
 					<div class="menu-item">
-						<a href="#">Services</a>
+						<a class="item">Services</a>
 						<div class="submenu">
-							<a href="#">Service 1</a>
-							<a href="#">Service 2</a>
+							<div class="row text-center">
+								<div class="col col-6">
+									{{ "Tips" | link("/default/content", { id: 'cms.contents.default.tips' }) }}
+								</div>
+								<div class="col col-6">
+									{{ "News" | link("/default/content", { id: 'cms.contents.default.news' }) }}
+								</div>
+								<div class="col col-6">
+									{{ "Videos" | link("/default/content", { id: 'cms.contents.default.videos' }) }}
+								</div>
+								<div class="col col-6">
+									{{ "Downloads" | link("/default/content", { id: 'cms.contents.default.downloads' }) }}
+								</div>
+							</div>
 						</div>
 					</div>
-					<div class="menu-item">
-						<a href="#">Contact</a>
-						<div class="submenu">
-							<a href="#">Email</a>
-							<a href="#">Phone</a>
-						</div>
+					<div>
+						{{ "Contact Us" | link("/default/content", { id: 'cms.contents.default.contact' }) }}
 					</div>
-					<div class="menu-item">
-						<a href="#">Languages</a>
-						<div class="submenu">
-							<a href="#">English</a>
-							<a href="#">Spanish</a>
+					<div class="menu-item languages-menu">
+						{% if languages() | length > 1 %}
+							<a class="selected">
+								<img src="images/flags/4x3/{{ language() == "en" ? "gb" : language() }}.svg"/>
+								{% for lang in languages() %}
+									{% if lang.value == language() %}
+										{{ lang.label }}
+									{% endif %}
+								{% endfor %}
+							</a>
+							<div class="submenu">
+								{% for lang in languages() %}
+									<a href="{{ url.current({ language: lang.value }) }}">
+										<div class="language {{ language() == lang.value ? "active" : ""}}">
+											<img src="images/flags/4x3/{{ lang.value == "en" ? "gb" : lang.value }}.svg"/>
+											<span>{{ lang.label }}</span>
+										</div>
+									</a>
+								{% endfor %}
+							</div>
+						{% endif %}
+					</div>
+					<div class="socials">
+						{% set instagramLink = "social.instagram" | setting('#') %}
+						{% set twitterLink = "social.twitter" | setting('#') %}
+						{% set facebookLink = "social.facebook" | setting('#') %}
+
+						{% if instagramLink  and instagramLink != '#' %}
+							<a href="{{ instagramLink }}" target="_blank">
+								<img src="images/socials/instagram.svg" alt="Instagram"/>
+							</a>
+						{% endif %}
+						
+						{% if twitterLink and twitterLink != '#' %}
+							<a href="{{ twitterLink }}" target="_blank">
+								<img src="images/socials/twitter.svg" alt="Twitter"/>
+							</a>
+						{% endif %}
+						
+						{% if facebookLink and facebookLink != '#' %}
+							<a href="{{ facebookLink }}" target="_blank">
+								<img src="images/socials/facebook.svg" alt="Facebook"/>
+							</a>
+						{% endif %}
+					</div>
+					<div class="info">			
+						<div class="power">
+							{{ 'Powered by' | t }}
+							<a href="https://codendot.com" target="_blank">Codendot</a>
 						</div>
 					</div>
 				</div>

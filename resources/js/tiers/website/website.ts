@@ -18,6 +18,21 @@ import "swiper/swiper-bundle.css";
 
 (() => {
   const toggleMenu = () => {
+    const menuIcon = document.querySelector(".menu-icon") as HTMLElement;
+    const mobileMenu = document.querySelector(".mobile-menu") as HTMLElement;
+    const closeBtn = document.querySelector(".btn-close") as HTMLElement;
+    const body = document.body;
+
+    menuIcon.addEventListener("click", (e) => {
+      mobileMenu.classList.add("active");
+      body.style.overflow = "hidden";
+    });
+
+    closeBtn.addEventListener("click", (e) => {
+      mobileMenu.classList.remove("active");
+      body.style.overflow = "";
+    });
+
     const menuItems = document.querySelectorAll(".mobile-menu .menu-item > a");
 
     menuItems.forEach((item) => {
@@ -33,7 +48,7 @@ import "swiper/swiper-bundle.css";
         });
 
         submenu.style.display =
-          submenu.style.display === "block" ? "none" : "block";
+          submenu.style.display === "flex" ? "none" : "flex";
       });
     });
   };
