@@ -21,8 +21,8 @@ $setting->local()->field('whyUsTitle')->type('string')->label('Why Us Section Ti
 $setting->local()->field('whyUsSubtitle')->type('string')->label('Why Us Section Subtitle');
 $setting->local()->field('whyUsDesc')->type('text')->label('Why Us Section Description')->prop('rows', 8);
 
-$content = $setting->repeater("values");
-$setting->local()->field("values")->label("Values")->type("repeater")->defaultValue([])->prop("layout", [
+$content = $setting->repeater("homeValues");
+$setting->local()->field("homeValues")->label("Values")->type("repeater")->defaultValue([])->prop("layout", [
     [
         $content->field('title')->label('Principle Title')->type('string')->toArray(),
         $content->field('desc')->label('Principle Description')->type('text')->prop('rows', 8)->toArray(),

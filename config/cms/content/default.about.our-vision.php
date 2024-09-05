@@ -17,8 +17,8 @@ $setting->local()->field('visionDesc')->type('text')->label('Vision Description'
 
 
 $setting->local()->field('valuesSectionTitle')->type('string')->label('Values Section Title');
-$content = $setting->repeater("values");
-$setting->local()->field("values")->label("Values")->type("repeater")->defaultValue([])->prop("layout", [
+$content = $setting->repeater("aboutValues");
+$setting->local()->field("aboutValues")->label("Values")->type("repeater")->defaultValue([])->prop("layout", [
     [
         $content->field('valueTitle')->label('Value Title')->type('string')->toArray(),
         $content->field('valueDesc')->label('Value Description')->type('text')->prop('rows', 8)->toArray(),

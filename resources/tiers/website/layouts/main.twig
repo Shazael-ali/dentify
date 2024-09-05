@@ -20,10 +20,44 @@
 						<img src="images/menu.svg" />					
 					</div>
 				</div>
-				<div class="menu">
-					<div class="close-icon d-lg-none w-100">
-						<button class="btn btn-close float-end"></button>
+				<div class="mobile-menu">
+					<div class="menu-item">
+						<a href="#">Company</a>
+						<div class="submenu">
+							<a href="#">About Us</a>
+							<a href="#">Careers</a>
+						</div>
 					</div>
+					<div class="menu-item">
+						<a href="#">Products</a>
+						<div class="submenu">
+							<a href="#">Product 1</a>
+							<a href="#">Product 2</a>
+						</div>
+					</div>
+					<div class="menu-item">
+						<a href="#">Services</a>
+						<div class="submenu">
+							<a href="#">Service 1</a>
+							<a href="#">Service 2</a>
+						</div>
+					</div>
+					<div class="menu-item">
+						<a href="#">Contact</a>
+						<div class="submenu">
+							<a href="#">Email</a>
+							<a href="#">Phone</a>
+						</div>
+					</div>
+					<div class="menu-item">
+						<a href="#">Languages</a>
+						<div class="submenu">
+							<a href="#">English</a>
+							<a href="#">Spanish</a>
+						</div>
+					</div>
+				</div>
+				<div class="menu">
 					<div class="nav-item nav-company">
 						{{ "Company" | link("/default/content", {id: 'cms.contents.default.about'}) }}
 						<div class="dropdown">
@@ -144,7 +178,7 @@
 				</div>
 				<ul class="footer-section col col-6 col-sm-4 col-md-3 gy-4">
 					<h3>Product</h3>
-					{% categories type="products" sort="position" limit=10 %}
+					{% categories type="products" sort="position" %}
 						{% for category in categories %}
 							<a href="{{ category.url }}">{{ category.local.title }}</a>
 						{% endfor %}

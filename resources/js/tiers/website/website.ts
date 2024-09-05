@@ -18,18 +18,23 @@ import "swiper/swiper-bundle.css";
 
 (() => {
   const toggleMenu = () => {
-    const menu = document.querySelector(".menu") as HTMLElement;
-    const menuButton = document.querySelector(".menu-icon") as HTMLElement;
-    const closeButton = document.querySelector(".close-icon") as HTMLElement;
+    const menuItems = document.querySelectorAll(".mobile-menu .menu-item > a");
 
-    menuButton?.addEventListener("click", (e) => {
-      menu.style.display = "flex";
-      document.body.style.overflowY = "hidden";
-    });
+    menuItems.forEach((item) => {
+      item.addEventListener("click", function (e) {
+        e.preventDefault();
+        const parent = this.parentElement;
+        const submenu = parent.querySelector(".submenu");
 
-    closeButton.addEventListener("click", () => {
-      menu.style.display = "none";
-      document.body.style.overflowY = "visible";
+        document.querySelectorAll(".mobile-menu .submenu").forEach((sub) => {
+          if (sub !== submenu) {
+            sub.style.display = "none";
+          }
+        });
+
+        submenu.style.display =
+          submenu.style.display === "block" ? "none" : "block";
+      });
     });
   };
 

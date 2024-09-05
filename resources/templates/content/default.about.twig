@@ -246,7 +246,7 @@
                 <div class="values">
                     <h2 class="section-title">{{ content.local.valuesSectionTitle }}</h2>
                     <div class="row">
-                        {% for value in content.local.values %}
+                        {% for value in content.local.aboutValues %}
                         <div class="col col-12 col-sm-6 col-md-6 col-lg-4">
                             <div class="value">
                                 <h3 class="title">{{ value.valueTitle }}</h3>
@@ -294,7 +294,7 @@
                     </div>
                 </div>
             </div>
-            <a href="#" class="btn contact-btn">{{ content.local.tab1ContactText }}</a>
+            <a href="{{ path('/default/content', { id: 'cms.contents.default.contact' }) }}" class="btn contact-btn">{{ content.local.tab1ContactText }}</a>
         </div>
     </section>
 

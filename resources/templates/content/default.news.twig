@@ -20,8 +20,54 @@
         </div>
     </section>
 
-    {% contents type="news" sort="position" %}
-        {% set latest = contents|first %}
+    {% contents type="news" sort="position" limit="100" %}
+        {% set archive = {} %}
+        {% set currentMonthYear = "now"|date('F Y') %}
+        {% set currentDate = "now" | date('Y-m') %}
+        {% set paramDate = get('date') %}
+        {% set filteredNews = [] %}
+        {% set latestMonthYear = null %}
+
+        {% for news in contents %}
+            {% set date = date(news.created_at) %}
+            {% set monthYear = date|date('F Y') %}
+        
+            {% if archive[monthYear] is not defined %}
+                {% set archive = archive|merge({ (monthYear): 0 }) %}
+            {% endif %}
+            {% set archive = archive|merge({ (monthYear): archive[monthYear] + 1 }) %}
+            
+            {% set newsDate = date(news.created_at)|date('Y-m') %}
+            
+            {% if paramDate is defined and newsDate == paramDate or paramDate == "" and newsDate == currentDate %}
+                {% set filteredNews = filteredNews|merge([news]) %}
+            {% endif %}
+        {% endfor %}
+        
+        {% if filteredNews is empty and paramDate == '' %}
+            {% if currentDate not in archive %}
+                {% set sortedArchive = archive|sort((a, b) => b <=> a) %}
+                {% set firstElement = sortedArchive|keys|first %}
+
+                {% for news in contents %}
+                    {% set newsDate = date(news.created_at)|date('Y-m') %}
+                    {% if newsDate == firstElement|date('Y-m') %}
+                        {% set filteredNews = filteredNews|merge([news]) %}
+                    {% endif %}
+                {% endfor %}
+
+                {% set filteredArchive = {} %}
+                {% for k, v in archive %}
+                    {% if k != firstElement %}
+                        {% set filteredArchive = filteredArchive|merge({ (k): v }) %}
+                    {% endif %}
+                {% endfor %}
+                {% set archive = filteredArchive %}
+                
+            {% endif %}
+        {% endif %}
+
+        {% set latest = filteredNews|first %}
         <section class="main-news-section">
             <div class="container">
                 <div class="news">
@@ -32,7 +78,7 @@
                                 <div class="content">
                                     <h2 class="title">{{ latest.local.title }}</h2>
                                     <p class="description">{{ latest.local.excerpt }}</p>
-                                    <a href="{{ latest.url }}" class="btn view-btn">View product</a>
+                                    <a href="{{ latest.url }}" class="btn view-btn">View details</a>
                                 </div>
                             </div>
                             <div class="col col-12 col-sm-12 col-md-5">
@@ -51,35 +97,36 @@
                 <div class="news row">
                     <div class="col col-12 col-sm-12 col-md-9 mr-lg-5">
                         <div class="row">
-                            {% for news in contents %}
+                            {% for news in filteredNews %}
                                 {% if news.id != latest.id %}
-                                <div class="col col-12 col-sm-6 col-md-6 col-lg-4">
-                                    <div class="item">
-                                        <div class="img">
-                                            <img src="{{ news.attrs.image.url }}" alt="{{ news.local.title }}" />
-                                        </div>
-                                        <div class="content">
-                                            <h2 class="title">{{ news.local.title }}</h2>
-                                            <p class="description">{{ news.local.excerpt }}</p>
-                                            <a class="link" href="{{ news.url }}">
-                                                View product
-                                                <svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
-                                                </svg>
-                                            </a>
+                                    <div class="col col-12 col-sm-6 col-md-6 col-lg-4">
+                                        <div class="item">
+                                            <div class="img">
+                                                <img src="{{ news.attrs.image.url }}" alt="{{ news.local.title }}" />
+                                            </div>
+                                            <div class="content">
+                                                <h2 class="title">{{ news.local.title }}</h2>
+                                                <p class="description">{{ news.local.excerpt }}</p>
+                                                <a class="link" href="{{ news.url }}">
+                                                    View details
+                                                    <svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
+                                                    </svg>
+                                                </a>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
                                 {% endif %}
                             {% endfor %}
-                        </div>    
+                        </div>
                     </div>
                     <div class="col col-12 col-sm-12 col-md-3">
                         <div class="archive">
                             <h2 class="title">Archive</h2>
                             <ul class="items">
-                                <li>November 2017 (1)</li>
-                                <li>May 2016 (3)</li>
+                                {% for monthYear, count in archive %}
+                                    <li><a href="{{ url.current({ date: monthYear|date('Y-m') }) }}">{{ monthYear }} ({{ count }})</a></li>
+                                {% endfor %}
                             </ul>
                         </div>
                     </div>
