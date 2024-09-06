@@ -1624,7 +1624,8 @@
             position: relative;
             padding-bottom: 0.25rem;
             margin: 0;
-            line-height: 1.2;
+            line-height: 1.1;
+            text-align: center;
 
             @include xs() {
               font-size: 1rem;
@@ -1647,7 +1648,7 @@
               position: absolute;
               bottom: 0;
               left: 50%;
-              width: 31%;
+              width: 40%;
               border-bottom: 2px solid $primary;
               transform: translateX(-50%);
             }
@@ -1656,7 +1657,7 @@
       }
 
       .tabs {
-        padding: 2rem 0.5rem;
+        padding: 2rem 1rem;
 
         @include xs() {
           padding: 2rem 0;

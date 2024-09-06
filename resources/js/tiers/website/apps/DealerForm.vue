@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { DealerForm } from "@/forms/dealer-form";
 import { api } from "@/lib/api";
+import { translate } from "@/lib/metadata";
 import Button from "@/modules/bootstrap/components/Button.vue";
 import { successToast } from "@/modules/bootstrap/lib/toast";
 import StringInput from "@/modules/form/components/StringInput.vue";
@@ -27,7 +28,9 @@ const send = () => {
         .post("/send-dealer-form", { data })
         .then(async (res: any) => {
           successToast(
-            "Thank you! Your message has been successfully submitted."
+            translate(
+              "Thank you! Your message has been successfully submitted."
+            )
           );
           destroyModel();
           await nextTick();
@@ -97,7 +100,7 @@ onUnmounted(() => {
       ref="buttonRef"
       :disabled="!isFormValid"
     >
-      Send Message
+      {{ translate("Send Message") }}
     </Button>
   </form>
 </template>

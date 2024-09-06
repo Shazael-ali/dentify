@@ -39,6 +39,7 @@ return [
     'Why us' => 'Pourquoi nous',
     'Benefit' => 'Avantage',
     'Powered by' => 'Propulsé par',
+    'Overview' => 'Aperçu',
     'Your message...' => 'Votre message...',
     'Recommendation' => 'Recommandation',
     'How we can help' => 'Comment nous pouvons aider',

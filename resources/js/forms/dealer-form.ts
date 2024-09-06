@@ -29,18 +29,14 @@ export class DealerForm extends Model {
       "message",
       translate("How can we help you?"),
       this.initData?.message ?? "",
-      "Your message..."
+      translate("Your message...")
     );
-  }
-
-  get privacy(): Field {
-    return this.field("privacy", "", this.initData?.privacy ?? false);
   }
 
   get rules(): any[] {
     return [
       [[this.fullName, this.email, this.message], StringRule],
-      [[this.fullName, this.email, this.message, this.privacy], RequiredRule],
+      [[this.fullName, this.email, this.message], RequiredRule],
       [[this.email], EmailRule],
     ];
   }

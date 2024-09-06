@@ -213,6 +213,8 @@
               display: flex;
               flex-direction: column;
               justify-content: center;
+              width: 90%;
+              margin: 0 auto;
             }
 
             @include sm() {
@@ -232,9 +234,19 @@
               width: 80px;
               height: 80px;
 
+              @include xs() {
+                width: 60px;
+                height: 60px;
+              }
+
               img {
                 width: 30px;
                 height: 30px;
+
+                @include xs() {
+                  width: 20px;
+                  height: 20px;
+                }
               }
             }
 

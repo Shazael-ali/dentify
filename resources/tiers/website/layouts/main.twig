@@ -25,19 +25,12 @@
 					<div class="menu-item menu-item1">
 						<a class="item">Company</a>
 						<div class="submenu">
-							<div class="row text-center">
-								<div class="col col-6">
-									<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#chairman-letter">{{ "Chairman Letter" | t }}</a>
-								</div>
-								<div class="col col-6">
-									<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#vision">{{ "Company vision" | t }}</a>
-								</div>
-								<div class="col col-6">
-									<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#why-us">{{ "Why us" }}</a>
-								</div>
-								<div class="col col-6">
-									<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#benefit">{{ "Benefit" }}</a>
-								</div>
+							<div class="text-center">
+								{{ "Overview" | t | link("/default/content", {id: 'cms.contents.default.about'}) }}
+								<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#chairman-letter">{{ "Chairman Letter" | t }}</a>
+								<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#vision">{{ "Company vision" | t }}</a>
+								<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#why-us">{{ "Why us" }}</a>
+								<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#benefit">{{ "Benefit" }}</a>
 							</div>
 						</div>
 					</div>
@@ -45,11 +38,10 @@
 						<a class="item">{{ "Products" | t }}</a>
 						<div class="submenu">
 							<div class="row text-center">
+							{{ "Overview" | t | link("/default/categories", { type: 'products' })}}
 							{% categories type="products" sort="position" %} 
 								{% for category in categories %}
-								<div class="col col-6">
 									<a href="{{ category.url }}">{{ category.local.title }}</a>
-								</div>
 								{% endfor %}
 							{% endcategories %}
 							</div>
@@ -59,18 +51,11 @@
 						<a class="item">{{ "Services" | t }}</a>
 						<div class="submenu">
 							<div class="row text-center">
-								<div class="col col-6">
+									{{ "Overview" | t | link("/default/content", { id: 'cms.contents.default.services' }) }}
 									{{ "Tips" | t | link("/default/content", { id: 'cms.contents.default.tips' }) }}
-								</div>
-								<div class="col col-6">
 									{{ "News" | t | link("/default/content", { id: 'cms.contents.default.news' }) }}
-								</div>
-								<div class="col col-6">
 									{{ "Videos" | t | link("/default/content", { id: 'cms.contents.default.videos' }) }}
-								</div>
-								<div class="col col-6">
 									{{ "Downloads" | t | link("/default/content", { id: 'cms.contents.default.downloads' }) }}
-								</div>
 							</div>
 						</div>
 					</div>
