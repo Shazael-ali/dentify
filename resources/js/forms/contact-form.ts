@@ -29,7 +29,7 @@ export class ContactForm extends Model {
       "phone",
       translate("Phone Number"),
       this.initData?.phone ?? "",
-      "Your number here"
+      translate("Your number here")
     );
   }
 
@@ -38,16 +38,16 @@ export class ContactForm extends Model {
       "subject",
       translate("Subject"),
       this.initData?.subject ?? "",
-      "How we can help"
+      translate("How we can help")
     );
   }
 
   get message(): Field {
     return this.field(
       "message",
-      translate("We can help you?"),
+      translate("How can we help you?"),
       this.initData?.message ?? "",
-      "Your message..."
+      translate("Your message...")
     );
   }
 

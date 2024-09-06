@@ -654,6 +654,21 @@
         border-bottom: 2px solid $secondary;
         width: fit-content;
         font-weight: bold;
+        inline-size: min-width;
+        word-break: break-word;
+        hyphens: auto;
+
+        @include xs() {
+          padding-bottom: 0.5rem;
+        }
+
+        @include sm() {
+          padding-bottom: 0.5rem;
+        }
+
+        @include md() {
+          padding-bottom: 0.75rem;
+        }
       }
 
       a {

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ContactForm } from "@/forms/contact-form";
 import { api } from "@/lib/api";
+import { translate } from "@/lib/metadata";
 import Button from "@/modules/bootstrap/components/Button.vue";
 import { successToast } from "@/modules/bootstrap/lib/toast";
 import PhoneInput from "@/modules/form/components/PhoneInput.vue";
@@ -22,7 +23,9 @@ const send = () => {
         .post("/send-form", { data })
         .then(async (res: any) => {
           successToast(
-            "Thank you! Your message has been successfully submitted."
+            translate(
+              "Thank you! Your message has been successfully submitted."
+            )
           );
           destroyModel();
           await nextTick();
@@ -84,7 +87,7 @@ onUnmounted(() => {
       :spinner-small="true"
       ref="buttonRef"
     >
-      Send Message
+      {{ translate("Send Message") }}
     </Button>
   </form>
 </template>

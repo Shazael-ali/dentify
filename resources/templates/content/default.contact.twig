@@ -111,7 +111,7 @@
                                 {% set latitude = "address.latitude" | setting('') %}
                                 {% set longitude = "address.longitude" | setting('') %}
                                 {% if latitude is defined and longitude is defined %}
-                                    <a class="map-link" href="https://www.google.com/maps/place/@{{ latitude }},{{ longitude }},18z" target="_blank">View map</a>
+                                    <a class="map-link" href="https://www.google.com/maps/place/@{{ latitude }},{{ longitude }},18z" target="_blank">{{ "View map" | t }}</a>
                                 {% endif %}
                             </div>
                         </div>

@@ -27,7 +27,7 @@ export class DealerForm extends Model {
   get message(): Field {
     return this.field(
       "message",
-      translate("We can help you?"),
+      translate("How can we help you?"),
       this.initData?.message ?? "",
       "Your message..."
     );

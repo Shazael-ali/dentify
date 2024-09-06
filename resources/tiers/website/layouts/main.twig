@@ -27,22 +27,22 @@
 						<div class="submenu">
 							<div class="row text-center">
 								<div class="col col-6">
-									<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#chairman-letter">Chairman Letter</a>
+									<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#chairman-letter">{{ "Chairman Letter" | t }}</a>
 								</div>
 								<div class="col col-6">
-									<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#vision">Company vision</a>
+									<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#vision">{{ "Company vision" | t }}</a>
 								</div>
 								<div class="col col-6">
-									<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#why-us">Why us</a>
+									<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#why-us">{{ "Why us" }}</a>
 								</div>
 								<div class="col col-6">
-									<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#benefit">Benefit</a>
+									<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#benefit">{{ "Benefit" }}</a>
 								</div>
 							</div>
 						</div>
 					</div>
 					<div class="menu-item">
-						<a class="item">Products</a>
+						<a class="item">{{ "Products" | t }}</a>
 						<div class="submenu">
 							<div class="row text-center">
 							{% categories type="products" sort="position" %} 
@@ -56,26 +56,26 @@
 						</div>
 					</div>
 					<div class="menu-item">
-						<a class="item">Services</a>
+						<a class="item">{{ "Services" | t }}</a>
 						<div class="submenu">
 							<div class="row text-center">
 								<div class="col col-6">
-									{{ "Tips" | link("/default/content", { id: 'cms.contents.default.tips' }) }}
+									{{ "Tips" | t | link("/default/content", { id: 'cms.contents.default.tips' }) }}
 								</div>
 								<div class="col col-6">
-									{{ "News" | link("/default/content", { id: 'cms.contents.default.news' }) }}
+									{{ "News" | t | link("/default/content", { id: 'cms.contents.default.news' }) }}
 								</div>
 								<div class="col col-6">
-									{{ "Videos" | link("/default/content", { id: 'cms.contents.default.videos' }) }}
+									{{ "Videos" | t | link("/default/content", { id: 'cms.contents.default.videos' }) }}
 								</div>
 								<div class="col col-6">
-									{{ "Downloads" | link("/default/content", { id: 'cms.contents.default.downloads' }) }}
+									{{ "Downloads" | t | link("/default/content", { id: 'cms.contents.default.downloads' }) }}
 								</div>
 							</div>
 						</div>
 					</div>
 					<div>
-						{{ "Contact Us" | link("/default/content", { id: 'cms.contents.default.contact' }) }}
+						{{ "Contact Us" | t | link("/default/content", { id: 'cms.contents.default.contact' }) }}
 					</div>
 					<div class="menu-item languages-menu">
 						{% if languages() | length > 1 %}
@@ -90,9 +90,9 @@
 							<div class="submenu">
 								{% for lang in languages() %}
 									<a href="{{ url.current({ language: lang.value }) }}">
-										<div class="language {{ language() == lang.value ? "active" : ""}}">
+										<div class="language">
 											<img src="images/flags/4x3/{{ lang.value == "en" ? "gb" : lang.value }}.svg"/>
-											<span>{{ lang.label }}</span>
+											<span class="{{ language() == lang.value ? "fw-bold" : ""}}">{{ lang.label }}</span>
 										</div>
 									</a>
 								{% endfor %}
@@ -131,18 +131,18 @@
 				</div>
 				<div class="menu">
 					<div class="nav-item nav-company">
-						{{ "Company" | link("/default/content", {id: 'cms.contents.default.about'}) }}
+						{{ "Company" | t | link("/default/content", {id: 'cms.contents.default.about'}) }}
 						<div class="dropdown">
 							<div class="menu">
-								<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#chairman-letter">Chairman Letter</a>
-								<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#vision">Company vision</a>
-								<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#why-us">Why us</a>
-								<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#benefit">Benefit</a>
+								<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#chairman-letter">{{ "Chairman Letter" | t }}</a>
+								<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#vision">{{ "Company vision" | t }}</a>
+								<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#why-us">{{ "Why us" | t }}</a>
+								<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#benefit">{{ "Benefit" | t }}</a>
 							</div>
 						</div>
 					</div>
 					<div class="nav-item nav-products">
-						{{ "Products" | link("/default/categories", { type: 'products' })}}
+						{{ "Products" | t | link("/default/categories", { type: 'products' })}}
 						{% categories type="products" sort="position" %} 
 						<div class="products-dropdown">
 							{% for categorie in categories %}
@@ -156,7 +156,7 @@
 											<img src="{{ subCat.attrs.image.url }}" />
 											<p class="title">{{ subCat.local.title }}</p>
 											<a href="{{ 'default/contents?type=products&cid=' ~ (subCat.id) }}">
-												view products
+												{{ "view products" | t }}
 												<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
 													<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
 												</svg>
@@ -172,18 +172,18 @@
 						{% endcategories %}
 					</div>
 					<div class="nav-item nav-services">
-						{{ "Services" | link("/default/content", { id: 'cms.contents.default.services' }) }}
+						{{ "Services" | t | link("/default/content", { id: 'cms.contents.default.services' }) }}
 						<div class="dropdown">
 							<div class="menu">
-								{{ "Tips" | link("/default/content", { id: 'cms.contents.default.tips' }) }}
-								{{ "News" | link("/default/content", { id: 'cms.contents.default.news' }) }}
-								{{ "Videos" | link("/default/content", { id: 'cms.contents.default.videos' }) }}
-								{{ "Downloads" | link("/default/content", { id: 'cms.contents.default.downloads' }) }}
+								{{ "Tips" | t | link("/default/content", { id: 'cms.contents.default.tips' }) }}
+								{{ "News" | t | link("/default/content", { id: 'cms.contents.default.news' }) }}
+								{{ "Videos" | t | link("/default/content", { id: 'cms.contents.default.videos' }) }}
+								{{ "Downloads" | t | link("/default/content", { id: 'cms.contents.default.downloads' }) }}
 							</div>
 						</div>
 					</div>
 					<div class="nav-item">
-						{{ "Contact Us" | link("/default/content", { id: 'cms.contents.default.contact' }) }}
+						{{ "Contact Us" | t | link("/default/content", { id: 'cms.contents.default.contact' }) }}
 					</div>
 					{% if languages() | length > 1 %}
 					<div class="nav-item languages">
@@ -249,7 +249,7 @@
 					</div>
 				</div>
 				<ul class="footer-section col col-6 col-sm-4 col-md-3 gy-4">
-					<h3>Product</h3>
+					<h3>{{ "Product" | t }}</h3>
 					{% categories type="products" sort="position" %}
 						{% for category in categories %}
 							<a href="{{ category.url }}">{{ category.local.title }}</a>
@@ -258,15 +258,15 @@
 				</ul>
 				<ul class="footer-section col col-6 col-sm-4 col-md-3 gy-4">
 					<h3>Dentify</h3>
-					{{ "About Us" | link("/default/content", { id: 'cms.contents.default.about' }) }}
-					{{ "Contact Us" | link("/default/content", { id: 'cms.contents.default.contact' }) }}
+					{{ "About Us" | t | link("/default/content", { id: 'cms.contents.default.about' }) }}
+					{{ "Contact Us" | t | link("/default/content", { id: 'cms.contents.default.contact' }) }}
 				</ul>
 				<ul class="footer-section col col-12 col-sm-4 col-md-2 gy-4">
-					<h3>Services</h3>
-					{{ "Tips" | link("/default/content", { id: 'cms.contents.default.tips' }) }}
-					{{ "News" | link("/default/content", { id: 'cms.contents.default.news' }) }}
-					{{ "Videos" | link("/default/content", { id: 'cms.contents.default.videos' }) }}
-					{{ "Downloads" | link("/default/content", { id: 'cms.contents.default.downloads' }) }}
+					<h3>{{ "Services" | t }}</h3>
+					{{ "Tips" | t | link("/default/content", { id: 'cms.contents.default.tips' }) }}
+					{{ "News" | t | link("/default/content", { id: 'cms.contents.default.news' }) }}
+					{{ "Videos" | t | link("/default/content", { id: 'cms.contents.default.videos' }) }}
+					{{ "Downloads" | t | link("/default/content", { id: 'cms.contents.default.downloads' }) }}
 				</ul>
 			</div>
 			<div class="info">

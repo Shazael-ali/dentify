@@ -49,14 +49,14 @@
 								{% if product.id == productOfMonth.id %}
 									<div class="product-hightlight">
 										<img src="images/home/stars.svg" />
-										<p>Product of the month</p>
+										<p>{{ "Product of the month" | t }}</p>
 									</div>
 								{% endif %}
 								<img src="{{ product.attrs.image.url }}" />
 							</div>
 							<h3 class="title">{{ product.local.title }}</h3>
 							<a href="{{ product.url }}">
-								view product
+								{{ "view product" | t }}
 								<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
 									<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
 								</svg>
@@ -85,7 +85,7 @@
 									<h3 class="title">{{ news.local.title }}</h3>
 									<p class="description">{{ news.local.excerpt }}</p>
 									<a href="{{ news.url }}">
-										read more
+										{{ "read more" | t }}
 										<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
 											<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="white"/>
 										</svg>
@@ -108,7 +108,7 @@
 					<h2 class="title">{{ content.local.teamTitle }}</h2>
 					<p class="description">{{ content.local.teamDesc }}</p>
 					<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}">
-						read more 
+						{{ "read more" | t }}
 						<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
 							<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2a2760"/>
 						</svg>
@@ -141,7 +141,7 @@
 						{% endfor %}
 					</div>
 					<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#why-us">
-						Read More
+						{{ "Read More" | t }}
 						<svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
 							<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#fff"/>
 						</svg>
