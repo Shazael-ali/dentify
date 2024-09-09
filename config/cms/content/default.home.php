@@ -25,7 +25,7 @@ $content = $setting->repeater("homeValues");
 $setting->local()->field("homeValues")->label("Values")->type("repeater")->defaultValue([])->prop("layout", [
     [
         $content->field('title')->label('Principle Title')->type('string')->toArray(),
-        $content->field('desc')->label('Principle Description')->type('text')->prop('rows', 8)->toArray(),
+        $content->field('desc')->label('Principle Description')->type('text')->prop('rows', 8)->prop('limit', 150)->toArray(),
         $content->field('icon')->label('Principle Icon')->type('image')->prop("accept", ["image/png", "image/jpeg", "image/svg+xml"])->prop("aspect-ratio", 4 / 3)->toArray(),
     ],
 ]);

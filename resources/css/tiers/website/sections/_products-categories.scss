@@ -79,6 +79,18 @@
   .products-section {
     margin-bottom: 5rem;
 
+    @include xs() {
+      margin-bottom: 3rem;
+    }
+
+    @include sm() {
+      margin-bottom: 3rem;
+    }
+
+    @include md() {
+      margin-bottom: 3rem;
+    }
+
     .products {
       color: $primary;
 
@@ -92,14 +104,17 @@
 
           @include xs() {
             font-size: 1.5rem;
+            margin-top: 2rem;
           }
 
           @include sm() {
             font-size: 1.5rem;
+            margin-top: 2rem;
           }
 
           @include md() {
             font-size: 1.8rem;
+            margin-top: 2rem;
           }
         }
 
@@ -111,18 +126,21 @@
           line-height: 1.8;
 
           @include xs() {
-            width: 90%;
+            width: 95%;
             font-size: 0.9rem;
+            margin: 0.5rem auto 1.5rem;
           }
 
           @include sm() {
-            width: 90%;
+            width: 95%;
             font-size: 0.9rem;
+            margin: 0.5rem auto 1.5rem;
           }
 
           @include md() {
-            width: 90%;
+            width: 95%;
             font-size: 1rem;
+            margin: 0.5rem auto 1.5rem;
           }
         }
       }

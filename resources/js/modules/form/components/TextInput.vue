@@ -12,10 +12,16 @@ type Props = {
   field: Field;
   noLabel?: boolean;
   placeholder?: string;
+  limit?: number;
 };
 const props = defineProps<Props>();
 
-const { field, noLabel = false, placeholder = props.field.label } = props;
+const {
+  field,
+  noLabel = false,
+  placeholder = props.field.label,
+  limit = undefined,
+} = props;
 
 const update = (e) => {
   field.update(e.target.value);
@@ -35,20 +41,26 @@ const blur = (e) => {
       <slot :name="slot" v-bind="{ ...scope }" />
     </template>
     <template #="{ id }">
-      <textarea
-        :id="id"
-        class="form-control"
-        :class="{ 'is-invalid': field.hasErrors }"
-        v-bind="$attrs"
-        @input="update"
-        @focus="touch"
-        @blur="blur"
-        autocomplete="off"
-        spellcheck="false"
-        style="resize: none"
-        :placeholder="placeholder"
-        >{{ field.value }}</textarea
-      >
+      <template v-if="limit">
+        <div class="mt-2">{{ limit - field.value.length }} / {{ limit }}</div>
+      </template>
+      <div class="form-group" style="width: 100%">
+        <textarea
+          :id="id"
+          class="form-control"
+          :class="{ 'is-invalid': field.hasErrors }"
+          v-bind="$attrs"
+          @input="update"
+          @focus="touch"
+          @blur="blur"
+          autocomplete="off"
+          spellcheck="false"
+          style="resize: none"
+          :placeholder="placeholder"
+          :maxlength="limit"
+          >{{ field.value }}</textarea
+        >
+      </div>
     </template>
   </FieldWrapper>
 </template>

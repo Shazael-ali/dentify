@@ -41,7 +41,7 @@
                             <ul>
                                 {{ model.local.details | nl2li }}
                             </ul>
-                            {% if model.attrs.files is not empty %}
+                            {% if model.local.files is not empty %}
                                 <button class="download">
                                     <span>{{ "download product" | t }}</span>
                                     <svg class="icon" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -51,7 +51,7 @@
                                     </svg>
                                 </button>
                                 <div class="files">
-                                    {% for file in model.attrs.files %}
+                                    {% for file in model.local.files %}
                                         <div class="file">
                                             <span class="file-name">{{ file.file.name }}</span>
                                             <a href="{{ file.file.url }}" target="_blank">
@@ -72,9 +72,19 @@
         </div>
     </section>
 
-    {% if model.attrs.detailsType is defined %}
-        {% include 'product-details/' ~ model.attrs.detailsType ~ '.twig' %}
+    {% set blockType = model.local.blocks.blocks[1].type %}
+    {% set template = '' %}
+
+    {% if blockType == 'Product' %}
+        {% set template = 'template1' %}
+    {% elseif blockType == 'Product2' %}
+        {% set template = 'template2' %}
+    {% else %}
+        {% set template = 'template3' %}
     {% endif %}
+
+
+    {% include 'product-details/' ~ template ~ '.twig' %}
 
     <section class="similar-products-section">
         <div class="container">

@@ -13,7 +13,7 @@ export default class product {
 
   static get toolbox() {
     return {
-      title: "Product1",
+      title: "Template1",
       icon,
     };
   }

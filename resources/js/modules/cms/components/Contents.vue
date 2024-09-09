@@ -143,7 +143,6 @@ const add = () => {
 
   modal.value?.open?.(data);
 };
-
 const edit = (data) => {
   const record = { ...data };
   if (record.categories) {
@@ -151,7 +150,6 @@ const edit = (data) => {
   }
   modal.value?.open?.(record);
 };
-
 const save = (model: Content, done: () => void) => {
   let request;
   if (model.isNewRecord) {

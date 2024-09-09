@@ -76,7 +76,7 @@
 				{% contents type="news" sort="position" limit="1000" %}
 				    {% set featuredNews = contents|filter(news => news.isFeatured)|slice(0, 3) %}
 					{% for news in featuredNews %}
-						<div class="col col-12 col-md-5 {{ loop.index == 2 ? "col-lg-6" : "col-lg-3"}}">
+						<div class="col col-12  {{ loop.index == 2 ? "col-lg-6 col-md-7" : "col-lg-3 col-md-5"}}">
 							<div class="event">
 								<div class="img">
 									<img src="{{ news.attrs.image.url }}" alt={{ news.local.title }}/>
@@ -134,7 +134,7 @@
 								<h3>{{ value.title }}</h3>
 								<img src="{{ value.icon.url }}" />
 								<p class="description">
-									{{ value.desc }}
+									{{ value.desc | nl2br }}
 								</p>
 							</div>
 						</div>
