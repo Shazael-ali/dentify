@@ -142,18 +142,6 @@
             width: 100%;
             color: $white;
 
-            @include xs() {
-              height: auto;
-            }
-
-            @include sm() {
-              height: auto;
-            }
-
-            @include md() {
-              height: auto;
-            }
-
             &:hover {
               img {
                 scale: 1.08;

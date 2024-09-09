@@ -466,6 +466,7 @@
               position: relative;
 
               img {
+                filter: brightness(0) invert(1);
                 transition: filter 0.3s;
               }
 

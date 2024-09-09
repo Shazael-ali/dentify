@@ -79,19 +79,24 @@
                                     {% set twitterLink = "social.twitter" | setting('#') %}
                                     {% set facebookLink = "social.facebook" | setting('#') %}
 
-                                    {% if instagramLink and instagramLink != '#' %}
+                                    {% set instagramLink = instagramLink and instagramLink != '#' ? (instagramLink starts with 'https' ? instagramLink : 'https://' ~ instagramLink) : null %}
+                                    {% set twitterLink = twitterLink and twitterLink != '#' ? (twitterLink starts with 'https' ? twitterLink : 'https://' ~ twitterLink) : null %}
+                                    {% set facebookLink = facebookLink and facebookLink != '#' ? (facebookLink starts with 'https' ? facebookLink : 'https://' ~ facebookLink) : null %}
+
+
+                                    {% if instagramLink %}
                                         <a href="{{ instagramLink }}" target="_blank">
                                             <img src="images/socials/Instagram2.svg" alt="Instagram"/>
                                         </a>
                                     {% endif %}
                                     
-                                    {% if twitterLink and twitterLink != '#' %}
+                                    {% if twitterLink %}
                                         <a href="{{ twitterLink }}" target="_blank">
                                             <img src="images/socials/Twitter2.svg" alt="Twitter"/>
                                         </a>
                                     {% endif %}
                                     
-                                    {% if facebookLink and  facebookLink != '#' %}
+                                    {% if facebookLink %}
                                         <a href="{{ facebookLink }}" target="_blank">
                                             <img src="images/socials/Facebook2.svg" alt="Facebook"/>
                                         </a>
@@ -111,7 +116,7 @@
                                 {% set latitude = "address.latitude" | setting('') %}
                                 {% set longitude = "address.longitude" | setting('') %}
                                 {% if latitude is defined and longitude is defined %}
-                                    <a class="map-link" href="https://www.google.com/maps/place/@{{ latitude }},{{ longitude }},18z" target="_blank">{{ "View map" | t }}</a>
+                                    <a class="map-link" href="https://www.google.com/maps?q={{ latitude }},{{ longitude }}&ll={{ latitude }},{{ longitude }}&z=18" target="_blank">{{ "View map" | t }}</a>
                                 {% endif %}
                             </div>
                         </div>

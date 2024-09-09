@@ -56,7 +56,7 @@ const send = () => {
         button.value?.stop?.();
         if (!onlyStop) {
           nextTick(() => {
-            modal.value?.close?.();
+            // modal.value?.close?.();
           });
         }
       });

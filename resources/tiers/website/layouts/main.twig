@@ -23,7 +23,7 @@
 				<div class="mobile-menu">
 					<button type="button" class="btn-close btn-close-white" aria-label="Close"></button>
 					<div class="menu-item menu-item1">
-						<a class="item">Company</a>
+						<a class="item">{{ "Company" | t }}</a>
 						<div class="submenu">
 							<div class="text-center">
 								{{ "Overview" | t | link("/default/content", {id: 'cms.contents.default.about'}) }}
@@ -89,19 +89,23 @@
 						{% set twitterLink = "social.twitter" | setting('#') %}
 						{% set facebookLink = "social.facebook" | setting('#') %}
 
-						{% if instagramLink  and instagramLink != '#' %}
+						{% set instagramLink = instagramLink and instagramLink != '#' ? (instagramLink starts with 'https' ? instagramLink : 'https://' ~ instagramLink) : null %}
+						{% set twitterLink = twitterLink and twitterLink != '#' ? (twitterLink starts with 'https' ? twitterLink : 'https://' ~ twitterLink) : null %}
+						{% set facebookLink = facebookLink and facebookLink != '#' ? (facebookLink starts with 'https' ? facebookLink : 'https://' ~ facebookLink) : null %}
+
+						{% if instagramLink %}
 							<a href="{{ instagramLink }}" target="_blank">
 								<img src="images/socials/instagram.svg" alt="Instagram"/>
 							</a>
 						{% endif %}
-						
-						{% if twitterLink and twitterLink != '#' %}
+
+						{% if twitterLink %}
 							<a href="{{ twitterLink }}" target="_blank">
 								<img src="images/socials/twitter.svg" alt="Twitter"/>
 							</a>
 						{% endif %}
-						
-						{% if facebookLink and facebookLink != '#' %}
+
+						{% if facebookLink %}
 							<a href="{{ facebookLink }}" target="_blank">
 								<img src="images/socials/facebook.svg" alt="Facebook"/>
 							</a>
@@ -213,6 +217,10 @@
 						{% set instagramLink = "social.instagram" | setting('#') %}
 						{% set twitterLink = "social.twitter" | setting('#') %}
 						{% set facebookLink = "social.facebook" | setting('#') %}
+
+						{% set instagramLink = instagramLink and instagramLink != '#' ? (instagramLink starts with 'https' ? instagramLink : 'https://' ~ instagramLink) : null %}
+						{% set twitterLink = twitterLink and twitterLink != '#' ? (twitterLink starts with 'https' ? twitterLink : 'https://' ~ twitterLink) : null %}
+						{% set facebookLink = facebookLink and facebookLink != '#' ? (facebookLink starts with 'https' ? facebookLink : 'https://' ~ facebookLink) : null %}
 
 						{% if instagramLink  and instagramLink != '#' %}
 							<a href="{{ instagramLink }}" target="_blank">
