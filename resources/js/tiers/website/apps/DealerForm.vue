@@ -61,7 +61,7 @@ onUnmounted(() => {
     class="col col-12 col-sm-12 col-md-6 dealer-form"
   >
     <div class="row mb-3">
-      <div class="form-group col-12 col-md-6">
+      <div class="form-group col-12 col-md-6 mb-3 mb-md-0">
         <StringInput
           :field="model.fullName"
           :placeholder="model.fullName.hint"
@@ -122,6 +122,20 @@ onUnmounted(() => {
       font-weight: 500;
       font-size: 0.8rem;
       margin-bottom: 0.25rem;
+    }
+
+    .form-check-label {
+      @include xs() {
+        font-size: 0.85rem;
+      }
+
+      @include sm() {
+        font-size: 0.85rem;
+      }
+
+      @include md() {
+        font-size: 0.85rem;
+      }
     }
 
     input:not([type="checkbox"]),

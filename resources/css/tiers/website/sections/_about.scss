@@ -969,22 +969,10 @@
 
               @include xs() {
                 border-top: none;
-                border-right: 2px solid #8e8ca9;
               }
 
               @include sm() {
                 border-top: none;
-                border-right: 2px solid #8e8ca9;
-              }
-            }
-
-            &:last-child {
-              @include xs() {
-                border-right: none;
-              }
-
-              @include sm() {
-                border-right: none;
               }
             }
 
@@ -995,13 +983,11 @@
             @include xs() {
               border-bottom: none;
               padding: 1rem;
-              border-right: 2px solid #8e8ca9;
             }
 
             @include sm() {
               border-bottom: none;
               padding: 1rem;
-              border-right: 2px solid #8e8ca9;
             }
 
             @include md() {
@@ -1011,7 +997,7 @@
             .title {
               margin: 0;
               font-size: 1.6rem;
-              line-height: 1.1;
+              line-height: 1;
 
               @include xs() {
                 font-size: 1rem;
@@ -1042,18 +1028,25 @@
           display: flex;
           align-items: center;
           position: relative;
-          min-height: 200px;
+          display: grid;
+
+          @include xs() {
+            padding: 0 1rem;
+          }
+
+          @include sm() {
+            padding: 0 1rem;
+          }
 
           .tab-content {
             opacity: 0;
             visibility: hidden;
             transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
-            position: absolute;
-            top: 0;
-            left: 0;
             width: 100%;
             pointer-events: none;
             color: $primary;
+            grid-row: 1;
+            grid-column: 1;
 
             &.active {
               opacity: 1;
@@ -1119,13 +1112,13 @@
       justify-content: center;
 
       @include xs() {
-        background: none;
+        background: none !important;
         height: auto;
         min-height: auto;
       }
 
       @include sm() {
-        background: none;
+        background: none !important;
         height: auto;
         min-height: auto;
       }
@@ -1149,12 +1142,14 @@
           width: 100%;
           height: 100%;
           padding: 1.5rem 1rem;
+          margin-top: 0;
         }
 
         @include sm() {
           width: 100%;
           height: 100%;
           padding: 1.5rem 1rem;
+          margin-top: 0;
         }
 
         .icon {
@@ -1681,7 +1676,6 @@
             }
 
             @include sm() {
-              columns: 1;
               padding-left: 1rem;
             }
 
@@ -1756,10 +1750,14 @@
 
             .title {
               @include xs() {
-                font-size: 1.25rem;
+                font-size: 1rem;
               }
 
               @include sm() {
+                font-size: 1rem;
+              }
+
+              @include md() {
                 font-size: 1.25rem;
               }
             }
@@ -1774,6 +1772,10 @@
 
               @include sm() {
                 font-size: 0.85rem;
+              }
+
+              @include md() {
+                font-size: 1rem;
               }
             }
           }
