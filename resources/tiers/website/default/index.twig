@@ -36,12 +36,19 @@
 					{% for product in contents %}
 						{% if product.isProductOfMonth and not productOfMonth %}
 							{% set productOfMonth = product %}
-						{% endif %}
-						{% if product.isFeatured %}
+						{% elseif product.isFeatured %}
 							{% set featuredProducts = featuredProducts|merge([product]) %}
 						{% endif %}
 					{% endfor %}
-					{% set featuredProducts = featuredProducts|slice(0, 3) %}
+
+					{% if productOfMonth %}
+						{% set featuredProducts = featuredProducts|slice(0, 3) %}
+						{% set featuredProducts = featuredProducts|merge([productOfMonth]) %}
+						{% set featuredProducts = [featuredProducts[0], productOfMonth, featuredProducts[1]] %}
+					{% else %}
+					    {% set featuredProducts = featuredProducts|slice(0, 3) %}
+					{% endif %}
+
 
 					{% for product in featuredProducts %}
 						<div class="product {{ product.id == productOfMonth.id ? "product-of-month" : "" }} col col-12 col-md-6 col-lg-6 col-xl-4">
