@@ -461,10 +461,18 @@
             height: 100%;
 
             .img {
-              height: 380px;
+              max-height: 380px;
               display: flex;
               justify-content: center;
               align-items: end;
+
+              @include xs() {
+                height: 300px;
+              }
+
+              @include sm() {
+                height: 300px;
+              }
 
               img {
                 margin-right: 2rem;

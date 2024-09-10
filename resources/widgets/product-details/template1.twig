@@ -66,7 +66,7 @@
                     <div class="col col-12 col-sm-12 col-md-12 col-lg-4 d-flex align-items-end">
                         <div class="img-container">
                             <div class="img">
-                                <img src="{{ productDetails.image.url }}" alt="{{ model.local.title }}" />
+                                <img src="{{ productDetails.image.url }}" alt="{{ model.local.title }}" class="product-image" />
                             </div>
                             <div class="height-indicator">
                                 <div class="indicator"></div>
@@ -79,3 +79,23 @@
         </div>  
     </div>
 </section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const img = document.querySelector('.product-image');
+    const heightIndicator = document.querySelector('.height-indicator');
+    const indicator = document.querySelector('.indicator');
+
+    function adjustHeightIndicator() {
+        const imgHeight = img.offsetHeight;
+        heightIndicator.style.height = `${imgHeight}px`;
+        indicator.style.height = `${imgHeight}px`;
+    }
+
+    adjustHeightIndicator();
+
+    window.addEventListener('resize', adjustHeightIndicator);
+
+    img.addEventListener('load', adjustHeightIndicator);
+});
+</script>

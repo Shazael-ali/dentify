@@ -60,7 +60,6 @@ import "swiper/swiper-bundle.css";
       ".description .content"
     ) as HTMLElement;
 
-    content.style.height = content.scrollHeight + "px";
     collapseIcon?.addEventListener("click", (e: any) => {
       if (content.style.height === "0px") {
         content.style.height = content.scrollHeight + "px";

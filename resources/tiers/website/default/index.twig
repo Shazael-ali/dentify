@@ -42,7 +42,7 @@
 						{% endif %}
 					{% endfor %}
 					{% set featuredProducts = featuredProducts|slice(0, 3) %}
-					
+
 					{% for product in featuredProducts %}
 						<div class="product {{ product.id == productOfMonth.id ? "product-of-month" : "" }} col col-12 col-md-6 col-lg-6 col-xl-4">
 							<div class="img">

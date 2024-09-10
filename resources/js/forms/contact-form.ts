@@ -2,6 +2,7 @@ import { translate } from "@/lib/metadata";
 import { Field } from "@/modules/form/lib/field";
 import { Model } from "@/modules/form/lib/model";
 import { EmailRule } from "@/modules/form/rules/email";
+import { PhoneRule } from "@/modules/form/rules/phone";
 import { RequiredRule } from "@/modules/form/rules/required";
 import { StringRule } from "@/modules/form/rules/string";
 
@@ -61,6 +62,7 @@ export class ContactForm extends Model {
         [this.fullName, this.email, this.message, this.phone, this.subject],
         RequiredRule,
       ],
+      [[this.phone], PhoneRule],
       [[this.email], EmailRule],
     ];
   }
