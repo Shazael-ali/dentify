@@ -6,7 +6,6 @@ use yii\rest\Serializer as RestSerializer;
 
 class Serializer extends RestSerializer
 {
-
     protected function serializeModelErrors($model)
     {
         $this->response->setStatusCode(422, 'Data Validation Failed.');
@@ -20,7 +19,7 @@ class Serializer extends RestSerializer
 
         return error('Data Validation Failed', $result, false, 422);
     }
-    
+
     protected function serializeDataProvider($dataProvider)
     {
 

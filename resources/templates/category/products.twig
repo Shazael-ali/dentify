@@ -14,7 +14,7 @@
 ] %}
 
 <div class="product-subcategories-page">
-    <section class="subcategories-section">
+    <section class="subcategories-section" id="subcategories-section">
         <div class="container">
             <div class="subcategories">
                 {{ breadcrumb_widget({ 'items': breadcrumbItems }) }}
@@ -25,7 +25,7 @@
                             {% category cat.id %} 
                                 {% set c = category.toArray([], ['local']) %}
                                 <div class="col col-12 col-sm-6">
-                                    <a href="{{ ("/default/contents?type=products&cid=" ~ c.id) | url }}">
+                                    <a href="{{ ("/default/contents?type=products&cid=" ~ c.id) | url }}#products-section">
                                         <div class="category">
                                             <div class="img">
                                                 <img src="{{ c.attrs.image.url }}" alt="{{ c.local.title }}" />
@@ -81,18 +81,18 @@
 
 <script>
 const btn = document.querySelectorAll("button.download");
-btn.forEach((elt) =>
-    elt.addEventListener("click", (e) => {
-    const files = elt.nextElementSibling;
-    if (files) {
-        if (files.style.height === "0px" || !files.style.height) {
-            files.style.height = "auto";
-            files.style.padding = "0.5rem";
-        } else {
-            files.style.height = "0px";
-            files.style.padding = "0px";
+    btn.forEach((elt) =>
+        elt.addEventListener("click", (e) => {
+        const files = elt.nextElementSibling;
+        if (files) {
+            if (files.style.height === "0px" || !files.style.height) {
+                files.style.height = "auto";
+                files.style.padding = "0.5rem";
+            } else {
+                files.style.height = "0px";
+                files.style.padding = "0px";
+            }
         }
-    }
-    })
-);
+        })
+    );
 </script>

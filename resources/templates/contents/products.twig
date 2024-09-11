@@ -23,7 +23,7 @@
 {% endcategory %}
 
 <div class="products-page">
-    <section class="products-section">
+    <section class="products-section" id="products-section">
         <div class="container">
             {{ 
                 breadcrumb_widget({
@@ -36,13 +36,12 @@
                         {% for product in contents %}
                             <div class="col col-12 col-sm-6 col-md-6 col-lg-4">
                                 <div class="product">
-                                    <a href="{{ product.url }}">
+                                    <a href="{{ product.url }}#product-section">
                                         <div class="img">
                                             <img src="{{ product.image.url }}" alt="{{ product.local.title }}" />
                                         </div>
                                         <h2 class="title">{{ product.local.title }}</h2>
                                     </a>
-
                                     {% if product.local.files is not empty and product.local.files[0].file != '' %}
                                     <button class="download">
                                         <span>{{ "download" | t }}</span>

@@ -20,51 +20,35 @@
         </div>
     </section>
 
-    {% contents type="news" sort="position" limit="100" %}
-        {% set archive = {} %}
-        {% set currentMonthYear = "now"|date('F Y') %}
-        {% set currentDate = "now" | date('Y-m') %}
-        {% set paramDate = get('date') %}
+    {% contents type="news" sort="-created_at" limit="200" %}
+        {% set year = get('year') %}
+        {% if year is null %}
+            {% set year = "now" | date('Y') %}
+        {% endif %}
         {% set filteredNews = [] %}
-        {% set latestMonthYear = null %}
+        {% set archive = {} %}
 
         {% for news in contents %}
-            {% set date = date(news.created_at) %}
-            {% set monthYear = date|date('F Y') %}
-        
-            {% if archive[monthYear] is not defined %}
-                {% set archive = archive|merge({ (monthYear): 0 }) %}
+            {% set newsYear = date(news.created_at)|date('Y') ~ 'y'%}
+            {% if archive[newsYear] is not defined %}
+                {% set archive = archive|merge({ (newsYear): 1 }) %}
+            {% else %}
+                {% set archive = archive|merge({ (newsYear): (archive[newsYear] + 1) }) %}
             {% endif %}
-            {% set archive = archive|merge({ (monthYear): archive[monthYear] + 1 }) %}
-            
-            {% set newsDate = date(news.created_at)|date('Y-m') %}
-            
-            {% if paramDate is defined and newsDate == paramDate or paramDate == "" and newsDate == currentDate %}
+            {% set newsYear = newsYear | slice(0, -1) %}
+            {% if newsYear == year %}
                 {% set filteredNews = filteredNews|merge([news]) %}
             {% endif %}
         {% endfor %}
-        
-        {% if filteredNews is empty and paramDate == '' %}
-            {% if currentDate not in archive %}
-                {% set sortedArchive = archive|sort((a, b) => b <=> a) %}
-                {% set firstElement = sortedArchive|keys|first %}
 
-                {% for news in contents %}
-                    {% set newsDate = date(news.created_at)|date('Y-m') %}
-                    {% if newsDate == firstElement|date('Y-m') %}
-                        {% set filteredNews = filteredNews|merge([news]) %}
-                    {% endif %}
-                {% endfor %}
-
-                {% set filteredArchive = {} %}
-                {% for k, v in archive %}
-                    {% if k != firstElement %}
-                        {% set filteredArchive = filteredArchive|merge({ (k): v }) %}
-                    {% endif %}
-                {% endfor %}
-                {% set archive = filteredArchive %}
-                
-            {% endif %}
+        {% if filteredNews is empty %}
+            {% set year = archive|keys|first|slice(0, -1) %}
+            {% for news in contents %}
+                {% set newsYear = date(news.created_at)|date('Y') %}
+                {% if newsYear == year %}
+                    {% set filteredNews = filteredNews|merge([news]) %}
+                {% endif %}
+            {% endfor %}
         {% endif %}
 
         {% set latest = filteredNews|first %}
@@ -124,8 +108,9 @@
                         <div class="archive">
                             <h2 class="title">{{ "Archive" | t }}</h2>
                             <ul class="items">
-                                {% for monthYear, count in archive %}
-                                    <li><a href="{{ url.current({ date: monthYear|date('Y-m') }) }}">{{ monthYear }} ({{ count }})</a></li>
+                                {% for y, c in archive %}
+                                    {% set trimmedYear = y|slice(0, -1) %}
+                                    <li><a href="{{ url.current({ year: trimmedYear }) }}" class="{{ trimmedYear == year ? 'fw-bold' : '' }}">{{ trimmedYear }} ({{ c }})</a></li>
                                 {% endfor %}
                             </ul>
                         </div>

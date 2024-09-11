@@ -107,6 +107,14 @@ import "swiper/swiper-bundle.css";
         console.log("test");
       })
     );
+
+    const hash = window.location.hash;
+    if (hash) {
+      const element = document.querySelector(hash);
+      if (element) {
+        element.scrollIntoView({ behavior: "instant" });
+      }
+    }
   }
 
   document.addEventListener("readystatechange", async (event: any) => {
