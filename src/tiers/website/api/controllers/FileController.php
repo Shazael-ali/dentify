@@ -1,0 +1,27 @@
+<?php
+
+namespace app\tiers\website\api\controllers;
+
+use app\components\inherits\rest\Controller;
+use app\models\Category;
+use yii\web\NotFoundHttpException;
+
+class FileController extends Controller
+{
+    public function actionGetFilesByCategory($categoryId)
+    {
+        $category = Category::findOne($categoryId);
+        if (!$category) {
+            throw new NotFoundHttpException('Category not found');
+        }
+
+        sleep(2);
+        $contents = $category->getContents()->all();
+
+        $files = array_map(function ($content) {
+            return $content->toArray([], ['local', 'locals']);
+        }, $contents);
+
+        return $files;
+    }
+}

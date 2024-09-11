@@ -157,5 +157,79 @@
 			</div>
 		</div>
 	</section>
+
+	{% content "cms.contents.default.about.benefit" %}
+		<section class="benefit-section" data-aos="zoom-in-up">
+			<div class="container">
+				<div class="benefit">
+					<div class="header">
+						<div class="tabs-container">
+							<p class="tab-title active" data-tab="dealer">{{ content.local.tab2Title }}</p>
+							<p class="tab-title" data-tab="technician">{{ content.local.tab1Title }}</p>
+						</div>
+					</div>
+					<div class="tabs">
+						<div class="contact-tab active" data-tab="dealer">
+							<ul>
+								{{ content.local.tab2Content | nl2li }}
+							</ul>
+							<p class="description">{{ content.local.tab2Desc }}</p>
+							<div class="form-container">
+								<h2 class="title">{{ content.local.tab2FormTitle }}</h2>
+								<p class="description">{{ content.local.tab2FormDesc }}</p>
+								{{ "DealerForm" | vue }}
+							</div>
+						</div>
+						<div class="contact-tab" data-tab="technician">
+							<ul>
+								{{ content.local.tab1Content | nl2li }}
+							</ul>
+							<p class="description">{{ content.local.tab1Desc }}</p>
+						</div>
+					</div>
+				</div>
+				<a href="{{ path('/default/content', { id: 'cms.contents.default.contact' }) }}" class="btn contact-btn">{{ content.local.tab1ContactText }}</a>
+			</div>
+		</section>
+	{% endcontent %}
 </div>
 {% endcontent %}
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const toggleContact = document.querySelectorAll('.toggle-contact');
+            toggleContact.forEach((toggle) => {
+            toggle.addEventListener('click', (e) => {
+                const info = toggle.nextElementSibling;
+                const icon = toggle.querySelector('img');
+                if(info.style.opacity === '0') {
+                    info.style.opacity = '1';
+                    icon.style.transform = 'rotate(0)';
+                } else {
+                    info.style.opacity = '0';
+                    icon.style.transform = 'rotate(-90deg)';
+                }
+            });
+        });
+        const tabTitles = document.querySelectorAll('.tab-title');
+        const contactTabs = document.querySelectorAll('.contact-tab');
+        const contactBtn = document.querySelector('.contact-btn');
+        tabTitles.forEach(title => {
+            title.addEventListener('click', () => {
+                const targetTab = title.getAttribute('data-tab');
+
+                tabTitles.forEach(t => t.classList.remove('active'));
+                contactTabs.forEach(tab => tab.classList.remove('active'));
+
+                title.classList.add('active');
+                document.querySelector(`.contact-tab[data-tab="${targetTab}"]`).classList.add('active');
+
+                if (targetTab === 'dealer') {
+                    contactBtn.style.display = 'none';
+                } else {
+                    contactBtn.style.display = 'inline-block';
+                }
+            });
+        });
+    });
+</script>

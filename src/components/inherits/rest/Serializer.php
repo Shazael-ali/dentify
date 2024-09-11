@@ -33,6 +33,7 @@ class Serializer extends RestSerializer
         if (($pagination = $dataProvider->getPagination()) !== false) {
             $this->addPaginationHeaders($pagination);
         }
+
         if ($this->request->getIsHead()) {
             return null;
         }

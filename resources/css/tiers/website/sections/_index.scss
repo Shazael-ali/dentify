@@ -803,4 +803,242 @@
       }
     }
   }
+
+  .benefit-section {
+    margin: 5rem 0;
+
+    @include xs() {
+      margin: 2rem 0;
+    }
+
+    @include sm() {
+      margin: 2rem 0;
+    }
+
+    .benefit {
+      background: $white;
+      border-radius: 0.5rem;
+      border: 1px solid #a6a6a6;
+      color: $primary;
+
+      .header {
+        border-bottom: 1px solid #a6a6a6;
+
+        .tabs-container {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          width: 70%;
+          margin: 0 auto;
+          padding: 1.25rem 0;
+
+          @include xs() {
+            width: 90%;
+            padding: 1rem;
+            gap: 0.5rem;
+          }
+
+          @include sm() {
+            width: 90%;
+            padding: 1rem;
+            gap: 0.5rem;
+          }
+
+          .tab-title {
+            font-size: 1.6rem;
+            cursor: pointer;
+            position: relative;
+            padding-bottom: 0.25rem;
+            margin: 0;
+            line-height: 1.1;
+            text-align: center;
+
+            @include xs() {
+              font-size: 1rem;
+            }
+
+            @include sm() {
+              font-size: 1rem;
+            }
+
+            @include md() {
+              font-size: 1.4rem;
+            }
+          }
+
+          .active {
+            font-weight: 600;
+
+            &::after {
+              content: "";
+              position: absolute;
+              bottom: 0;
+              left: 50%;
+              width: 40%;
+              border-bottom: 2px solid $primary;
+              transform: translateX(-50%);
+            }
+          }
+        }
+      }
+
+      .tabs {
+        padding: 2rem 1rem;
+
+        @include xs() {
+          padding: 2rem 0;
+        }
+
+        @include sm() {
+          padding: 2rem 0;
+        }
+
+        .contact-tab {
+          display: none;
+
+          ul {
+            columns: 2;
+            column-gap: 4rem;
+            list-style-type: none;
+
+            @include xs() {
+              columns: 1;
+              padding-left: 1rem;
+            }
+
+            @include sm() {
+              padding-left: 1rem;
+            }
+
+            li {
+              margin-bottom: 2rem;
+              position: relative;
+              padding-left: 3.25rem;
+              break-inside: avoid;
+
+              @include xs() {
+                font-size: 0.75rem;
+              }
+
+              @include sm() {
+                font-size: 0.75rem;
+              }
+
+              &::before {
+                content: "";
+                background-color: $secondary;
+                background-image: url("#{$imagesPath}/tick-circle.svg");
+                background-size: 1.5rem;
+                background-position: center;
+                background-repeat: no-repeat;
+                display: inline-block;
+                width: 2.4rem;
+                height: 2.4rem;
+                border-radius: 50%;
+                position: absolute;
+                left: 0;
+                top: 50%;
+                transform: translateY(-50%);
+              }
+
+              &:last-child {
+                margin-bottom: 0;
+              }
+            }
+          }
+
+          .description {
+            margin-bottom: 0;
+            margin-left: 2.25rem;
+            font-weight: 500;
+
+            @include xs() {
+              font-size: 0.85rem;
+              margin-left: 1.5rem;
+            }
+
+            @include sm() {
+              font-size: 0.85rem;
+              margin-left: 1.5rem;
+            }
+          }
+
+          .form-container {
+            border: 2px solid #eae9f4;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin: 2rem;
+
+            @include xs() {
+              padding: 1rem;
+              margin: 1.5rem;
+            }
+
+            @include sm() {
+              padding: 1rem;
+              margin: 1.5rem;
+            }
+
+            .title {
+              @include xs() {
+                font-size: 1rem;
+              }
+
+              @include sm() {
+                font-size: 1rem;
+              }
+
+              @include md() {
+                font-size: 1.25rem;
+              }
+            }
+
+            .description {
+              margin: 0;
+              font-weight: normal;
+
+              @include xs() {
+                font-size: 0.85rem;
+              }
+
+              @include sm() {
+                font-size: 0.85rem;
+              }
+
+              @include md() {
+                font-size: 1rem;
+              }
+            }
+          }
+        }
+
+        .active {
+          display: block;
+        }
+      }
+    }
+
+    .contact-btn {
+      margin-top: 1rem;
+      margin-left: 2rem;
+      color: $white;
+      background: $primary;
+      border-radius: 0.25rem;
+      padding: 0.6rem 3.5rem;
+      font-weight: 500;
+      display: none;
+
+      @include xs() {
+        margin-left: 0;
+        padding: 0.5rem;
+        font-size: 0.85rem;
+      }
+
+      @include sm() {
+        margin-left: 0;
+        padding: 0.5rem;
+        font-size: 0.85rem;
+      }
+    }
+  }
 }

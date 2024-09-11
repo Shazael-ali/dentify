@@ -268,18 +268,12 @@
             <div class="benefit">
                 <div class="header">
                     <div class="tabs-container">
-                        <p class="tab-title active" data-tab="technician">{{ content.local.tab1Title }}</p>
-                        <p class="tab-title" data-tab="dealer">{{ content.local.tab2Title }}</p>
+                        <p class="tab-title active" data-tab="dealer">{{ content.local.tab2Title }}</p>
+                        <p class="tab-title" data-tab="technician">{{ content.local.tab1Title }}</p>
                     </div>
                 </div>
                 <div class="tabs">
-                    <div class="contact-tab active" data-tab="technician">
-                        <ul>
-                            {{ content.local.tab1Content | nl2li }}
-                        </ul>
-                        <p class="description">{{ content.local.tab1Desc }}</p>
-                    </div>
-                    <div class="contact-tab" data-tab="dealer">
+                    <div class="contact-tab active" data-tab="dealer">
                         <ul>
                             {{ content.local.tab2Content | nl2li }}
                         </ul>
@@ -289,6 +283,12 @@
                             <p class="description">{{ content.local.tab2FormDesc }}</p>
                             {{ "DealerForm" | vue }}
                         </div>
+                    </div>
+                    <div class="contact-tab" data-tab="technician">
+                        <ul>
+                            {{ content.local.tab1Content | nl2li }}
+                        </ul>
+                        <p class="description">{{ content.local.tab1Desc }}</p>
                     </div>
                 </div>
             </div>
@@ -349,7 +349,7 @@
     document.addEventListener('DOMContentLoaded', function() {
         const tabs = document.querySelectorAll('.tab');
         const contents = document.querySelectorAll('.tab-content');
-
+               
         tabs.forEach(tab => {
             tab.addEventListener('click', function(event) {
                 event.preventDefault();
@@ -374,9 +374,8 @@
             });
         });
 
-
         const toggleContact = document.querySelectorAll('.toggle-contact');
-        toggleContact.forEach((toggle) => {
+            toggleContact.forEach((toggle) => {
             toggle.addEventListener('click', (e) => {
                 const info = toggle.nextElementSibling;
                 const icon = toggle.querySelector('img');
@@ -389,13 +388,10 @@
                 }
             });
         });
-
         const tabTitles = document.querySelectorAll('.tab-title');
         const contactTabs = document.querySelectorAll('.contact-tab');
         const contactsSection = document.querySelector('.contacts-section');
         const contactBtn = document.querySelector('.contact-btn');
-
-
         tabTitles.forEach(title => {
             title.addEventListener('click', () => {
                 const targetTab = title.getAttribute('data-tab');
@@ -415,7 +411,5 @@
                 }
             });
         });
-
-        
     });
 </script>

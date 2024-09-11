@@ -1796,6 +1796,7 @@
       border-radius: 0.25rem;
       padding: 0.6rem 3.5rem;
       font-weight: 500;
+      display: none;
 
       @include xs() {
         margin-left: 0;
@@ -1813,7 +1814,6 @@
 
   .contacts-section {
     margin-bottom: 5rem;
-    display: none;
 
     @include xs() {
       margin-bottom: 2rem 0;

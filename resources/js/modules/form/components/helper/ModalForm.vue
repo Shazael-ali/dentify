@@ -56,7 +56,9 @@ const send = () => {
         button.value?.stop?.();
         if (!onlyStop) {
           nextTick(() => {
-            // modal.value?.close?.();
+            if (model.value?.isNewRecord) {
+              modal.value?.close?.();
+            }
           });
         }
       });

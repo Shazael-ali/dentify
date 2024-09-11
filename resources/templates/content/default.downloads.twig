@@ -25,13 +25,36 @@
             <div class="downloads">
             {% contents type="downloads" sort="position" limit="50" %}
                 <h2 class="section-title">{{ model.local.sectionTitle }}</h2>
-                {% set pdfs = [] %}
-                {% for content in contents %}
-                    {% set pdfs = pdfs | merge([content.toArray([], ['locals'])]) %}
-                {% endfor %}
-                {{ "Files" | vue({ pdfs: pdfs }) }}
             {% endcontents %}
+            {% categories type="downloads" sort="position" %}
+                {% set categoriesArray = categories|map(category => category.toArray([], ['local'])) %}
+                {{ "Files" | vue({ categories: categoriesArray }) }}
+            {% endcategories %}
             </div>
         </div>
     </section>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const tabTitles = document.querySelectorAll('.tab-title');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabTitles.forEach(title => {
+        title.addEventListener('click', () => {
+            const targetTab = title.getAttribute('data-tab');
+
+            tabTitles.forEach(t => t.classList.remove('active'));
+            tabContents.forEach(tab => tab.classList.remove('active'));
+
+            title.classList.add('active');
+            document.querySelector(`.tab-content[data-tab="${targetTab}"]`).classList.add('active');
+        });
+    });
+
+    if (tabTitles.length > 0) {
+        tabTitles[0].classList.add('active');
+        tabContents[0].classList.add('active');
+    }
+});
+</script>

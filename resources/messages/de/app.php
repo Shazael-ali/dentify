@@ -44,4 +44,5 @@ return [
     'Overview' => 'Übersicht',
     'How we can help' => 'Wie können wir helfen',
     'Thank you! Your message has been successfully submitted.' => 'Vielen Dank! Ihre Nachricht wurde erfolgreich übermittelt.',
+    'Data protection is of a particularly high priority for managing Dentify GmbH. I have read the privacy policy of Dentify and agree with it.' => 'Datenschutz hat für die Geschäftsleitung der Dentify GmbH einen besonders hohen Stellenwert. Ich habe die Datenschutzerklärung von Dentify gelesen und stimme dieser zu.'
 ];

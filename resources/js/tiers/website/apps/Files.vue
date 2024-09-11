@@ -1,17 +1,48 @@
 <template>
-  <div class="row">
-    <div
-      v-for="(pdf, i) in pdfs"
-      :key="i"
-      class="col col-12 col-sm-12 col-md-6"
-    >
-      <div class="file">
-        <a :href="pdf.url">
-          <div class="img">
-            <canvas :ref="(el: any) => (canvasRefs[i] = el)"></canvas>
+  <div class="downloads-component">
+    <div class="tabs">
+      <div class="tab-titles">
+        <div
+          class="tab-title"
+          v-for="(category, index) in categories"
+          :key="index"
+          :data-tab="category.id"
+          :class="{ active: activeTab === category.id }"
+          @click="setActiveTab(category.id)"
+        >
+          {{ category.local.title }}
+        </div>
+      </div>
+      <div class="tab-contents">
+        <div
+          class="tab-content"
+          v-for="(category, index) in categories"
+          :key="index"
+          :data-tab="category.id"
+          :class="{ active: activeTab === category.id }"
+        >
+          <div v-if="files[category.id]">
+            <div class="row">
+              <div
+                v-for="(pdf, i) in files[category.id]"
+                :key="i"
+                class="col col-12 col-sm-12 col-md-4"
+              >
+                <div class="file">
+                  <a :href="pdf.url">
+                    <div class="img">
+                      <canvas :ref="(el: any) => (canvasRefs[i] = el)"></canvas>
+                    </div>
+                    <h2 class="title">{{ pdf.title }}</h2>
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
-          <h2 class="title">{{ pdf.title }}</h2>
-        </a>
+          <div class="text-center h-100" v-else>
+            <Spinner class="mt-5" />
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -20,24 +51,37 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
 import * as pdfjsLib from "pdfjs-dist";
+import { api } from "@/lib/api";
+import Spinner from "@/modules/bootstrap/components/Spinner.vue";
 
 const props = defineProps({
-  pdfs: {
+  categories: {
     type: Array<any>,
     required: true,
   },
 });
+
+const activeTab = ref(
+  props.categories.length > 0 ? props.categories[0].id : null
+);
+
+const files = ref({});
+
+const setActiveTab = async (tabId: number) => {
+  activeTab.value = tabId;
+  if (!files.value[tabId]) {
+    await getFilesByCategory(tabId);
+  }
+  await renderPDFs(files.value[tabId]);
+};
 
 const canvasRefs = ref<any[]>([]);
 
 onMounted(() => {
   pdfjsLib.GlobalWorkerOptions.workerSrc =
     "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.worker.min.mjs";
-
-  renderPDFs();
 });
 
-console.log(props.pdfs);
 const renderPDF = async (url: string, index: number) => {
   try {
     const loadingTask = pdfjsLib.getDocument(url);
@@ -63,85 +107,145 @@ const renderPDF = async (url: string, index: number) => {
   }
 };
 
-const renderPDFs = async () => {
-  for (let i = 0; i < props.pdfs.length; i++) {
-    await renderPDF(props.pdfs[i].locals[0].attrs.file.url, i);
+const renderPDFs = async (pdfs: any[]) => {
+  for (let i = 0; i < pdfs.length; i++) {
+    await renderPDF(pdfs[i].locals[0].attrs.file.url, i);
   }
 };
+
+const getFilesByCategory = async (categoryId: number) => {
+  try {
+    const res: any = await api()
+      .track()
+      .get("/get-files", {
+        params: {
+          categoryId: categoryId,
+        },
+      });
+    files.value[categoryId] = res.data;
+  } catch (error) {
+    console.log("Error fetching files: ", error);
+  }
+};
+
+onMounted(async () => {
+  await getFilesByCategory(props.categories[0].id);
+});
 </script>
 
 <style scoped lang="scss">
 @import "@scss/bootstrap";
 @import "@scss/mixins/responsive";
 
-.row {
-  margin-top: 2rem;
-  row-gap: 1rem;
+.downloads-component {
+  .tabs {
+    display: flex;
+    flex-direction: column;
+    margin-top: 2.5rem;
 
-  @include xs() {
-    margin-top: 1rem;
-  }
+    .tab-titles {
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
 
-  @include sm() {
-    margin-top: 1rem;
-  }
+      .tab-title {
+        user-select: none;
 
-  @include md() {
-    margin-top: 1rem;
-  }
+        &.active {
+          font-weight: 600;
 
-  .col {
-    .file {
-      @include xs() {
-        width: 90%;
-        margin: 0 auto;
+          // &::after {
+          //   content: "";
+          //   position: absolute;
+          //   bottom: 0;
+          //   border-bottom: 2px solid $primary;
+          // }
+        }
       }
+    }
 
-      @include sm() {
-        width: 60%;
-        margin: 0 auto;
+    .tab-contents {
+      display: block;
+
+      .tab-content {
+        display: none;
+
+        &.active {
+          display: block;
+        }
       }
+    }
+  }
 
-      a {
-        text-decoration: none;
+  .row {
+    margin-top: 2rem;
+    row-gap: 1rem;
 
-        .img {
-          height: 525px;
-          overflow: hidden;
-          border-radius: 1.5rem;
+    @include xs() {
+      margin-top: 1rem;
+    }
 
-          @include xs() {
-            height: 400px;
-          }
+    @include sm() {
+      margin-top: 1rem;
+    }
 
-          @include sm() {
-            height: 400px;
-          }
+    @include md() {
+      margin-top: 1rem;
+    }
 
-          @include md() {
-            height: 450px;
-          }
-
-          canvas {
-            width: 100%;
-            height: 100%;
-            object-fit: fill;
-            object-position: top;
-          }
+    .col {
+      .file {
+        @include xs() {
+          width: 90%;
+          margin: 0 auto;
         }
 
-        .title {
-          font-weight: 600;
-          font-size: 1.25rem;
-          text-align: center;
-          margin-top: 1rem;
+        @include sm() {
+          width: 60%;
+          margin: 0 auto;
+        }
 
-          @include xs() {
-            font-size: 1rem;
+        a {
+          text-decoration: none;
+
+          .img {
+            height: 525px;
+            overflow: hidden;
+            border-radius: 1.5rem;
+
+            @include xs() {
+              height: 400px;
+            }
+
+            @include sm() {
+              height: 400px;
+            }
+
+            @include md() {
+              height: 450px;
+            }
+
+            canvas {
+              width: 100%;
+              height: 100%;
+              object-fit: fill;
+              object-position: top;
+            }
           }
 
-          @include sm() {
-            font-size: 1rem;
+          .title {
+            font-weight: 600;
+            font-size: 1.25rem;
+            text-align: center;
+            margin-top: 1rem;
+
+            @include xs() {
+              font-size: 1rem;
+            }
+
+            @include sm() {
+              font-size: 1rem;
+            }
           }
         }
       }

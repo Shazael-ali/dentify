@@ -1,11 +1,28 @@
 {
-  "_Button.96ac4652.js": {
-    "file": "chunk/Button.96ac4652.js",
+  "_Button.335bd6af.js": {
+    "file": "chunk/Button.335bd6af.js",
     "imports": [
+      "_m49baed854dd4e4cd.96261e20.js",
+      "_Spinner.a9e3425d.js",
+      "_mb1c3c366dd192d39.8244bdbd.js",
+      "_mfc8e94adfa474a1f.c35c814c.js",
+      "__plugin-vue_export-helper.c27b6911.js"
+    ]
+  },
+  "_Button.9a5337f8.js": {
+    "file": "chunk/Button.9a5337f8.js",
+    "imports": [
+      "_m49baed854dd4e4cd.96261e20.js",
       "_mb1c3c366dd192d39.8244bdbd.js",
       "__plugin-vue_export-helper.c27b6911.js",
-      "_m49baed854dd4e4cd.96261e20.js",
       "_mfc8e94adfa474a1f.c35c814c.js"
+    ]
+  },
+  "_CloseButton.a7329cad.js": {
+    "file": "chunk/CloseButton.a7329cad.js",
+    "imports": [
+      "_mb1c3c366dd192d39.8244bdbd.js",
+      "__plugin-vue_export-helper.c27b6911.js"
     ]
   },
   "_EditorView.c6faea8c.js": {
@@ -19,8 +36,41 @@
       "__plugin-vue_export-helper.c27b6911.js"
     ]
   },
+  "_Spinner.a9e3425d.js": {
+    "file": "chunk/Spinner.a9e3425d.js",
+    "imports": [
+      "_mb1c3c366dd192d39.8244bdbd.js",
+      "__plugin-vue_export-helper.c27b6911.js"
+    ]
+  },
   "__plugin-vue_export-helper.c27b6911.js": {
     "file": "chunk/_plugin-vue_export-helper.c27b6911.js"
+  },
+  "_api.a421a22f.js": {
+    "file": "chunk/api.a421a22f.js",
+    "imports": [
+      "_mb65ad4d611c0eddb.9a34c1d6.js",
+      "_Spinner.a9e3425d.js",
+      "_mb1c3c366dd192d39.8244bdbd.js",
+      "_mfc8e94adfa474a1f.c35c814c.js",
+      "_mf6d5ecf21d9abe8d.43a6dd93.js",
+      "__plugin-vue_export-helper.c27b6911.js",
+      "_m49baed854dd4e4cd.96261e20.js",
+      "_m7ff43e3c2ceb3da7.76c8df1b.js"
+    ]
+  },
+  "_api.e71b07d4.js": {
+    "file": "chunk/api.e71b07d4.js",
+    "imports": [
+      "_mb65ad4d611c0eddb.9a34c1d6.js",
+      "_CloseButton.a7329cad.js",
+      "_mb1c3c366dd192d39.8244bdbd.js",
+      "_mfc8e94adfa474a1f.c35c814c.js",
+      "_mf6d5ecf21d9abe8d.43a6dd93.js",
+      "__plugin-vue_export-helper.c27b6911.js",
+      "_m49baed854dd4e4cd.96261e20.js",
+      "_m7ff43e3c2ceb3da7.76c8df1b.js"
+    ]
   },
   "_app.35ed3535.js": {
     "file": "chunk/app.35ed3535.js",
@@ -109,18 +159,27 @@
       "_mf6d5ecf21d9abe8d.43a6dd93.js"
     ]
   },
-  "_model.3d0aabdf.js": {
-    "file": "chunk/model.3d0aabdf.js",
+  "_model.24891a4f.js": {
+    "file": "chunk/model.24891a4f.js",
     "imports": [
       "_app.35ed3535.js",
-      "_mb65ad4d611c0eddb.9a34c1d6.js",
-      "_Button.96ac4652.js",
+      "_api.a421a22f.js",
       "_mb1c3c366dd192d39.8244bdbd.js",
       "_mfc8e94adfa474a1f.c35c814c.js",
       "_mf6d5ecf21d9abe8d.43a6dd93.js",
       "__plugin-vue_export-helper.c27b6911.js",
-      "_m49baed854dd4e4cd.96261e20.js",
-      "_m7ff43e3c2ceb3da7.76c8df1b.js",
+      "_strings.bf0433fd.js"
+    ]
+  },
+  "_model.e62c3d62.js": {
+    "file": "chunk/model.e62c3d62.js",
+    "imports": [
+      "_app.35ed3535.js",
+      "_api.e71b07d4.js",
+      "_mb1c3c366dd192d39.8244bdbd.js",
+      "_mfc8e94adfa474a1f.c35c814c.js",
+      "_mf6d5ecf21d9abe8d.43a6dd93.js",
+      "__plugin-vue_export-helper.c27b6911.js",
       "_strings.bf0433fd.js"
     ]
   },
@@ -133,13 +192,14 @@
     "src": "resources/js/dev/go/__vite-browser-external"
   },
   "resources/js/tiers/website/startup/ContactForm.ts": {
-    "file": "apps/contactform.f218a70a.js",
+    "file": "apps/contactform.4d32705b.js",
     "imports": [
       "_app.35ed3535.js",
       "_m49baed854dd4e4cd.96261e20.js",
-      "_model.3d0aabdf.js",
+      "_api.a421a22f.js",
+      "_model.24891a4f.js",
       "_mdb1766a8926614b5.f64753a5.js",
-      "_Button.96ac4652.js",
+      "_Button.335bd6af.js",
       "_mb65ad4d611c0eddb.9a34c1d6.js",
       "_mb1c3c366dd192d39.8244bdbd.js",
       "_mf6d5ecf21d9abe8d.43a6dd93.js",
@@ -148,6 +208,7 @@
       "_m498f2e1a95513581.c57712ba.js",
       "_mecee8576cc44d404.71ba0ef2.js",
       "_m1a3b047a445ff3a7.3971ca39.js",
+      "_Spinner.a9e3425d.js",
       "_m7ff43e3c2ceb3da7.76c8df1b.js",
       "_m3f4393ee064415a4.b59bae9d.js",
       "_strings.bf0433fd.js",
@@ -176,12 +237,13 @@
     "src": "resources/js/tiers/website/startup/Content.ts"
   },
   "resources/js/tiers/website/startup/DealerForm.ts": {
-    "file": "apps/dealerform.df68fdbf.js",
+    "file": "apps/dealerform.fdcdf65a.js",
     "imports": [
       "_app.35ed3535.js",
       "_m49baed854dd4e4cd.96261e20.js",
-      "_model.3d0aabdf.js",
-      "_Button.96ac4652.js",
+      "_api.a421a22f.js",
+      "_model.24891a4f.js",
+      "_Button.335bd6af.js",
       "_mb1c3c366dd192d39.8244bdbd.js",
       "_mfc8e94adfa474a1f.c35c814c.js",
       "_mf6d5ecf21d9abe8d.43a6dd93.js",
@@ -191,6 +253,7 @@
       "_m1a3b047a445ff3a7.3971ca39.js",
       "_mb65ad4d611c0eddb.9a34c1d6.js",
       "_m110db13e4dc1cf62.8746c87e.js",
+      "_Spinner.a9e3425d.js",
       "_m7ff43e3c2ceb3da7.76c8df1b.js",
       "_m3f4393ee064415a4.b59bae9d.js",
       "_strings.bf0433fd.js"
@@ -216,10 +279,12 @@
     "src": "resources/js/tiers/website/startup/File.ts"
   },
   "resources/js/tiers/website/startup/Files.ts": {
-    "file": "apps/files.3855cf51.js",
+    "file": "apps/files.61531e51.js",
     "imports": [
       "_app.35ed3535.js",
       "_mca8b86521a50d49d.10c13808.js",
+      "_api.a421a22f.js",
+      "_Spinner.a9e3425d.js",
       "_mb1c3c366dd192d39.8244bdbd.js",
       "_mfc8e94adfa474a1f.c35c814c.js",
       "_mf6d5ecf21d9abe8d.43a6dd93.js",
@@ -227,13 +292,17 @@
       "_m498f2e1a95513581.c57712ba.js",
       "_mecee8576cc44d404.71ba0ef2.js",
       "_m1a3b047a445ff3a7.3971ca39.js",
-      "_m49baed854dd4e4cd.96261e20.js"
+      "_m49baed854dd4e4cd.96261e20.js",
+      "_mb65ad4d611c0eddb.9a34c1d6.js",
+      "_m110db13e4dc1cf62.8746c87e.js",
+      "_m7ff43e3c2ceb3da7.76c8df1b.js",
+      "_m3f4393ee064415a4.b59bae9d.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/Files.ts"
   },
   "resources/js/tiers/website/website.ts": {
-    "file": "website.d0284482.js",
+    "file": "website.52cbf76b.js",
     "imports": [
       "_m49baed854dd4e4cd.96261e20.js",
       "_m4b0a411a2715d124.59c4217e.js",
@@ -244,8 +313,9 @@
       "_EditorView.c6faea8c.js",
       "_strings.bf0433fd.js",
       "_m42ac71b54805d852.ba72a800.js",
-      "_Button.96ac4652.js",
+      "_Spinner.a9e3425d.js",
       "_mb65ad4d611c0eddb.9a34c1d6.js",
+      "_Button.335bd6af.js",
       "_m3f4393ee064415a4.b59bae9d.js",
       "_m5348b4e690de72fb.548abb9e.js",
       "_m110db13e4dc1cf62.8746c87e.js"
