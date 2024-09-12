@@ -21,26 +21,33 @@
           :data-tab="category.id"
           :class="{ active: activeTab === category.id }"
         >
-          <div v-if="files[category.id]">
-            <div class="row">
-              <div
-                v-for="(pdf, i) in files[category.id]"
-                :key="i"
-                class="col col-12 col-sm-12 col-md-4"
-              >
-                <div class="file">
-                  <a :href="pdf.url">
-                    <div class="img">
-                      <canvas :ref="(el: any) => (canvasRefs[i] = el)"></canvas>
-                    </div>
-                    <h2 class="title">{{ pdf.title }}</h2>
-                  </a>
+          <div class="files-wrapper">
+            <div v-if="files[category.id]">
+              <div class="row">
+                <div
+                  v-for="(pdf, i) in files[category.id]"
+                  :key="i"
+                  class="col col-12 col-sm-12 col-md-4"
+                >
+                  <div class="file">
+                    <a :href="pdf.url">
+                      <div class="img">
+                        <canvas
+                          :ref="(el: any) => (canvasRefs[i] = el)"
+                        ></canvas>
+                      </div>
+                      <h2 class="title">{{ pdf.local.attrs.file.name }}</h2>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-          <div class="text-center h-100" v-else>
-            <Spinner class="mt-5" />
+            <div
+              class="d-flex align-items-center justify-content-center h-100"
+              v-else
+            >
+              <Spinner />
+            </div>
           </div>
         </div>
       </div>
@@ -61,11 +68,11 @@ const props = defineProps({
   },
 });
 
+const canvasRefs = ref<any[]>([]);
+const files = ref({});
 const activeTab = ref(
   props.categories.length > 0 ? props.categories[0].id : null
 );
-
-const files = ref({});
 
 const setActiveTab = async (tabId: number) => {
   activeTab.value = tabId;
@@ -75,11 +82,11 @@ const setActiveTab = async (tabId: number) => {
   await renderPDFs(files.value[tabId]);
 };
 
-const canvasRefs = ref<any[]>([]);
-
-onMounted(() => {
+onMounted(async () => {
   pdfjsLib.GlobalWorkerOptions.workerSrc =
     "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.worker.min.mjs";
+  await getFilesByCategory(props.categories[0].id);
+  await setActiveTab(props.categories[0].id);
 });
 
 const renderPDF = async (url: string, index: number) => {
@@ -115,22 +122,16 @@ const renderPDFs = async (pdfs: any[]) => {
 
 const getFilesByCategory = async (categoryId: number) => {
   try {
-    const res: any = await api()
-      .track()
-      .get("/get-files", {
-        params: {
-          categoryId: categoryId,
-        },
-      });
+    const res: any = await api().track().get("/get-files", {
+      params: {
+        categoryId,
+      },
+    });
     files.value[categoryId] = res.data;
   } catch (error) {
     console.log("Error fetching files: ", error);
   }
 };
-
-onMounted(async () => {
-  await getFilesByCategory(props.categories[0].id);
-});
 </script>
 
 <style scoped lang="scss">
@@ -150,16 +151,22 @@ onMounted(async () => {
 
       .tab-title {
         user-select: none;
+        color: $primary;
+        font-size: 1.25rem;
+        position: relative;
 
         &.active {
           font-weight: 600;
 
-          // &::after {
-          //   content: "";
-          //   position: absolute;
-          //   bottom: 0;
-          //   border-bottom: 2px solid $primary;
-          // }
+          &::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50%;
+            border-bottom: 2px solid $primary;
+            transform: translate(50%);
+          }
         }
       }
     }
@@ -173,6 +180,10 @@ onMounted(async () => {
         &.active {
           display: block;
         }
+      }
+
+      .files-wrapper {
+        height: 80vh;
       }
     }
   }

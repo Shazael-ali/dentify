@@ -15,8 +15,7 @@ class FileController extends Controller
             throw new NotFoundHttpException('Category not found');
         }
 
-        sleep(2);
-        $contents = $category->getContents()->all();
+        $contents = $category->getContents()->where(['status' => 1])->all();
 
         $files = array_map(function ($content) {
             return $content->toArray([], ['local', 'locals']);

@@ -9,22 +9,6 @@
       "__plugin-vue_export-helper.c27b6911.js"
     ]
   },
-  "_Button.9a5337f8.js": {
-    "file": "chunk/Button.9a5337f8.js",
-    "imports": [
-      "_m49baed854dd4e4cd.96261e20.js",
-      "_mb1c3c366dd192d39.8244bdbd.js",
-      "__plugin-vue_export-helper.c27b6911.js",
-      "_mfc8e94adfa474a1f.c35c814c.js"
-    ]
-  },
-  "_CloseButton.a7329cad.js": {
-    "file": "chunk/CloseButton.a7329cad.js",
-    "imports": [
-      "_mb1c3c366dd192d39.8244bdbd.js",
-      "__plugin-vue_export-helper.c27b6911.js"
-    ]
-  },
   "_EditorView.c6faea8c.js": {
     "file": "chunk/EditorView.c6faea8c.js",
     "imports": [
@@ -51,19 +35,6 @@
     "imports": [
       "_mb65ad4d611c0eddb.9a34c1d6.js",
       "_Spinner.a9e3425d.js",
-      "_mb1c3c366dd192d39.8244bdbd.js",
-      "_mfc8e94adfa474a1f.c35c814c.js",
-      "_mf6d5ecf21d9abe8d.43a6dd93.js",
-      "__plugin-vue_export-helper.c27b6911.js",
-      "_m49baed854dd4e4cd.96261e20.js",
-      "_m7ff43e3c2ceb3da7.76c8df1b.js"
-    ]
-  },
-  "_api.e71b07d4.js": {
-    "file": "chunk/api.e71b07d4.js",
-    "imports": [
-      "_mb65ad4d611c0eddb.9a34c1d6.js",
-      "_CloseButton.a7329cad.js",
       "_mb1c3c366dd192d39.8244bdbd.js",
       "_mfc8e94adfa474a1f.c35c814c.js",
       "_mf6d5ecf21d9abe8d.43a6dd93.js",
@@ -171,18 +142,6 @@
       "_strings.bf0433fd.js"
     ]
   },
-  "_model.e62c3d62.js": {
-    "file": "chunk/model.e62c3d62.js",
-    "imports": [
-      "_app.35ed3535.js",
-      "_api.e71b07d4.js",
-      "_mb1c3c366dd192d39.8244bdbd.js",
-      "_mfc8e94adfa474a1f.c35c814c.js",
-      "_mf6d5ecf21d9abe8d.43a6dd93.js",
-      "__plugin-vue_export-helper.c27b6911.js",
-      "_strings.bf0433fd.js"
-    ]
-  },
   "_strings.bf0433fd.js": {
     "file": "chunk/strings.bf0433fd.js"
   },
@@ -279,7 +238,7 @@
     "src": "resources/js/tiers/website/startup/File.ts"
   },
   "resources/js/tiers/website/startup/Files.ts": {
-    "file": "apps/files.61531e51.js",
+    "file": "apps/files.4e340d34.js",
     "imports": [
       "_app.35ed3535.js",
       "_mca8b86521a50d49d.10c13808.js",

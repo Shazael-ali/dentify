@@ -1,7 +1,9 @@
 <script lang="ts" setup>
 import SelectFile from "../SelectFile.vue";
 import { Field } from "@/modules/form/lib/field";
-import FieldWrapper, { GroupSlots } from "@/modules/form/components/base/FieldWrapper.vue";
+import FieldWrapper, {
+  GroupSlots,
+} from "@/modules/form/components/base/FieldWrapper.vue";
 
 defineOptions({
   inheritAttrs: false,
