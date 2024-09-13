@@ -14,7 +14,9 @@
             <div class="content">
                 <div class="composition">
                     <h3 class="title">Composition</h3>
-                    <p>{{ productDetails.composition }}</p>
+                    {% for comp in productDetails.composition %}
+                    <p>{{ comp.title  }}</p>
+                    {% endfor %}
                 </div>
                 <div class="technical-data">
                     <h3 class="title">Technical Data</h3>

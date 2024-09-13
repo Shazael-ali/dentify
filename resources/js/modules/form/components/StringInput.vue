@@ -14,6 +14,7 @@ type Props = {
   noLabel?: boolean;
   placeholder?: string;
 };
+
 const props = defineProps<Props>();
 
 const { field, noLabel = false, placeholder = props.field.label } = props;

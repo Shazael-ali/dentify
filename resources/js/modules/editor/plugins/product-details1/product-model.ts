@@ -16,7 +16,7 @@ export class ProductModel extends Model {
   }
 
   get cols(): Field {
-    return this.field("cols", "cols", this.initData?.cols ?? "1");
+    return this.field("cols", "cols", this.initData?.cols ?? 1);
   }
 
   get subHeaders(): Field {

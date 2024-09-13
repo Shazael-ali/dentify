@@ -30,7 +30,7 @@
           }
 
           img {
-            object-fit: contain;
+            object-fit: scale-down;
             height: 80%;
             width: 100%;
           }
@@ -212,7 +212,7 @@
               }
 
               img {
-                object-fit: contain;
+                object-fit: scale-down;
                 height: 80%;
                 width: 100%;
               }

@@ -33,7 +33,7 @@
                                             <h2 class="title">{{ c.local.title }}</h2>
                                         </div>
                                     </a>
-                                    {% if category.local.files is not empty %}
+                                    {% if category.local.files is not empty and category.local.files[0].file != '' %}
                                         <button class="download">
                                             <span>{{ "download" | t }}</span>
                                             <svg class="icon" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">

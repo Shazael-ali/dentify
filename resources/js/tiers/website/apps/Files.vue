@@ -27,7 +27,7 @@
                 <div
                   v-for="(pdf, i) in files[category.id]"
                   :key="i"
-                  class="col col-12 col-sm-12 col-md-4"
+                  class="col col-12 col-sm-12 col-md-6 col-lg-4"
                 >
                   <div class="file">
                     <a :href="pdf.url">
@@ -42,10 +42,7 @@
                 </div>
               </div>
             </div>
-            <div
-              class="d-flex align-items-center justify-content-center h-100"
-              v-else
-            >
+            <div class="spinner-container" v-else>
               <Spinner />
             </div>
           </div>
@@ -144,16 +141,50 @@ const getFilesByCategory = async (categoryId: number) => {
     flex-direction: column;
     margin-top: 2.5rem;
 
+    @include xs() {
+      margin-top: 1rem;
+    }
+
+    @include sm() {
+      margin-top: 1rem;
+    }
+
     .tab-titles {
       display: flex;
       justify-content: space-between;
-      cursor: pointer;
+
+      @include xs() {
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 90%;
+        margin: 0 auto;
+      }
+
+      @include sm() {
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 90%;
+        margin: 0 auto;
+      }
 
       .tab-title {
         user-select: none;
         color: $primary;
         font-size: 1.25rem;
         position: relative;
+        cursor: pointer;
+
+        @include xs() {
+          font-size: 1rem;
+        }
+
+        @include sm() {
+          font-size: 1rem;
+        }
+
+        @include md() {
+          font-size: 1.125rem;
+        }
 
         &.active {
           font-weight: 600;
@@ -166,6 +197,14 @@ const getFilesByCategory = async (categoryId: number) => {
             width: 50%;
             border-bottom: 2px solid $primary;
             transform: translate(50%);
+
+            @include xs() {
+              display: none;
+            }
+
+            @include sm() {
+              display: none;
+            }
           }
         }
       }
@@ -173,6 +212,7 @@ const getFilesByCategory = async (categoryId: number) => {
 
     .tab-contents {
       display: block;
+      height: 100%;
 
       .tab-content {
         display: none;
@@ -183,7 +223,15 @@ const getFilesByCategory = async (categoryId: number) => {
       }
 
       .files-wrapper {
-        height: 80vh;
+        height: 100%;
+        min-height: 50vh;
+      }
+
+      .spinner-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 50vh;
       }
     }
   }
@@ -220,7 +268,7 @@ const getFilesByCategory = async (categoryId: number) => {
           text-decoration: none;
 
           .img {
-            height: 525px;
+            height: 480px;
             overflow: hidden;
             border-radius: 1.5rem;
 
@@ -233,7 +281,11 @@ const getFilesByCategory = async (categoryId: number) => {
             }
 
             @include md() {
-              height: 450px;
+              height: 425px;
+            }
+
+            @include lg() {
+              height: 425px;
             }
 
             canvas {
@@ -255,6 +307,10 @@ const getFilesByCategory = async (categoryId: number) => {
             }
 
             @include sm() {
+              font-size: 1rem;
+            }
+
+            @include md() {
               font-size: 1rem;
             }
           }

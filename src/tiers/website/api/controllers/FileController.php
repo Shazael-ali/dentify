@@ -3,6 +3,7 @@
 namespace app\tiers\website\api\controllers;
 
 use app\components\inherits\rest\Controller;
+use app\enums\ContentStatus;
 use app\models\Category;
 use yii\web\NotFoundHttpException;
 
@@ -15,7 +16,7 @@ class FileController extends Controller
             throw new NotFoundHttpException('Category not found');
         }
 
-        $contents = $category->getContents()->where(['status' => 1])->all();
+        $contents = $category->getContents()->where(['status' => ContentStatus::ACTIVE->value, 'type' => 'Downloads'])->all();
 
         $files = array_map(function ($content) {
             return $content->toArray([], ['local', 'locals']);

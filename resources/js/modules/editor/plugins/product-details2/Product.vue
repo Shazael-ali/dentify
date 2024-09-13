@@ -4,7 +4,6 @@ import { onUnmounted } from "vue";
 import { ProductModel } from "./product-model";
 import RepeaterInput from "@/modules/form/components/RepeaterInput.vue";
 import StringInput from "@/modules/form/components/StringInput.vue";
-import ImageInput from "@/modules/upload/components/form/ImageInput.vue";
 
 type Props = {
   data?: any;
@@ -30,7 +29,19 @@ onUnmounted(() => {
 <template>
   <div v-if="model" class="row py-4 m-3 border">
     <div>
-      <StringInput :field="model.composition" />
+      <RepeaterInput
+        :field="model.composition"
+        :layout="[
+          [
+            {
+              name: 'title',
+              label: 'Title',
+              type: 'string',
+              attributes: { placeholder: 'Title' },
+            },
+          ],
+        ]"
+      />
     </div>
     <div class="mt-4">
       <RepeaterInput

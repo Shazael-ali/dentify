@@ -60,12 +60,12 @@ onUnmounted(() => {
             },
             {
               name: 'cols',
-              label: 'Cols',
+              label: 'Columns',
               type: 'string',
-              attributes: { placeholder: 'Cols' },
-              props: {
-                field: model.cols,
-              },
+              attributes: { placeholder: 'Columns', value: 1 },
+              // props: {
+              //   field: model.cols,
+              // },
             },
           ],
         ]"
