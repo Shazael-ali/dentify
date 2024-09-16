@@ -23,21 +23,56 @@
         >
           <div class="files-wrapper">
             <div v-if="files[category.id]">
-              <div class="row">
-                <div
-                  v-for="(pdf, i) in files[category.id]"
-                  :key="i"
-                  class="col col-12 col-sm-12 col-md-6 col-lg-4"
-                >
-                  <div class="file">
-                    <a :href="pdf.url">
-                      <div class="img">
-                        <canvas
-                          :ref="(el: any) => (canvasRefs[i] = el)"
-                        ></canvas>
-                      </div>
-                      <h2 class="title">{{ pdf.local.attrs.file.name }}</h2>
-                    </a>
+              <div v-if="category.attrs.fileType === 'catalogues'">
+                <div class="row">
+                  <div
+                    v-for="(pdf, i) in files[category.id][0].locals"
+                    :key="i"
+                    class="col col-12 col-sm-12 col-md-6 col-lg-4"
+                  >
+                    <div class="file" v-if="pdf.attrs.file">
+                      <a :href="pdf.attrs.file.url" target="_blank">
+                        <div class="img">
+                          <img
+                            :src="pdf.attrs.file.image.url"
+                            :alt="pdf.attrs.file.name"
+                          />
+                          <div class="overlay">
+                            <img
+                              :src="baseUrl + '/images/file-download.svg'"
+                              class="icon"
+                            />
+                            <span class="file-language">{{
+                              languages[pdf.language]
+                            }}</span>
+                          </div>
+                        </div>
+                        <h2 class="title">
+                          {{ files[category.id][0].local.title }}
+                        </h2>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div v-else-if="category.attrs.fileType === 'products'">
+                <div class="row">
+                  <div
+                    v-for="(pdf, i) in files[category.id]"
+                    :key="i"
+                    class="col col-12 col-sm-12 col-md-6 col-lg-4"
+                  >
+                    <div class="file">
+                      <a :href="pdf.url">
+                        <div class="img">
+                          <img
+                            :src="pdf.local.attrs.file.image.url"
+                            :alt="pdf.local.title"
+                          />
+                        </div>
+                        <h2 class="title">{{ pdf.local.attrs.file.name }}</h2>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -54,9 +89,9 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
-import * as pdfjsLib from "pdfjs-dist";
 import { api } from "@/lib/api";
 import Spinner from "@/modules/bootstrap/components/Spinner.vue";
+import { info } from "@/lib/init";
 
 const props = defineProps({
   categories: {
@@ -65,7 +100,14 @@ const props = defineProps({
   },
 });
 
-const canvasRefs = ref<any[]>([]);
+const languages = {
+  en: "English",
+  fr: "French",
+  de: "German",
+};
+
+const baseUrl = info().url?.base.absolute;
+
 const files = ref({});
 const activeTab = ref(
   props.categories.length > 0 ? props.categories[0].id : null
@@ -76,46 +118,13 @@ const setActiveTab = async (tabId: number) => {
   if (!files.value[tabId]) {
     await getFilesByCategory(tabId);
   }
-  await renderPDFs(files.value[tabId]);
+  const category = props.categories.find((cat) => cat.id === tabId);
 };
 
 onMounted(async () => {
-  pdfjsLib.GlobalWorkerOptions.workerSrc =
-    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.worker.min.mjs";
   await getFilesByCategory(props.categories[0].id);
   await setActiveTab(props.categories[0].id);
 });
-
-const renderPDF = async (url: string, index: number) => {
-  try {
-    const loadingTask = pdfjsLib.getDocument(url);
-    const pdf = await loadingTask.promise;
-    const page = await pdf.getPage(1);
-
-    const scale = 1.5;
-    const viewport = page.getViewport({ scale });
-
-    const canvas = canvasRefs.value[index];
-    const context = canvas.getContext("2d");
-    canvas.height = viewport.height;
-    canvas.width = viewport.width;
-
-    const renderContext = {
-      canvasContext: context,
-      viewport: viewport,
-    };
-
-    await page.render(renderContext).promise;
-  } catch (error) {
-    console.error("Error rendering PDF:", error);
-  }
-};
-
-const renderPDFs = async (pdfs: any[]) => {
-  for (let i = 0; i < pdfs.length; i++) {
-    await renderPDF(pdfs[i].locals[0].attrs.file.url, i);
-  }
-};
 
 const getFilesByCategory = async (categoryId: number) => {
   try {
@@ -125,6 +134,7 @@ const getFilesByCategory = async (categoryId: number) => {
       },
     });
     files.value[categoryId] = res.data;
+    console.log(res.data);
   } catch (error) {
     console.log("Error fetching files: ", error);
   }
@@ -271,6 +281,7 @@ const getFilesByCategory = async (categoryId: number) => {
             height: 480px;
             overflow: hidden;
             border-radius: 1.5rem;
+            position: relative;
 
             @include xs() {
               height: 400px;
@@ -288,11 +299,31 @@ const getFilesByCategory = async (categoryId: number) => {
               height: 425px;
             }
 
-            canvas {
+            img {
               width: 100%;
               height: 100%;
               object-fit: fill;
               object-position: top;
+            }
+
+            .overlay {
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              display: flex;
+              align-items: center;
+              background: $secondary;
+              padding: 0.25rem 1.5rem;
+              font-size: 1.25rem;
+              color: $white;
+              border-radius: 0.125rem;
+
+              .icon {
+                width: 20px;
+                height: 20px;
+                margin-right: 0.5rem;
+              }
             }
           }
 

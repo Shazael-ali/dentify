@@ -90,7 +90,7 @@ class UploadManager extends Component
         throw new Exception("Image not uploaded, try again");
     }
 
-    public function file(string $section, string $name, string $base64)
+    public function file(string $section, string $name, string $base64, string $image = '')
     {
         $originalName = pathinfo($name, \PATHINFO_FILENAME);
         $extension = pathinfo($name, PATHINFO_EXTENSION);
@@ -99,7 +99,7 @@ class UploadManager extends Component
         $extension = strtolower(explode('/', mime_content_type($base64))[1]);
         $filename = rand(1000, 9999) . '-' . rand(1000, 9999) . '-' . rand(1000, 9999) . '-' . rand(1000, 9999) . '-' . time() . '.' . $extension;
         if (file_put_contents($path . '/' . $filename, file_get_contents($base64))) {
-            return [
+            $fileData = [
                 'name' => $originalName,
                 'url' => \baseAssetUrl() . '/uploads/' . $section . '/' . date('Y/m/d') . '/' . $filename,
                 'path' => $aliasPath . '/' . $filename,
@@ -107,6 +107,25 @@ class UploadManager extends Component
                 'mime' => mime_content_type($path . '/' . $filename),
                 'extension' => $extension,
             ];
+
+            if ($image) {
+                $imageFilename = rand(1000, 9999) . '-' . rand(1000, 9999) . '-' . rand(1000, 9999) . '-' . rand(1000, 9999) . '-' . time() . '.png';
+                $imagePath = '@public/uploads/images/' . date('Y/m/d');
+                $imageFullPath = \ensureDirExist($imagePath) . '/' . $imageFilename;
+                $imageData = base64_decode(preg_replace('#^data:image/\w+;base64,#i', '', $image));
+
+                if (file_put_contents($imageFullPath, $imageData)) {
+                    $fileData['image'] = [
+                        'url' => \baseAssetUrl() . '/uploads/images/' . date('Y/m/d') . '/' . $imageFilename,
+                        'path' => $imagePath . '/' . $imageFilename,
+                        'size' => sizeFormat(filesize($imageFullPath)),
+                    ];
+                } else {
+                    throw new Exception("Image not uploaded, try again");
+                }
+            }
+
+            return $fileData;
         }
         throw new Exception("File not uploaded, try again");
     }

@@ -37,7 +37,6 @@ onUnmounted(() => {
               name: 'title',
               label: 'Title',
               type: 'string',
-              attributes: { placeholder: 'Title' },
             },
           ],
         ]"
@@ -52,13 +51,11 @@ onUnmounted(() => {
               name: 'title',
               label: 'Title',
               type: 'string',
-              attributes: { placeholder: 'Title' },
             },
             {
               name: 'value',
               label: 'Value',
               type: 'string',
-              attributes: { placeholder: 'Value' },
             },
           ],
         ]"
@@ -73,16 +70,12 @@ onUnmounted(() => {
               name: 'title',
               label: 'Title',
               type: 'string',
-              attributes: { placeholder: 'Title' },
             },
             {
               name: 'cols',
-              label: 'Cols',
+              label: 'Columns',
               type: 'string',
-              attributes: { placeholder: 'Cols' },
-              props: {
-                field: model.cols,
-              },
+              defaultValue: 1,
             },
           ],
         ]"
@@ -121,22 +114,14 @@ onUnmounted(() => {
                                   [
                                     {
                                       name: 'columnTitle',
-                                      label: 'Column Title',
+                                      label: 'Title',
                                       type: 'string',
-                                      attributes: {
-                                        placeholder: 'Column Title',
-                                      },
                                     },
                                     {
                                       name: 'columns',
                                       label: 'Columns',
                                       type: 'string',
-                                      attributes: {
-                                        placeholder: 'Columns',
-                                      },
-                                      props: {
-                                        field: model.cols,
-                                      },
+                                      defaultValue: 1,
                                     },
                                   ],
                                 ],

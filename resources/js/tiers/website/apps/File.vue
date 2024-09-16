@@ -8,7 +8,7 @@
       <div class="file" v-if="pdf">
         <a :href="pdf.attrs.file.url" target="_blank">
           <div class="img">
-            <canvas :ref="(el: any) => (canvasRefs[i] = el)"></canvas>
+            <img :src="pdf.attrs.file.image.url" :alt="pdf.attrs.file.name" />
             <div class="overlay">
               <img :src="baseUrl + '/images/file-download.svg'" class="icon" />
               <span class="file-language">{{ languages[pdf.language] }}</span>
@@ -22,8 +22,6 @@
 
 <script setup lang="ts">
 import { info } from "@/lib/init";
-import { onMounted, ref } from "vue";
-import * as pdfjsLib from "pdfjs-dist";
 
 const baseUrl = info().url?.base.absolute;
 
@@ -38,46 +36,6 @@ const languages = {
   en: "English",
   fr: "French",
   de: "German",
-};
-
-const canvasRefs = ref<any[]>([]);
-
-onMounted(() => {
-  pdfjsLib.GlobalWorkerOptions.workerSrc =
-    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.worker.min.mjs";
-
-  renderPDFs();
-});
-
-const renderPDF = async (url: string, index: number) => {
-  try {
-    const loadingTask = pdfjsLib.getDocument(url);
-    const pdf = await loadingTask.promise;
-    const page = await pdf.getPage(1);
-
-    const scale = 1.5;
-    const viewport = page.getViewport({ scale });
-
-    const canvas = canvasRefs.value[index];
-    const context = canvas.getContext("2d");
-    canvas.height = viewport.height;
-    canvas.width = viewport.width;
-
-    const renderContext = {
-      canvasContext: context,
-      viewport: viewport,
-    };
-
-    await page.render(renderContext).promise;
-  } catch (error) {
-    console.error("Error rendering PDF:", error);
-  }
-};
-
-const renderPDFs = async () => {
-  for (let i = 0; i < props.model.locals.length; ++i) {
-    await renderPDF(props.model.locals[i].attrs.file.url, i);
-  }
 };
 </script>
 
@@ -126,7 +84,7 @@ const renderPDFs = async () => {
             height: 400px;
           }
 
-          canvas {
+          img {
             width: 100%;
             height: 100%;
             object-fit: fill;

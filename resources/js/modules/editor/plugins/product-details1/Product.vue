@@ -62,10 +62,7 @@ onUnmounted(() => {
               name: 'cols',
               label: 'Columns',
               type: 'string',
-              attributes: { placeholder: 'Columns', value: 1 },
-              // props: {
-              //   field: model.cols,
-              // },
+              defaultValue: '1',
             },
           ],
         ]"
@@ -80,16 +77,12 @@ onUnmounted(() => {
               name: 'title',
               label: 'Title',
               type: 'string',
-              attributes: { placeholder: 'Title' },
             },
             {
               name: 'cols',
-              label: 'Cols',
+              label: 'Columns',
               type: 'string',
-              attributes: { placeholder: 'Cols' },
-              props: {
-                field: model.cols,
-              },
+              defaultValue: '1',
             },
           ],
         ]"
@@ -104,7 +97,6 @@ onUnmounted(() => {
               name: 'row',
               label: 'Row',
               type: 'repeater',
-              attributes: { placeholder: 'Row' },
               props: {
                 layout: [
                   [
@@ -116,12 +108,9 @@ onUnmounted(() => {
                     },
                     {
                       name: 'cols',
-                      label: 'Cols',
+                      label: 'Columns',
                       type: 'string',
-                      attributes: { placeholder: 'Cols' },
-                      props: {
-                        field: model.cols,
-                      },
+                      defaultValue: '1',
                     },
                   ],
                 ],

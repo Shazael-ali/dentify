@@ -43,10 +43,6 @@ export class ProductModel extends Model {
     return this.field("tables", "Tables", this.initData?.tables ?? "");
   }
 
-  get cols(): Field {
-    return this.field("cols", "cols", this.initData?.cols ?? "1");
-  }
-
   get supHeaders(): Field {
     return this.field(
       "supHeaders",

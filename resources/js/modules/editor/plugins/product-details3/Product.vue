@@ -29,7 +29,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div v-if="model" class="row py-4 m-3 border">
+  <div v-if="model" class="row m-3 pb-5 border">
     <div>
       <RepeaterInput
         :field="model.specs"
@@ -39,7 +39,6 @@ onUnmounted(() => {
               name: 'value',
               label: 'Value',
               type: 'string',
-              attributes: { placeholder: 'Value' },
             },
           ],
         ]"
@@ -49,7 +48,7 @@ onUnmounted(() => {
       <StringInput :field="model.subTitle1" />
     </div>
     <div class="mt-4">
-      <TextInput :field="model.description1" />
+      <TextInput :field="model.description1" rows="6" />
     </div>
     <div class="mt-4">
       <RepeaterInput
@@ -60,7 +59,6 @@ onUnmounted(() => {
               name: 'title',
               label: 'Title',
               type: 'string',
-              attributes: { placeholder: 'Title' },
             },
           ],
         ]"
@@ -114,9 +112,7 @@ onUnmounted(() => {
                               name: 'cols',
                               label: 'Columns',
                               type: 'string',
-                              props: {
-                                field: model.cols,
-                              },
+                              defaultValue: 1,
                             },
                           ],
                         ],
@@ -138,9 +134,7 @@ onUnmounted(() => {
                               name: 'cols',
                               label: 'Columns',
                               type: 'string',
-                              props: {
-                                field: model.cols,
-                              },
+                              defaultValue: 1,
                             },
                           ],
                         ],
@@ -169,9 +163,7 @@ onUnmounted(() => {
                                       name: 'cols',
                                       label: 'Columns',
                                       type: 'string',
-                                      props: {
-                                        field: model.cols,
-                                      },
+                                      defaultValue: 1,
                                     },
                                   ],
                                 ],
@@ -193,7 +185,7 @@ onUnmounted(() => {
       <StringInput :field="model.subTitle2" />
     </div>
     <div class="mt-4">
-      <TextInput :field="model.description2" />
+      <TextInput :field="model.description2" rows="6" />
     </div>
   </div>
 </template>

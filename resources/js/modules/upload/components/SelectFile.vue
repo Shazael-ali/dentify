@@ -4,18 +4,21 @@ import { confirm } from "@/modules/bootstrap/lib/confirm";
 import { dangerToast } from "@/modules/bootstrap/lib/toast";
 import Icon from "@/components/Icon.vue";
 import { mdiDelete, mdiEye, mdiPlusThick } from "@mdi/js";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
+import * as pdfjsLib from "pdfjs-dist";
 
 interface Props {
   section?: string;
   accept?: Array<string> | string;
   url?: any | null;
+  hasImage?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   section: "files",
   accept: "*",
   url: null,
+  hasImage: false,
 });
 
 const file = ref<any>(props.url || null);
@@ -35,10 +38,14 @@ const loadFiles = (e: any) => {
 const loadFile = (file: File) => {
   emit("add", "file", file);
   const reader = new FileReader();
-  reader.onload = (e: any) => {
+  reader.onload = async (e: any) => {
     const base64 = e.target.result;
     emit("add", "base64", base64);
-    uploadToServer(base64, file.name);
+    let imageBase64 = "";
+    if (props.hasImage) {
+      imageBase64 = await generateImage(base64);
+    }
+    uploadToServer(base64, file.name, imageBase64);
   };
   reader.onerror = () => {
     console.error(`Error occurred reading file: ${file.name}`);
@@ -46,12 +53,42 @@ const loadFile = (file: File) => {
   reader.readAsDataURL(file);
 };
 
-const uploadToServer = (base64: string, name: string) => {
+const generateImage = async (base64: string) => {
+  const pdf = await pdfjsLib.getDocument({ data: atob(base64.split(",")[1]) })
+    .promise;
+  const page = await pdf.getPage(1);
+  const scale = 2.0;
+  const viewport = page.getViewport({ scale });
+
+  const canvas = document.createElement("canvas");
+  const context = canvas.getContext("2d");
+  canvas.height = viewport.height;
+  canvas.width = viewport.width;
+
+  if (context) {
+    const renderContext = {
+      canvasContext: context,
+      viewport: viewport,
+    };
+
+    await page.render(renderContext).promise;
+  } else {
+    console.error("Failed to get canvas context");
+  }
+  return canvas.toDataURL("image/jpeg");
+};
+
+const uploadToServer = (base64: string, name: string, imageBase64: string) => {
   if (base64) {
     uploading.value = true;
     file.value = base64;
     api()
-      .post("/media/file", { section: props.section, base64, name })
+      .post("/media/file", {
+        section: props.section,
+        base64,
+        name,
+        image: imageBase64,
+      })
       .then(({ data }: any) => {
         data = { ...data };
         file.value = data;
@@ -81,6 +118,11 @@ const remove = () => {
     }
   });
 };
+
+onMounted(() => {
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.worker.min.mjs";
+});
 </script>
 <template>
   <div class="select-file-component">

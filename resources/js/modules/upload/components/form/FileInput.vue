@@ -16,10 +16,17 @@ type Props = {
   noLabel?: boolean;
   section?: string;
   accept?: Array<string> | string;
+  hasImage?: boolean;
 };
 const props = defineProps<Props>();
 
-const { field, noLabel = false, section = "files", accept = "*" } = props;
+const {
+  field,
+  noLabel = false,
+  section = "files",
+  accept = "*",
+  hasImage = false,
+} = props;
 
 const update = (image: any) => {
   field.update(image);
@@ -47,6 +54,7 @@ const blur = (base64) => {
         @add="touch"
         @file="update"
         @done="blur"
+        :hasImage="hasImage"
       >
         <template #add>
           <slot name="add"></slot>

@@ -47,6 +47,9 @@
       "_m49baed854dd4e4cd.42eb6039.js"
     ]
   },
+  "_init.8c12d7b4.js": {
+    "file": "chunk/init.8c12d7b4.js"
+  },
   "_m110db13e4dc1cf62.8746c87e.js": {
     "file": "chunk/m110db13e4dc1cf62.8746c87e.js"
   },
@@ -101,15 +104,6 @@
       "_m110db13e4dc1cf62.8746c87e.js"
     ]
   },
-  "_mca8b86521a50d49d.10c13808.js": {
-    "dynamicImports": [
-      "resources/js/dev/go/__vite-browser-external",
-      "resources/js/dev/go/__vite-browser-external",
-      "resources/js/dev/go/__vite-browser-external",
-      "resources/js/dev/go/__vite-browser-external"
-    ],
-    "file": "chunk/mca8b86521a50d49d.10c13808.js"
-  },
   "_mdb1766a8926614b5.f64753a5.js": {
     "file": "chunk/mdb1766a8926614b5.f64753a5.js"
   },
@@ -138,11 +132,6 @@
   },
   "_strings.bf0433fd.js": {
     "file": "chunk/strings.bf0433fd.js"
-  },
-  "resources/js/dev/go/__vite-browser-external": {
-    "file": "chunk/__vite-browser-external.b25bb000.js",
-    "isDynamicEntry": true,
-    "src": "resources/js/dev/go/__vite-browser-external"
   },
   "resources/js/tiers/website/startup/ContactForm.ts": {
     "file": "apps/contactform.eb14d6a4.js",
@@ -211,10 +200,10 @@
     "src": "resources/js/tiers/website/startup/DealerForm.ts"
   },
   "resources/js/tiers/website/startup/File.ts": {
-    "file": "apps/file.b322aa51.js",
+    "file": "apps/file.b5e29a7f.js",
     "imports": [
       "_app.06003e38.js",
-      "_mca8b86521a50d49d.10c13808.js",
+      "_init.8c12d7b4.js",
       "_mb1c3c366dd192d39.c5e09be6.js",
       "_mfc8e94adfa474a1f.a0613b7d.js",
       "_mf6d5ecf21d9abe8d.f29388bd.js",
@@ -227,12 +216,12 @@
     "src": "resources/js/tiers/website/startup/File.ts"
   },
   "resources/js/tiers/website/startup/Files.ts": {
-    "file": "apps/files.6f7c98bb.js",
+    "file": "apps/files.9ac9b636.js",
     "imports": [
       "_app.06003e38.js",
-      "_mca8b86521a50d49d.10c13808.js",
       "_api.e1695941.js",
       "_Spinner.vue_vue_type_script_setup_true_lang.53de2ad4.js",
+      "_init.8c12d7b4.js",
       "_mb1c3c366dd192d39.c5e09be6.js",
       "_mfc8e94adfa474a1f.a0613b7d.js",
       "_mf6d5ecf21d9abe8d.f29388bd.js",
