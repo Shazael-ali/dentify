@@ -118,13 +118,7 @@ const setActiveTab = async (tabId: number) => {
   if (!files.value[tabId]) {
     await getFilesByCategory(tabId);
   }
-  const category = props.categories.find((cat) => cat.id === tabId);
 };
-
-onMounted(async () => {
-  await getFilesByCategory(props.categories[0].id);
-  await setActiveTab(props.categories[0].id);
-});
 
 const getFilesByCategory = async (categoryId: number) => {
   try {
@@ -134,11 +128,15 @@ const getFilesByCategory = async (categoryId: number) => {
       },
     });
     files.value[categoryId] = res.data;
-    console.log(res.data);
   } catch (error) {
-    console.log("Error fetching files: ", error);
+    console.error("Error fetching files: ", error);
   }
 };
+
+onMounted(async () => {
+  await getFilesByCategory(props.categories[0].id);
+  await setActiveTab(props.categories[0].id);
+});
 </script>
 
 <style scoped lang="scss">
@@ -318,6 +316,14 @@ const getFilesByCategory = async (categoryId: number) => {
               font-size: 1.25rem;
               color: $white;
               border-radius: 0.125rem;
+
+              @include xs() {
+                font-size: 1rem;
+              }
+
+              @include sm() {
+                font-size: 1rem;
+              }
 
               .icon {
                 width: 20px;

@@ -104,6 +104,14 @@ const languages = {
             color: $white;
             border-radius: 0.125rem;
 
+            @include xs() {
+              font-size: 1rem;
+            }
+
+            @include sm() {
+              font-size: 1rem;
+            }
+
             .icon {
               width: 20px;
               height: 20px;
