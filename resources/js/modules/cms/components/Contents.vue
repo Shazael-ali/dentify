@@ -269,6 +269,7 @@ fetchCategories();
   <Crud
     ref="crud"
     :fields="fields"
+    order-by="status"
     :fetch="
       fetch <
       Item >
