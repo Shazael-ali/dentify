@@ -1816,11 +1816,11 @@
     margin-bottom: 5rem;
 
     @include xs() {
-      margin-bottom: 2rem 0;
+      margin: 2rem 0;
     }
 
     @include sm() {
-      margin-bottom: 2rem 0;
+      margin: 2rem 0;
     }
 
     .contacts {
