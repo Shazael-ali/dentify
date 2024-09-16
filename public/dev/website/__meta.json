@@ -109,15 +109,6 @@
       "_m110db13e4dc1cf62.8746c87e.js"
     ]
   },
-  "_mca8b86521a50d49d.10c13808.js": {
-    "dynamicImports": [
-      "resources/js/dev/go/__vite-browser-external",
-      "resources/js/dev/go/__vite-browser-external",
-      "resources/js/dev/go/__vite-browser-external",
-      "resources/js/dev/go/__vite-browser-external"
-    ],
-    "file": "chunk/mca8b86521a50d49d.10c13808.js"
-  },
   "_mdb1766a8926614b5.f64753a5.js": {
     "file": "chunk/mdb1766a8926614b5.f64753a5.js"
   },
@@ -147,11 +138,6 @@
   },
   "_strings.bf0433fd.js": {
     "file": "chunk/strings.bf0433fd.js"
-  },
-  "resources/js/dev/go/__vite-browser-external": {
-    "file": "chunk/__vite-browser-external.b25bb000.js",
-    "isDynamicEntry": true,
-    "src": "resources/js/dev/go/__vite-browser-external"
   },
   "resources/js/tiers/website/startup/ContactForm.ts": {
     "file": "apps/contactform.4d32705b.js",
@@ -241,7 +227,7 @@
     "src": "resources/js/tiers/website/startup/File.ts"
   },
   "resources/js/tiers/website/startup/Files.ts": {
-    "file": "apps/files.80f1d2a4.js",
+    "file": "apps/files.7a5ddebe.js",
     "imports": [
       "_app.35ed3535.js",
       "_api.a421a22f.js",

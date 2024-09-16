@@ -63,7 +63,7 @@
                     class="col col-12 col-sm-12 col-md-6 col-lg-4"
                   >
                     <div class="file">
-                      <a :href="pdf.url">
+                      <a :href="`${pdf.url}#filesSection`">
                         <div class="img">
                           <img
                             :src="pdf.local.attrs.file.image.url"

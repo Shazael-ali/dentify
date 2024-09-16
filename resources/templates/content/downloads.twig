@@ -19,7 +19,7 @@
     </section>
     {% endcontent %}
 
-    <section class="files-section">
+    <section class="files-section" id="filesSection">
         <div class="container">
             <h2 class="section-title">{{ model.locals[0].attrs.file.name }}</h2>
             {{ "File" | vue({ model: model.toArray([], ['locals']) }) }}
