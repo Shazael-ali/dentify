@@ -13,7 +13,7 @@ if (isset($message)) {
     $logo = alias('@public/images/logo.svg');
     $cid = $message->embed($logo);
 } else {
-    $cid = $baseUrl . '/images/mail-logo.png';
+    $cid = $baseUrl . '/images/logo.svg';
 }
 
 try {
