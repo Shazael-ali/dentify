@@ -277,29 +277,47 @@
 		</div>
 	</footer>
 
-	
+
 <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const navProducts = document.querySelector('.nav-products');
+    const firstMenu = document.querySelector('#firstMenu .menu');
+    const productsMenuItems = document.querySelectorAll('.products-menu');
 
-document.querySelectorAll('.products-menu').forEach(menu => {
-  menu.addEventListener('mouseenter', (e) => {
-    if (menu.id !== 'firstMenu') {
-      document.querySelector('#firstMenu .menu').style.display = 'none';
-      document.querySelector('#firstMenu .menu').style.opacity = '0';
-      document.querySelector('#firstMenu .menu').style.visibility = 'hidden';
-    } else {
-      document.querySelector('#firstMenu .menu').style.display = 'flex';
-      document.querySelector('#firstMenu .menu').style.opacity = '1';
-      document.querySelector('#firstMenu .menu').style.visibility = 'visible';
-    }
+    const showFirstMenu = () => {
+      firstMenu.style.display = 'flex';
+      firstMenu.style.opacity = '1';
+      firstMenu.style.visibility = 'visible';
+    };
+
+    const hideFirstMenu = () => {
+      firstMenu.style.display = 'none';
+      firstMenu.style.opacity = '0';
+      firstMenu.style.visibility = 'hidden';
+    };
+
+    navProducts.addEventListener('mouseenter', () => {
+      showFirstMenu();
+    });
+
+    navProducts.addEventListener('mouseleave', () => {
+      hideFirstMenu();
+    });
+
+    productsMenuItems.forEach(menu => {
+      menu.addEventListener('mouseenter', () => {
+        if (menu.id !== 'firstMenu') {
+          hideFirstMenu();
+        } else {
+          showFirstMenu();
+        }
+      });
+
+      menu.addEventListener('mouseleave', () => {
+        showFirstMenu();
+      });
+    });
   });
-
-  menu.addEventListener('mouseleave', () => {
-    document.querySelector('#firstMenu .menu').style.display = 'flex';
-    document.querySelector('#firstMenu .menu').style.opacity = '1';
-    document.querySelector('#firstMenu .menu').style.visibility = 'visible';
-  });
-});
-
 </script>
 {% endblock %}
 
