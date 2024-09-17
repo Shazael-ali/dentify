@@ -135,7 +135,7 @@
 						{% categories type="products" sort="position" %} 
 						<div class="products-dropdown">
 							{% for categorie in categories %}
-							<div class="products-menu">
+							<div class="products-menu" {% if loop.index == 1 %} id="firstMenu" {% endif %}>
 								<a href="{{ categorie.url }}">{{ categorie.local.title }}</a>
 								{% categories type="products" sort="position" parent=categorie.id %}
 									{% if categories | length > 0 %}
@@ -276,4 +276,30 @@
 			</div>
 		</div>
 	</footer>
+
+	
+<script>
+
+document.querySelectorAll('.products-menu').forEach(menu => {
+  menu.addEventListener('mouseenter', (e) => {
+    if (menu.id !== 'firstMenu') {
+      document.querySelector('#firstMenu .menu').style.display = 'none';
+      document.querySelector('#firstMenu .menu').style.opacity = '0';
+      document.querySelector('#firstMenu .menu').style.visibility = 'hidden';
+    } else {
+      document.querySelector('#firstMenu .menu').style.display = 'flex';
+      document.querySelector('#firstMenu .menu').style.opacity = '1';
+      document.querySelector('#firstMenu .menu').style.visibility = 'visible';
+    }
+  });
+
+  menu.addEventListener('mouseleave', () => {
+    document.querySelector('#firstMenu .menu').style.display = 'flex';
+    document.querySelector('#firstMenu .menu').style.opacity = '1';
+    document.querySelector('#firstMenu .menu').style.visibility = 'visible';
+  });
+});
+
+</script>
 {% endblock %}
+
