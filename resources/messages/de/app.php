@@ -40,7 +40,7 @@ return [
     'Benefit' => 'Vorteil',
     'Powered by' => 'Angetrieben von',
     'Your message...' => 'Ihre Nachricht...',
-    'Recommendation' => 'Empfehlung',
+    'Recommendations' => 'Empfehlungen',
     'Overview' => 'Übersicht',
     'How we can help' => 'Wie können wir helfen',
     'Thank you! Your message has been successfully submitted.' => 'Vielen Dank! Ihre Nachricht wurde erfolgreich übermittelt.',

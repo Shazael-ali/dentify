@@ -324,11 +324,11 @@
                                         <div class="info">
                                             <div class="phone">
                                                 <img src="images/call.svg" />
-                                                <p>{{ contact.attrs.phone }}</p>
+                                                <p><a href="tel:{{ contact.attrs.phone }}">{{ contact.attrs.phone }}</a></p>
                                             </div>
                                             <div class="email">
                                                 <img src="images/sms.svg" />
-                                                <p>{{ contact.attrs.email }}</p>
+                                                <p><a href="mailto:{{ contact.attrs.email }}">{{ contact.attrs.email }}</a></p>
                                             </div>
                                         </div>
                                     </div>

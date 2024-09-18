@@ -906,11 +906,11 @@
         overflow: hidden;
 
         @include xs() {
-          height: 375px;
+          display: none;
         }
 
         @include sm() {
-          height: 450px;
+          display: none;
         }
 
         img {
@@ -2042,6 +2042,10 @@
                   p {
                     margin: 0;
                     font-weight: 500;
+                  }
+
+                  a {
+                    text-decoration: none;
                   }
                 }
 

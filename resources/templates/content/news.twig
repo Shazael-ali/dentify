@@ -66,7 +66,7 @@
     <section class="recommendation-section">
         <div class="container">
             <div class="news">
-                <h2 class="section-title">{{ "Recommendation" | t }}</h2>
+                <h2 class="section-title">{{ "Recommendations" | t }}</h2>
                 <div class="row">
                 {% set filtered_contents = contents|filter(news => news.id != model.id)|slice(0, 3) %}
                 {% for news in filtered_contents %}
