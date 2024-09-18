@@ -13,7 +13,7 @@ export default class product {
 
   static get toolbox() {
     return {
-      title: "Template1",
+      title: "CAD CAM Burs",
       icon,
     };
   }
