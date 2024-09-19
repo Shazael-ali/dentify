@@ -62,7 +62,10 @@
                     :key="i"
                     class="col col-6 col-sm-6 col-md-3 col-lg-2"
                   >
-                    <div class="file">
+                    <div
+                      class="file"
+                      style="width: fit-content; margin: 0 auto"
+                    >
                       <a :href="`${pdf.url}#filesSection`">
                         <div class="thumbnail">
                           <img
