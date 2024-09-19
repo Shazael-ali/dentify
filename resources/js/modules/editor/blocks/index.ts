@@ -19,6 +19,7 @@ import Author from "@/modules/editor/plugins/author/author";
 import Product from "@/modules/editor/plugins/product-details1/product";
 import Product2 from "@/modules/editor/plugins/product-details2/product";
 import Product3 from "@/modules/editor/plugins/product-details3/product";
+import ProductTable from "@/modules/editor/plugins/product-table/product-table";
 
 const colors = [
   "#F44336",
@@ -387,5 +388,8 @@ export default {
   },
   Product3: {
     class: Product3,
+  },
+  ProductTable: {
+    class: ProductTable,
   },
 };

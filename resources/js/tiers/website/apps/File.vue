@@ -5,7 +5,7 @@
       :key="i"
       class="col col-12 col-sm-12 col-md-6 col-lg-4"
     >
-      <div class="file" v-if="pdf">
+      <div class="file" v-if="pdf && pdf.attrs.file.url">
         <a :href="pdf.attrs.file.url" target="_blank">
           <div class="img">
             <img :src="pdf.attrs.file.image.url" :alt="pdf.attrs.file.name" />
@@ -37,6 +37,8 @@ const languages = {
   fr: "French",
   de: "German",
 };
+
+console.log(props.model);
 </script>
 
 <style scoped lang="scss">

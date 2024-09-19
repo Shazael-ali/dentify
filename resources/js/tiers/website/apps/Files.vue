@@ -60,7 +60,7 @@
                   <div
                     v-for="(pdf, i) in files[category.id]"
                     :key="i"
-                    class="col col-6 col-sm-6 col-md-3 col-lg-2"
+                    class="col col-6 col-sm-4 col-md-3 col-lg-2"
                   >
                     <div
                       class="file"

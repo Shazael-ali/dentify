@@ -63,6 +63,7 @@
                             </table>
                         </div>
                     </div>
+
                     <div class="col col-12 col-sm-12 col-md-12 col-lg-4 d-flex align-items-end">
                         <div class="img-container">
                             <div class="img">
@@ -74,6 +75,43 @@
                             </div>
                         </div>
                     </div>
+                </div>
+                <div class="misc">
+                    {% for blk in model.local.blocks.blocks %}
+                        {% if blk.type == 'ProductTable' %}
+                            {% set blkData = blk.data %}
+                        {% endif %}
+                        <table>
+                            <thead>
+                                {% if blkData.headers is defined and blkData.headers[0].title is not empty %}
+                                <tr class="row1">
+                                    {% for header in blkData.headers %}
+                                        <th colspan="{{ header.cols }}">{{ header.title }}</th>
+                                    {% endfor %}
+                                </tr>
+                                {% endif %}
+
+                                {% if blkData.subHeaders is defined and blkData.subHeaders[0].title is not empty %}
+                                <tr class="row2">
+                                    {% for header in blkData.subHeaders %}
+                                        <th colspan="{{ header.cols }}">{{ header.title }}</th>
+                                    {% endfor %}
+                                </tr>
+                                {% endif %}
+                            </thead>
+                            <tbody>
+                                {% for row in blkData.rows %}
+                                <tr>
+                                    {% for cols in row %}
+                                        {% for col in cols %}
+                                            <td colspan="{{ col.cols }}">{{ col.title }}</td>
+                                        {% endfor %}
+                                    {% endfor %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    {% endfor %}
                 </div>
             </div>
         </div>  

@@ -75,15 +75,18 @@
     {% set blockType = model.local.blocks.blocks[1].type %}
     {% set template = '' %}
 
-    {% if blockType == 'Product' %}
-        {% set template = 'template1' %}
-    {% elseif blockType == 'Product2' %}
-        {% set template = 'template2' %}
-    {% else %}
-        {% set template = 'template3' %}
+    {% if blockType != '' %}
+        {% if blockType == 'Product' %}
+            {% set template = 'template1' %}
+        {% elseif blockType == 'Product2' %}
+            {% set template = 'template2' %}
+        {% elseif blockType == 'Product3' %}
+            {% set template = 'template3' %}
+        {% else %}
+            {% set template = 'template4' %}
+        {% endif %}
+        {% include 'product-details/' ~ template ~ '.twig' %}
     {% endif %}
-
-    {% include 'product-details/' ~ template ~ '.twig' %}
 
     <section class="similar-products-section">
         <div class="container">
