@@ -1585,6 +1585,28 @@
       margin-bottom: 2rem;
     }
 
+    .section-title {
+      text-align: center;
+      font-weight: bold;
+      color: $primary;
+      font-size: 2.25rem;
+      margin-bottom: 3rem;
+
+      @include xs() {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      @include sm() {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      @include md() {
+        margin-bottom: 1rem;
+      }
+    }
+
     .benefit {
       background: $white;
       border-radius: 0.5rem;

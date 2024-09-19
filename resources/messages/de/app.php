@@ -38,6 +38,7 @@ return [
     'Company vision' => 'Unternehmensvision',
     'Why us' => 'Warum wir',
     'Benefit' => 'Vorteil',
+    'Privacy Policy' => 'Datenschutzrichtlinie',
     'Powered by' => 'Angetrieben von',
     'Your message...' => 'Ihre Nachricht...',
     'Recommendations' => 'Empfehlungen',

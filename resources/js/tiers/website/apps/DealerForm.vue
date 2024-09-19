@@ -87,11 +87,10 @@ onUnmounted(() => {
           v-model="isPrivacyChecked"
         />
         <label class="form-check-label fw-normal" for="privacyPolicy">
-          {{
-            translate(
-              "Data protection is of a particularly high priority for managing Dentify GmbH. I have read the privacy policy of Dentify and agree with it."
-            )
-          }}
+          Data protection is of a particularly high priority for managing
+          Dentify GmbH. I have read the
+          <a href="/privacy" target="_blank">privacy policy</a> of Dentify and
+          agree with it.
         </label>
       </div>
     </div>
