@@ -90,7 +90,7 @@ class UploadManager extends Component
         throw new Exception("Image not uploaded, try again");
     }
 
-    public function file(string $section, string $name, string $base64, string $image = '')
+    public function file(string $section, string $name, string $base64, string $image = '', string $thumbnail = '')
     {
         $originalName = pathinfo($name, \PATHINFO_FILENAME);
         $extension = pathinfo($name, PATHINFO_EXTENSION);
@@ -115,10 +115,33 @@ class UploadManager extends Component
                 $imageData = base64_decode(preg_replace('#^data:image/\w+;base64,#i', '', $image));
 
                 if (file_put_contents($imageFullPath, $imageData)) {
+                    $thumbnailFilename = 'thumb-' . $imageFilename;
+                    $thumbnailFullPath = \ensureDirExist($imagePath) . '/' . $thumbnailFilename;
+
+                    $thumbnailWidth = 150;
+                    $thumbnailHeight = 150;
+
+                    $sourceImage = imagecreatefromstring($imageData);
+                    $sourceWidth = imagesx($sourceImage);
+                    $sourceHeight = imagesy($sourceImage);
+
+                    $thumbnailImage = imagecreatetruecolor($thumbnailWidth, $thumbnailHeight);
+                    imagecopyresampled($thumbnailImage, $sourceImage, 0, 0, 0, 0, $thumbnailWidth, $thumbnailHeight, $sourceWidth, $sourceHeight);
+
+                    imagepng($thumbnailImage, $thumbnailFullPath);
+                    imagedestroy($sourceImage);
+                    imagedestroy($thumbnailImage);
+
                     $fileData['image'] = [
                         'url' => \baseAssetUrl() . '/uploads/images/' . date('Y/m/d') . '/' . $imageFilename,
                         'path' => $imagePath . '/' . $imageFilename,
                         'size' => sizeFormat(filesize($imageFullPath)),
+                    ];
+
+                    $fileData['thumbnail'] = [
+                        'url' => \baseAssetUrl() . '/uploads/images/' . date('Y/m/d') . '/' . $thumbnailFilename,
+                        'path' => $imagePath . '/' . $thumbnailFilename,
+                        'size' => sizeFormat(filesize($thumbnailFullPath)),
                     ];
                 } else {
                     throw new Exception("Image not uploaded, try again");

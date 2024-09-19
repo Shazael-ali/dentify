@@ -19,7 +19,7 @@ class MediaController extends SController
     public function actionUploadFile()
     {
         try {
-            return uploadManager()->file(post('section', 'files'), post('name'), post('base64'), post('image'));
+            return uploadManager()->file(post('section', 'files'), post('name'), post('base64'), post('image'), post('thumbnail'));
         } catch (Exception $e) {
             error($e->getMessage(), $e->getTrace());
         }

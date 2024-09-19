@@ -42,10 +42,12 @@ const loadFile = (file: File) => {
     const base64 = e.target.result;
     emit("add", "base64", base64);
     let imageBase64 = "";
+    let thumbnailBase64 = "";
     if (props.hasImage) {
-      imageBase64 = await generateImage(base64);
+      imageBase64 = await generateImage(base64, 1.5);
+      thumbnailBase64 = await generateImage(base64, 0.5);
     }
-    uploadToServer(base64, file.name, imageBase64);
+    uploadToServer(base64, file.name, imageBase64, thumbnailBase64);
   };
   reader.onerror = () => {
     console.error(`Error occurred reading file: ${file.name}`);
@@ -53,11 +55,10 @@ const loadFile = (file: File) => {
   reader.readAsDataURL(file);
 };
 
-const generateImage = async (base64: string) => {
+const generateImage = async (base64: string, scale: number) => {
   const pdf = await pdfjsLib.getDocument({ data: atob(base64.split(",")[1]) })
     .promise;
   const page = await pdf.getPage(1);
-  const scale = 2.0;
   const viewport = page.getViewport({ scale });
 
   const canvas = document.createElement("canvas");
@@ -78,7 +79,12 @@ const generateImage = async (base64: string) => {
   return canvas.toDataURL("image/jpeg");
 };
 
-const uploadToServer = (base64: string, name: string, imageBase64: string) => {
+const uploadToServer = (
+  base64: string,
+  name: string,
+  imageBase64: string,
+  thumbnailBase64: string
+) => {
   if (base64) {
     uploading.value = true;
     file.value = base64;
@@ -88,9 +94,11 @@ const uploadToServer = (base64: string, name: string, imageBase64: string) => {
         base64,
         name,
         image: imageBase64,
+        thumbnail: thumbnailBase64,
       })
       .then(({ data }: any) => {
         data = { ...data };
+        console.log(data);
         file.value = data;
         emit("file", data);
       })

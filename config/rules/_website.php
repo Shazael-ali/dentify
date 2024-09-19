@@ -54,6 +54,13 @@ return [
             "id" => "cms.contents.default.news",
         ],
     ],
+    [
+        "route" => "/default/content",
+        "pattern" => "privacy",
+        "defaults" => [
+            "id" => "cms.contents.default.privacy",
+        ],
+    ],
     "content/<id:.+>" => "/default/content",
     "category/<id:.+>" => "/default/category",
     "categories/<type:.+>" => "/default/categories",

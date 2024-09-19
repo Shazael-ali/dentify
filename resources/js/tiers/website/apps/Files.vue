@@ -60,17 +60,17 @@
                   <div
                     v-for="(pdf, i) in files[category.id]"
                     :key="i"
-                    class="col col-12 col-sm-12 col-md-6 col-lg-4"
+                    class="col col-6 col-sm-6 col-md-3 col-lg-2"
                   >
                     <div class="file">
                       <a :href="`${pdf.url}#filesSection`">
-                        <div class="img">
+                        <div class="thumbnail">
                           <img
-                            :src="pdf.local.attrs.file.image.url"
-                            :alt="pdf.local.title"
+                            :src="pdf.local.attrs.file.thumbnail.url"
+                            :alt="pdf.local.attrs.name"
                           />
+                          <h2 class="title">{{ pdf.local.attrs.file.name }}</h2>
                         </div>
-                        <h2 class="title">{{ pdf.local.attrs.file.name }}</h2>
                       </a>
                     </div>
                   </div>
@@ -120,14 +120,19 @@ const setActiveTab = async (tabId: number) => {
   }
 };
 
+function duplicateArray(array: any[], times: number): any[] {
+  let duplicatedArray = [];
+  for (let i = 0; i < times; i++) {
+    duplicatedArray = duplicatedArray.concat(...array);
+  }
+  return duplicatedArray;
+}
+
 const getFilesByCategory = async (categoryId: number) => {
   try {
-    const res: any = await api().track().get("/get-files", {
-      params: {
-        categoryId,
-      },
-    });
-    files.value[categoryId] = res.data;
+    const params = { params: { categoryId } };
+    const res: any = await api().track().get("/get-files", params);
+    files.value[categoryId] = duplicateArray(res.data, 100);
   } catch (error) {
     console.error("Error fetching files: ", error);
   }
@@ -330,6 +335,27 @@ onMounted(async () => {
                 height: 20px;
                 margin-right: 0.5rem;
               }
+            }
+          }
+
+          .thumbnail {
+            height: 100%;
+            width: 100px;
+            border-radius: 0.5rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+
+            img {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              border-radius: 0.25rem;
+            }
+
+            .title {
+              font-size: 0.825rem;
+              margin-top: 0.5rem;
             }
           }
 
