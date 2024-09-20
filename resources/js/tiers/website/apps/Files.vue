@@ -63,7 +63,7 @@
                       class="form-control"
                       placeholder="Search files..."
                       aria-label="Search files"
-                      @input="searchFiles(category.id)"
+                      @input="debouncedSearchFiles(category.id)"
                       v-model="searchText"
                     />
                   </div>
@@ -145,6 +145,18 @@ const searchFiles = (categoryId: number) => {
 
   files.value[categoryId] = filtered;
 };
+
+const debounce = (func: Function, delay: number) => {
+  let timeoutId: number;
+  return (...args: any[]) => {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => {
+      func(...args);
+    }, delay);
+  };
+};
+
+const debouncedSearchFiles = debounce(searchFiles, 250);
 
 const setActiveTab = async (tabId: number) => {
   activeTab.value = tabId;

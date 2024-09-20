@@ -216,7 +216,7 @@
     "src": "resources/js/tiers/website/startup/File.ts"
   },
   "resources/js/tiers/website/startup/Files.ts": {
-    "file": "apps/files.654680aa.js",
+    "file": "apps/files.9ec778f5.js",
     "imports": [
       "_app.06003e38.js",
       "_m49baed854dd4e4cd.42eb6039.js",
