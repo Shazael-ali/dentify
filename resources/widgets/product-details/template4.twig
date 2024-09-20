@@ -11,6 +11,7 @@
                 </div>
             </div>
 
+            {% set productDetails = model.local.blocks.blocks[1].data %}
             <div class="content">
                 <div class="misc">
                     {% for blk in model.local.blocks.blocks %}
@@ -48,6 +49,23 @@
                             </tbody>
                         </table>
                     {% endfor %}
+                </div>
+                <div class="composition">
+                    <h3 class="title">Composition</h3>
+                    {% for comp in productDetails.composition %}
+                    <p>{{ comp.title }}</p>
+                    {% endfor %}
+                </div>
+                <div class="technical-data">
+                    <h3 class="title">Technical Data</h3>
+                    <ul class="items">
+                        {% for item in productDetails.technicalData %}
+                        <li class="item">
+                            <p class="label">{{ item.title }}</p>
+                            <p class="value">{{ item.value }}</p>
+                        </li>
+                        {% endfor %}
+                    </ul>
                 </div>
             </div>
         </div>  

@@ -82,7 +82,7 @@
             {% set template = 'template2' %}
         {% elseif blockType == 'Product3' %}
             {% set template = 'template3' %}
-        {% else %}
+        {% elseif blockType == 'ProductTable' or blockType == 'TechnicalData' %}
             {% set template = 'template4' %}
         {% endif %}
         {% include 'product-details/' ~ template ~ '.twig' %}

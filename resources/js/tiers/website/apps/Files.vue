@@ -56,11 +56,23 @@
                 </div>
               </div>
               <div v-else-if="category.attrs.fileType === 'products'">
+                <form @submit.prevent>
+                  <div class="input-group mb-2">
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Search files..."
+                      aria-label="Search files"
+                      @input="searchFiles(category.id)"
+                      v-model="searchText"
+                    />
+                  </div>
+                </form>
                 <div class="row">
                   <div
                     v-for="(pdf, i) in files[category.id]"
                     :key="i"
-                    class="col col-6 col-sm-4 col-md-3 col-lg-2"
+                    class="col col-4 col-sm-4 col-md-3 col-lg-2"
                   >
                     <div
                       class="file"
@@ -112,14 +124,33 @@ const languages = {
 const baseUrl = info().url?.base.absolute;
 
 const files = ref({});
+const originalFiles = ref({});
 const activeTab = ref(
   props.categories.length > 0 ? props.categories[0].id : null
 );
+const searchText = ref("");
+
+const searchFiles = (categoryId: number) => {
+  if (!searchText.value) {
+    files.value[categoryId] = originalFiles.value[categoryId];
+    return;
+  }
+
+  const categoryFiles: any[] = files.value[categoryId];
+  const filtered = categoryFiles.filter((pdf: any) =>
+    pdf.local.attrs.file.name
+      .toLowerCase()
+      .includes(searchText.value.toLowerCase())
+  );
+
+  files.value[categoryId] = filtered;
+};
 
 const setActiveTab = async (tabId: number) => {
   activeTab.value = tabId;
   if (!files.value[tabId]) {
     await getFilesByCategory(tabId);
+    originalFiles.value[tabId] = [...files.value[tabId]];
   }
 };
 
@@ -135,7 +166,7 @@ const getFilesByCategory = async (categoryId: number) => {
   try {
     const params = { params: { categoryId } };
     const res: any = await api().track().get("/get-files", params);
-    files.value[categoryId] = duplicateArray(res.data, 100);
+    files.value[categoryId] = duplicateArray(res.data, 500);
   } catch (error) {
     console.error("Error fetching files: ", error);
   }
@@ -241,6 +272,23 @@ onMounted(async () => {
       .files-wrapper {
         height: 100%;
         min-height: 50vh;
+
+        form {
+          margin-top: 1.5rem;
+
+          .input-group {
+            width: 50%;
+            margin: 0 auto;
+
+            @include xs() {
+              width: 75%;
+            }
+
+            @include sm() {
+              width: 75%;
+            }
+          }
+        }
       }
 
       .spinner-container {

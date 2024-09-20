@@ -20,6 +20,7 @@ import Product from "@/modules/editor/plugins/product-details1/product";
 import Product2 from "@/modules/editor/plugins/product-details2/product";
 import Product3 from "@/modules/editor/plugins/product-details3/product";
 import ProductTable from "@/modules/editor/plugins/product-table/product-table";
+import TechnicalData from "@/modules/editor/plugins/technical-data/technical-data";
 
 const colors = [
   "#F44336",
@@ -391,5 +392,8 @@ export default {
   },
   ProductTable: {
     class: ProductTable,
+  },
+  TechnicalData: {
+    class: TechnicalData,
   },
 };

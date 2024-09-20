@@ -216,9 +216,10 @@
     "src": "resources/js/tiers/website/startup/File.ts"
   },
   "resources/js/tiers/website/startup/Files.ts": {
-    "file": "apps/files.5fb11e7e.js",
+    "file": "apps/files.654680aa.js",
     "imports": [
       "_app.06003e38.js",
+      "_m49baed854dd4e4cd.42eb6039.js",
       "_api.e1695941.js",
       "_Spinner.vue_vue_type_script_setup_true_lang.53de2ad4.js",
       "_init.8c12d7b4.js",
@@ -228,7 +229,6 @@
       "__plugin-vue_export-helper.c27b6911.js",
       "_m498f2e1a95513581.a814a885.js",
       "_mecee8576cc44d404.71ba0ef2.js",
-      "_m49baed854dd4e4cd.42eb6039.js",
       "_mb65ad4d611c0eddb.9a34c1d6.js",
       "_m110db13e4dc1cf62.8746c87e.js",
       "_m7ff43e3c2ceb3da7.2f27f8a1.js",

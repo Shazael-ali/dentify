@@ -22,6 +22,10 @@ class FileController extends Controller
             return $content->toArray([], ['local', 'locals']);
         }, $contents);
 
+        usort($files, function ($a, $b) {
+            return strcmp($a['local']['attrs']['file']['name'], $b['local']['attrs']['file']['name']);
+        });
+
         return $files;
     }
 }
