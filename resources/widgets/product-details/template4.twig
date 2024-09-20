@@ -1,4 +1,4 @@
-<section class="description-section">
+<section class="description-section4">
     <div class="container">
         <div class="description">
             <div class="header">
@@ -11,62 +11,76 @@
                 </div>
             </div>
 
+            {% set productData = model.local.blocks.blocks %}
             {% set productDetails = model.local.blocks.blocks[1].data %}
             <div class="content">
-                <div class="misc">
-                    {% for blk in model.local.blocks.blocks %}
-                        {% if blk.type == 'ProductTable' %}
-                            {% set blkData = blk.data %}
-                        {% endif %}
-                        <table>
-                            <thead>
-                                {% if blkData.headers is defined and blkData.headers[0].title is not empty %}
-                                <tr class="row1">
-                                    {% for header in blkData.headers %}
-                                        <th colspan="{{ header.cols }}">{{ header.title }}</th>
-                                    {% endfor %}
-                                </tr>
-                                {% endif %}
-
-                                {% if blkData.subHeaders is defined and blkData.subHeaders[0].title is not empty %}
-                                <tr class="row2">
-                                    {% for header in blkData.subHeaders %}
-                                        <th colspan="{{ header.cols }}">{{ header.title }}</th>
-                                    {% endfor %}
-                                </tr>
-                                {% endif %}
-                            </thead>
-                            <tbody>
-                                {% for row in blkData.rows %}
-                                <tr>
-                                    {% for cols in row %}
-                                        {% for col in cols %}
-                                            <td colspan="{{ col.cols }}">{{ col.title }}</td>
-                                        {% endfor %}
-                                    {% endfor %}
-                                </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    {% endfor %}
-                </div>
-                <div class="composition">
-                    <h3 class="title">Composition</h3>
-                    {% for comp in productDetails.composition %}
-                    <p>{{ comp.title }}</p>
-                    {% endfor %}
-                </div>
-                <div class="technical-data">
-                    <h3 class="title">Technical Data</h3>
-                    <ul class="items">
-                        {% for item in productDetails.technicalData %}
-                        <li class="item">
-                            <p class="label">{{ item.title }}</p>
-                            <p class="value">{{ item.value }}</p>
-                        </li>
+                {% for bk in model.local.blocks.blocks %}
+                    {% if bk.type == 'TechnicalData' %}
+                    {% set hasComposition = productDetails.composition is defined and productDetails.composition[0].title is not empty %}
+                    {% set hasTechnicalData = productDetails.technicalData is defined and productDetails.technicalData[0].title is not empty %}
+                    
+                    {% if hasComposition %}
+                    <div class="composition">
+                        <h3 class="title">Composition</h3>
+                        {% for comp in productDetails.composition %}
+                        <p>{{ comp.title }}</p>
                         {% endfor %}
-                    </ul>
-                </div>
+                    </div>
+                    {% endif %}
+
+                    {% if hasTechnicalData %}
+                        <div class="technical-data">
+                            <h3 class="title">Technical Data</h3>
+                            <ul class="items">
+                                {% for item in productDetails.technicalData %}
+                                <li class="item">
+                                    <p class="label">{{ item.title }}</p>
+                                    <p class="value">{{ item.value }}</p>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                    {% endif %}
+
+                    <div class="misc">
+                        {% if bk.type == 'ProductTable' %}
+                            {% set blkData = bk.data %}
+                                {% set hasHeaders = blkData.headers is defined and blkData.headers[0].title is not empty %}
+                                {% set hasSubHeaders = blkData.subHeaders is defined and blkData.subHeaders[0].title is not empty %}
+                            <table>
+                                <thead>
+                                    {% if hasHeaders %}
+                                    <tr class="row1">
+                                        {% for header in blkData.headers %}
+                                            <th colspan="{{ header.cols }}">{{ header.title }}</th>
+                                        {% endfor %}
+                                    </tr>
+                                    {% endif %}
+
+                                    {% if hasSubHeaders %}
+                                    <tr class="row2">
+                                        {% for header in blkData.subHeaders %}
+                                            <th colspan="{{ header.cols }}">{{ header.title }}</th>
+                                        {% endfor %}
+                                    </tr>
+                                    {% endif %}
+                                </thead>
+                                <tbody>
+                                    {% for row in blkData.rows %}
+                                    <tr {% if loop.index == 1 and not hasHeaders and not hasSubHeaders %} style="border-top: 2px solid #72bcb1;" {% endif %}>
+                                        {% for cols in row %}
+                                            {% for col in cols %}
+                                                <td colspan="{{ col.cols }}">{{ col.title }}</td>
+                                            {% endfor %}
+                                        {% endfor %}
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        {% endif %}
+                    </div>
+                {% endfor %}
             </div>
         </div>  
     </div>
