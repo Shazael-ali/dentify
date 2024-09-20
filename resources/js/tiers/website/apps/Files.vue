@@ -166,19 +166,11 @@ const setActiveTab = async (tabId: number) => {
   }
 };
 
-function duplicateArray(array: any[], times: number): any[] {
-  let duplicatedArray = [];
-  for (let i = 0; i < times; i++) {
-    duplicatedArray = duplicatedArray.concat(...array);
-  }
-  return duplicatedArray;
-}
-
 const getFilesByCategory = async (categoryId: number) => {
   try {
     const params = { params: { categoryId } };
     const res: any = await api().track().get("/get-files", params);
-    files.value[categoryId] = duplicateArray(res.data, 500);
+    files.value[categoryId] = res.data;
   } catch (error) {
     console.error("Error fetching files: ", error);
   }
