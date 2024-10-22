@@ -1,10 +1,10 @@
 /**
  * Files.vue Startup File
  *
- * @project Dentify
+ * @project Dentify GMBH
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Tuesday, August 27, 2024 at 09:21 AM GMT+3
+ * @since Tuesday, October 22, 2024 at 10:26 AM GMT+3
  *
  */
 

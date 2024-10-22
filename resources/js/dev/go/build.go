@@ -96,7 +96,7 @@ func panel(title string, text string) {
 func execute(tier string, mode string, length int, color string) {
 	prefix := fmt.Sprintf("%-*s", length, tier) + p("white", " | ")
 
-	var command string = fmt.Sprintf("vite build --config=../../../../vite.config.js --watch --force --mode %s:%s", mode, tier)
+	var command string = fmt.Sprintf("vite build --config=../../../../vite.config.js --watch --mode %s:%s", mode, tier)
 	if mode == "production" {
 		command = strings.Replace(command, " --watch", "", -1)
 	}

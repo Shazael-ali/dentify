@@ -39,11 +39,13 @@ class JwtHttpBearerAuth extends HttpBearerAuth
      */
     public function authenticate($user, $request, $response)
     {
-        $authHeader = $request->getHeaders()->get('Authorization');
+        // $authHeader = $request->getHeaders()->get('Authorization');
+        $authToken = $request->getHeaders()->get('X-Token');
 
-        addLog("jwt_auth_header", ['authHeader' => $authHeader !== null, 'match' => preg_match('/^' . $this->schema . '\s+(.*?)$/', $authHeader)]);
-        if ($authHeader !== null && preg_match('/^' . $this->schema . '\s+(.*?)$/', $authHeader, $matches)) {
-            $token = $this->loadToken($matches[1]);
+        addLog("jwt_auth_header", ['authHeader' => $authToken !== null]);
+        //if ($authHeader !== null && preg_match('/^' . $this->schema . '\s+(.*?)$/', $authHeader, $matches)) {
+        if ($authToken !== null) {
+            $token = $this->loadToken($authToken);
 
             addLog("jwt_load_token", ['token' => $token]);
 

@@ -1,8 +1,8 @@
-import chalk from "chalk";
+import { chalkPromise } from "../lib/chalk";
 import { scanAppComponents } from "../lib/pre-vue";
-const fs = require("fs");
+const fs = require("node:fs");
 
-export function jawdatPlugin({
+export async function jawdatPlugin({
   rootPath,
   tier,
   mode,
@@ -10,6 +10,8 @@ export function jawdatPlugin({
   extraInputs = {},
 }) {
   const ids = [];
+
+  const chalk = await chalkPromise;
 
   return {
     name: "jawdatPlugin",
@@ -40,7 +42,7 @@ export function jawdatPlugin({
       console.log("\n\n");
 
       config.entries = entries;
-      if (config.build && config.build.rollupOptions) {
+      if (config.build?.rollupOptions) {
         config.build.rollupOptions.input = entries;
       }
     },
@@ -57,7 +59,8 @@ export function jawdatPlugin({
           code: `@layer components { ${code} }`,
           map: null,
         };
-      } else if (id.includes("node_modules") && id.includes(".css")) {
+      }
+      if (id.includes("node_modules") && id.includes(".css")) {
         return {
           code: `@layer components { ${code} }`,
           map: null,

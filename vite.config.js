@@ -2,8 +2,10 @@ import { defineConfig, loadEnv } from "vite";
 import vue from "@vitejs/plugin-vue";
 import { VitePWA } from "vite-plugin-pwa";
 import { md5 } from "md5js";
-const { resolve } = require("path");
-const fs = require("fs");
+const { resolve } = require("node:path");
+const fs = require("node:fs");
+import { compression } from "vite-plugin-compression2";
+import legacy from "@vitejs/plugin-legacy";
 
 const { jawdatPlugin } = require("./resources/js/dev/vite/jawdat-plugin");
 
@@ -20,7 +22,7 @@ export default defineConfig(async (args) => {
   return {
     mode,
     root: __dirname,
-    base: `./`,
+    base: "./",
     publicDir: false,
     cacheDir: `${resolve(__dirname, "./runtime/.vite")}`,
     appType: "custom",
@@ -60,7 +62,7 @@ export default defineConfig(async (args) => {
           },
           assetFileNames: (assetInfo) => {
             if (assetInfo.name === "style.css") {
-              return `main.css`;
+              return "main.css";
             }
             return assetInfo.name.replace(
               regex,
@@ -93,11 +95,14 @@ export default defineConfig(async (args) => {
     },
     css: {
       devSourcemap: isDev,
+      preprocessorMaxWorkers: 4,
       preprocessorOptions: {
         scss: {
+          api: "modern-compiler",
           quietDeps: true,
           sourceMap: true,
           sourceMapIncludeSources: true,
+          verbose: true,
         },
       },
     },
@@ -122,27 +127,49 @@ export default defineConfig(async (args) => {
           trim: true,
         },
       }),
-      VitePWA({
-        mode,
-        strategies: "generateSW",
-        registerType: "prompt",
-        devOptions: {
-          enabled: isDev,
-          type: "classic",
-          navigateFallback: null,
-        },
-        workbox: {
-          globPatterns: ["*/*.{js,css,jpg,png,svg,eot,ttf,woff,woff2}"],
-          cleanupOutdatedCaches: true,
-          navigateFallback: null,
-        },
-        includeAssets: ["favicon.ico", "robots.txt", "*.svg", "*.{png,ico}"],
-        manifest: require(resolve(__dirname, "./public/manifest.json")),
-        manifestFilename: "manifest.json",
-        outDir: "public",
-        filename: `sw-${directoryName}.js`,
-        minify: isProd,
-      }),
+      ...(isProd
+        ? [
+            legacy({
+              targets: ["defaults", "not IE 11"],
+              modernPolyfills: true,
+              renderLegacyChunks: false,
+            }),
+            compression({
+              algorithm: "gzip",
+              exclude: [/\.(br)$ /, /\.(gz)$/],
+            }),
+            compression({
+              algorithm: "brotliCompress",
+              exclude: [/\.(br)$ /, /\.(gz)$/],
+            }),
+            VitePWA({
+              mode,
+              strategies: "generateSW",
+              registerType: "prompt",
+              devOptions: {
+                enabled: isDev,
+                type: "classic",
+                navigateFallback: null,
+              },
+              workbox: {
+                globPatterns: ["*/*.{js,css,jpg,png,svg,eot,ttf,woff,woff2}"],
+                cleanupOutdatedCaches: true,
+                navigateFallback: null,
+              },
+              includeAssets: [
+                "favicon.ico",
+                "robots.txt",
+                "*.svg",
+                "*.{png,ico}",
+              ],
+              manifest: require(resolve(__dirname, "./public/manifest.json")),
+              manifestFilename: "manifest.json",
+              outDir: "public",
+              filename: `sw-${directoryName}.js`,
+              minify: isProd,
+            }),
+          ]
+        : []),
     ],
     define: {
       __APP_VERSION__: "1",

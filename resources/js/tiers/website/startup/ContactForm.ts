@@ -1,10 +1,10 @@
 /**
  * ContactForm.vue Startup File
  *
- * @project Dentify
+ * @project Dentify GMBH
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Friday, August 23, 2024 at 04:08 PM GMT+3
+ * @since Tuesday, October 22, 2024 at 10:26 AM GMT+3
  *
  */
 

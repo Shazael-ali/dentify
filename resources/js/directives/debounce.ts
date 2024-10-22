@@ -1,3 +1,3 @@
-import { vue3Debounce } from "vue-debounce"
+import vueDebounce from 'vue-debounce'
 
-export const vDebounce = vue3Debounce({ lock: true });
+export const vDebounce = vueDebounce({ lock: true });

@@ -4,7 +4,7 @@ import { metadata } from "./metadata";
 
 const ajax = $.ajax;
 
-declare var window;
+declare const window: any;
 
 export enum RequestType {
   GET = "get",
@@ -40,7 +40,7 @@ export interface RequestOptions {
   skipAuthorization?: boolean;
   track?: boolean;
   noLogout?: boolean;
-  request?: (xhr: any) => {};
+  request?: (xhr: any) => void;
 }
 
 export function resolveUrl(path: string) {
@@ -66,14 +66,15 @@ function request(path: string, options: RequestOptions) {
       settings.headers["skip-authorization"] = "on";
     }
     if (options.track) {
-      settings.headers["track"] = "on";
+      settings.headers.track = "on";
     }
     settings.url = resolveUrl(path);
 
     settings.beforeSend = (xhr) => {
       const token = metadata()?.token;
       if (token) {
-        xhr.setRequestHeader("Authorization", `Bearer ${token}`);
+        // xhr.setRequestHeader("Authorization", `Bearer ${token}`);
+        xhr.setRequestHeader("X-Token", `${token}`);
       }
       if (window.sessionId) {
         xhr.setRequestHeader("session-id", window.sessionId);
@@ -99,19 +100,19 @@ function request(path: string, options: RequestOptions) {
         });
       } else {
         let msg = "";
-        if (jqXHR.responseJSON && jqXHR.responseJSON.title) {
+        if (jqXHR.responseJSON?.title) {
           msg = jqXHR.responseJSON.title;
         } else if (jqXHR.status === 0) {
           msg = "Not connect, Verify Network.";
-        } else if (jqXHR.status == 404) {
+        } else if (jqXHR.status === 404) {
           msg = "Requested page not found. [404]";
-        } else if (jqXHR.status == 500) {
+        } else if (jqXHR.status === 500) {
           msg = "Internal Server Error [500].";
           try {
             const data = JSON.parse(jqXHR.statusText);
-            if (data.hasOwnProperty("title")) {
+            if (Object.hasOwn(data, "title")) {
               exception = data.title;
-              if (data.hasOwnProperty("details")) {
+              if (Object.hasOwn(data, "details")) {
                 msg = Object.keys(data.details)
                   .map((name) => {
                     return `${data.details[name].join(", ")}`;
@@ -127,7 +128,7 @@ function request(path: string, options: RequestOptions) {
         } else if (exception === "abort") {
           msg = "Ajax request aborted.";
         } else {
-          msg = "Uncaught Error : " + jqXHR.responseText;
+          msg = `Uncaught Error : ${jqXHR.responseText}`;
         }
         if (!options.silent) {
           apiError({ msg, xhr: jqXHR, exception });
@@ -233,7 +234,7 @@ export function apiError(data: any) {
       }
     }
     if (text.length > 0) {
-      message += `<ul><li>${text.join(`</li><li>`)}</li></ul>`;
+      message += `<ul><li>${text.join("</li><li>")}</li></ul>`;
     }
   }
 
