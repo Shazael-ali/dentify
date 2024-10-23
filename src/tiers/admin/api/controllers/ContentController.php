@@ -9,6 +9,8 @@ use app\models\ContentCategory;
 use app\models\ContentLocal;
 use yii\base\DynamicModel;
 use yii\data\ActiveDataFilter;
+use yii\data\ActiveDataProvider;
+use Yii;
 
 class ContentController extends ActiveController
 {
@@ -70,6 +72,23 @@ class ContentController extends ActiveController
                     ->addRule(['title', 'excerpt', 'type', 'blocks', 'status'], 'string');
             },
         ];
+
+        $actions['index']['prepareDataProvider'] = function ($action, $filter) {
+            $model = new $this->modelClass;
+            $query = $model::find();
+            if (!empty($filter)) {
+                $query->andWhere($filter);
+            }
+
+            $params = Yii::$app->request->queryParams;
+            if (isset($params['filter']['type']['like'])) {
+                $query->andFilterWhere(['like', 'type', $params['filter']['type']['like'] . '%', false]);
+            }
+
+            return new ActiveDataProvider([
+                'query' => $query,
+            ]);
+        };
 
         return $actions;
     }
