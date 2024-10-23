@@ -1,10 +1,10 @@
 /**
  * DealerForm.vue Startup File
  *
- * @project Dentify GMBH
+ * @project Dentify
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Tuesday, October 22, 2024 at 10:26 AM GMT+3
+ * @since Tuesday, October 22, 2024 at 08:20 AM GMT+3
  *
  */
 

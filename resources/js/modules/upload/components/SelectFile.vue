@@ -98,7 +98,6 @@ const uploadToServer = (
       })
       .then(({ data }: any) => {
         data = { ...data };
-        console.log(data);
         file.value = data;
         emit("file", data);
       })
@@ -129,7 +128,7 @@ const remove = () => {
 
 onMounted(() => {
   pdfjsLib.GlobalWorkerOptions.workerSrc =
-    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.worker.min.mjs";
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.7.76/pdf.worker.min.mjs";
 });
 </script>
 <template>
@@ -144,11 +143,7 @@ onMounted(() => {
         <div class="name">{{ file.name }}</div>
       </div>
       <div v-if="uploading" class="uploading">
-        <div
-          class="spinner-border text-primary"
-          role="status"
-          style="width: 3rem; height: 3rem"
-        >
+        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem">
           <span class="visually-hidden">Loading...</span>
         </div>
       </div>
@@ -163,12 +158,8 @@ onMounted(() => {
     </template>
     <template v-else>
       <label class="file-input">
-        <input
-          type="file"
-          @input="loadFiles"
-          class="file-input"
-          :accept="Array.isArray(accept) ? accept.join(',') : accept"
-        />
+        <input type="file" @input="loadFiles" class="file-input"
+          :accept="Array.isArray(accept) ? accept.join(',') : accept" />
         <slot name="add">
           <div class="add-btn">
             <Icon :path="mdiPlusThick" />
