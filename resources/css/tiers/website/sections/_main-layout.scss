@@ -142,25 +142,25 @@
           }
 
           &:not(:last-child):hover {
-            > .dropdown {
+            >.dropdown {
               opacity: 1;
               visibility: visible;
               z-index: 9999;
             }
 
-            > .products-dropdown {
+            >.products-dropdown {
               opacity: 1;
               visibility: visible;
               border-top: 1px solid #f1f1f1;
               z-index: 9999;
             }
 
-            > a {
+            >a {
               color: $secondary;
             }
 
-            ~ .dropdown,
-            ~ .products-dropdown {
+            ~.dropdown,
+            ~.products-dropdown {
               opacity: 0;
               visibility: hidden;
             }
@@ -266,7 +266,7 @@
                 }
               }
 
-              > a {
+              >a {
                 text-decoration: none;
                 color: #fff;
                 font-weight: normal;
@@ -463,7 +463,6 @@
         width: 100%;
         transform: translateX(100%);
         height: 100vh;
-        opacity: 0;
         flex-direction: column;
         align-items: center;
         background: #fff;
@@ -476,7 +475,6 @@
 
         &.active {
           transform: translateX(0);
-          opacity: 1;
         }
 
         a {
@@ -592,6 +590,7 @@
             opacity: 0;
             transform: translateY(-15px);
           }
+
           to {
             opacity: 1;
             transform: translateY(0);

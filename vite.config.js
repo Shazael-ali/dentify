@@ -129,46 +129,46 @@ export default defineConfig(async (args) => {
       }),
       ...(isProd
         ? [
-            legacy({
-              targets: ["defaults", "not IE 11"],
-              modernPolyfills: true,
-              renderLegacyChunks: false,
-            }),
-            compression({
-              algorithm: "gzip",
-              exclude: [/\.(br)$ /, /\.(gz)$/],
-            }),
-            compression({
-              algorithm: "brotliCompress",
-              exclude: [/\.(br)$ /, /\.(gz)$/],
-            }),
-            VitePWA({
-              mode,
-              strategies: "generateSW",
-              registerType: "prompt",
-              devOptions: {
-                enabled: isDev,
-                type: "classic",
-                navigateFallback: null,
-              },
-              workbox: {
-                globPatterns: ["*/*.{js,css,jpg,png,svg,eot,ttf,woff,woff2}"],
-                cleanupOutdatedCaches: true,
-                navigateFallback: null,
-              },
-              includeAssets: [
-                "favicon.ico",
-                "robots.txt",
-                "*.svg",
-                "*.{png,ico}",
-              ],
-              manifest: require(resolve(__dirname, "./public/manifest.json")),
-              manifestFilename: "manifest.json",
-              outDir: "public",
-              filename: `sw-${directoryName}.js`,
-              minify: isProd,
-            }),
-          ]
+          legacy({
+            targets: ["defaults", "not IE 11"],
+            modernPolyfills: true,
+            renderLegacyChunks: false,
+          }),
+          compression({
+            algorithm: "gzip",
+            exclude: [/\.(br)$ /, /\.(gz)$/],
+          }),
+          compression({
+            algorithm: "brotliCompress",
+            exclude: [/\.(br)$ /, /\.(gz)$/],
+          }),
+          VitePWA({
+            mode,
+            strategies: "generateSW",
+            registerType: "prompt",
+            devOptions: {
+              enabled: isDev,
+              type: "classic",
+              navigateFallback: null,
+            },
+            workbox: {
+              globPatterns: ["*/*.{js,css,jpg,png,svg,eot,ttf,woff,woff2}"],
+              cleanupOutdatedCaches: true,
+              navigateFallback: null,
+            },
+            includeAssets: [
+              "favicon.ico",
+              "robots.txt",
+              "*.svg",
+              "*.{png,ico}",
+            ],
+            manifest: require(resolve(__dirname, "./public/manifest.json")),
+            manifestFilename: "manifest.json",
+            outDir: "public",
+            filename: `sw-${directoryName}.js`,
+            minify: isProd,
+          }),
+        ]
         : []),
     ],
     define: {
