@@ -47,7 +47,7 @@ function createUrl($path, $args = [], $basePath = null)
     if (!$basePath) {
         $basePath = tier()->path;
     }
-    $path = (array)$path;
+    $path = (array) $path;
     if ($args !== []) {
         $path = array_merge($path, $args);
     }
@@ -136,7 +136,7 @@ function preLogin(string $tier)
     error('Login Error', $model->getErrors());
 }
 
-function login(string | array $redirect)
+function login(string|array $redirect)
 {
     $token = new Jwt();
     $key = post('token');
@@ -670,7 +670,7 @@ function deleteFile($str)
     }
 }
 
-function addLog(string $name, array | string $data)
+function addLog(string $name, array|string $data)
 {
     $ext = "txt";
     if (is_array($data)) {
@@ -751,4 +751,19 @@ function seo($target, $title, $description, $keywords = [], $isDefault = false)
 function uploadManager(): UploadManager
 {
     return app()->uploadManager;
+}
+
+function findExtensionBase64($base64)
+{
+    $list = [
+        'application/pdf' => 'pdf',
+        'image/png' => 'png',
+        'image/jpeg' => 'jpg',
+        'image/jpg' => 'jpg',
+    ];
+
+    [$data] = explode(';base64,', $base64);
+    $mime = str_replace('data:', '', $data);
+
+    return $list[$mime] ?? 'notfound';
 }
