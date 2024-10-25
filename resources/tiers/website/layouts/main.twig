@@ -17,7 +17,7 @@
 						<img src="images/logo.svg" alt="dentify" class="logo"/>
 					</a>
 					<div class="menu-icon">
-						<img src="images/menu.svg" />					
+						<img src="images/menu.svg"/>
 					</div>
 				</div>
 				<div class="mobile-menu">
@@ -38,12 +38,12 @@
 						<a class="item">{{ "Products" | t }}</a>
 						<div class="submenu">
 							<div class="row text-center">
-							{{ "Overview" | t | link("/default/categories", { type: 'products' })}}
-							{% categories type="products" sort="position" %} 
+								{{ "Overview" | t | link("/default/categories", { type: 'products' })}}
+								{% categories type="products" sort="position" %}
 								{% for category in categories %}
 									<a href="{{ category.url }}">{{ category.local.title }}</a>
 								{% endfor %}
-							{% endcategories %}
+								{% endcategories %}
 							</div>
 						</div>
 					</div>
@@ -51,11 +51,11 @@
 						<a class="item">{{ "Services" | t }}</a>
 						<div class="submenu">
 							<div class="row text-center">
-									{{ "Overview" | t | link("/default/content", { id: 'cms.contents.default.services' }) }}
-									{{ "Tips" | t | link("/default/content", { id: 'cms.contents.default.tips' }) }}
-									{{ "News" | t | link("/default/content", { id: 'cms.contents.default.news' }) }}
-									{{ "Videos" | t | link("/default/content", { id: 'cms.contents.default.videos' }) }}
-									{{ "Downloads" | t | link("/default/content", { id: 'cms.contents.default.downloads' }) }}
+								{{ "Overview" | t | link("/default/content", { id: 'cms.contents.default.services' }) }}
+								{{ "Tips" | t | link("/default/content", { id: 'cms.contents.default.tips' }) }}
+								{{ "News" | t | link("/default/content", { id: 'cms.contents.default.news' }) }}
+								{{ "Videos" | t | link("/default/content", { id: 'cms.contents.default.videos' }) }}
+								{{ "Downloads" | t | link("/default/content", { id: 'cms.contents.default.downloads' }) }}
 							</div>
 						</div>
 					</div>
@@ -65,7 +65,7 @@
 					<div class="menu-item languages-menu">
 						{% if languages() | length > 1 %}
 							<a class="selected">
-								<img src="images/flags/4x3/{{ language() == "en" ? "gb" : language() }}.svg"/>
+								<img src="images/flags/4x3/{{ language() == 'en' ? 'gb' : language() }}.svg"/>
 								{% for lang in languages() %}
 									{% if lang.value == language() %}
 										{{ lang.label }}
@@ -76,7 +76,7 @@
 								{% for lang in languages() %}
 									<a href="{{ url.current({ language: lang.value }) }}">
 										<div class="language">
-											<img src="images/flags/4x3/{{ lang.value == "en" ? "gb" : lang.value }}.svg"/>
+											<img src="images/flags/4x3/{{ lang.value == 'en' ? 'gb' : lang.value }}.svg"/>
 											<span class="{{ language() == lang.value ? "fw-bold" : ""}}">{{ lang.label }}</span>
 										</div>
 									</a>
@@ -88,30 +88,26 @@
 						{% set instagramLink = "social.instagram" | setting('#') %}
 						{% set twitterLink = "social.twitter" | setting('#') %}
 						{% set facebookLink = "social.facebook" | setting('#') %}
-
 						{% set instagramLink = instagramLink and instagramLink != '#' ? (instagramLink starts with 'https' ? instagramLink : 'https://' ~ instagramLink) : null %}
 						{% set twitterLink = twitterLink and twitterLink != '#' ? (twitterLink starts with 'https' ? twitterLink : 'https://' ~ twitterLink) : null %}
 						{% set facebookLink = facebookLink and facebookLink != '#' ? (facebookLink starts with 'https' ? facebookLink : 'https://' ~ facebookLink) : null %}
-
 						{% if instagramLink %}
 							<a href="{{ instagramLink }}" target="_blank">
 								<img src="images/socials/instagram.svg" alt="Instagram"/>
 							</a>
 						{% endif %}
-
 						{% if twitterLink %}
 							<a href="{{ twitterLink }}" target="_blank">
 								<img src="images/socials/twitter.svg" alt="Twitter"/>
 							</a>
 						{% endif %}
-
 						{% if facebookLink %}
 							<a href="{{ facebookLink }}" target="_blank">
 								<img src="images/socials/facebook.svg" alt="Facebook"/>
 							</a>
 						{% endif %}
 					</div>
-					<div class="info">			
+					<div class="info">
 						<div class="power">
 							{{ 'Powered by' | t }}
 							<a href="https://codendot.com" target="_blank">Codendot</a>
@@ -132,30 +128,30 @@
 					</div>
 					<div class="nav-item nav-products">
 						{{ "Products" | t | link("/default/categories", { type: 'products' })}}
-						{% categories type="products" sort="position" %} 
+						{% categories type="products" sort="position" %}
 						<div class="products-dropdown">
 							{% for categorie in categories %}
-							<div class="products-menu" {% if loop.index == 1 %} id="firstMenu" {% endif %}>
-								<a href="{{ categorie.url }}">{{ categorie.local.title }}</a>
-								{% categories type="products" sort="position" parent=categorie.id %}
+								<div class="products-menu" {% if loop.index == 1 %} id="firstMenu" {% endif %}>
+									<a href="{{ categorie.url }}">{{ categorie.local.title }}</a>
+									{% categories type="products" sort="position" parent=categorie.id %}
 									{% if categories | length > 0 %}
-									<div class="menu">
-										{% for subCat in categories %}
-										<div class="product">
-											<img src="{{ subCat.attrs.image.url }}" />
-											<p class="title">{{ subCat.local.title }}</p>
-											<a href="{{ 'default/contents?type=products&cid=' ~ (subCat.id) }}">
-												{{ "view products" | t }}
-												<svg width="5" height="12" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-													<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
-												</svg>
-											</a>
+										<div class="menu">
+											{% for subCat in categories %}
+												<div class="product">
+													<img src="{{ subCat.attrs.image.url }}"/>
+													<p class="title">{{ subCat.local.title }}</p>
+													<a href="{{ 'default/contents?type=products&cid=' ~ (subCat.id) }}">
+														{{ "view products" | t }}
+														<svg width="5" height="12" viewbox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+															<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
+														</svg>
+													</a>
+												</div>
+											{% endfor %}
 										</div>
-										{% endfor %}
-									</div>
 									{% endif %}
-							 	{% endcategories %}
-							</div>
+									{% endcategories %}
+								</div>
 							{% endfor %}
 						</div>
 						{% endcategories %}
@@ -175,26 +171,26 @@
 						{{ "Contact Us" | t | link("/default/content", { id: 'cms.contents.default.contact' }) }}
 					</div>
 					{% if languages() | length > 1 %}
-					<div class="nav-item languages">
-						<a class="selected">
-							<img src="images/flags/4x3/{{ language() == "en" ? "gb" : language() }}.svg"/>
-							{% for lang in languages() %}
-								{% if lang.value == language() %}
-									{{ lang.label }}
-								{% endif %}
-							{% endfor %}
-						</a>
-						<div class="languages-dropdown">
-						{% for lang in languages() %}
-							<a href="{{ url.current({ language: lang.value }) }}">
-								<div class="language {{ language() == lang.value ? "active" : ""}}">
-									<img src="images/flags/4x3/{{ lang.value == "en" ? "gb" : lang.value }}.svg"/>
-									<span>{{ lang.label }}</span>
-								</div>
+						<div class="nav-item languages">
+							<a class="selected">
+								<img src="images/flags/4x3/{{ language() == 'en' ? 'gb' : language() }}.svg"/>
+								{% for lang in languages() %}
+									{% if lang.value == language() %}
+										{{ lang.label }}
+									{% endif %}
+								{% endfor %}
 							</a>
-						{% endfor %}
+							<div class="languages-dropdown">
+								{% for lang in languages() %}
+									<a href="{{ url.current({ language: lang.value }) }}">
+										<div class="language {{ language() == lang.value ? " active" : " "}}">
+											<img src="images/flags/4x3/{{ lang.value == 'en' ? 'gb' : lang.value }}.svg"/>
+											<span>{{ lang.label }}</span>
+										</div>
+									</a>
+								{% endfor %}
+							</div>
 						</div>
-					</div>
 					{% endif %}
 				</div>
 			</div>
@@ -208,32 +204,28 @@
 			<div class="row">
 				<div class="footer-section col col-12 col-sm-4 col-md-4">
 					<a href="/">
-						<img src="images/logo-footer.svg" />
+						<img src="images/logo-footer.svg"/>
 					</a>
 					{% content "cms.contents.default.home" %}
-						<p>{{ content.local.footerDesc }}</p>
+					<p>{{ content.local.footerDesc }}</p>
 					{% endcontent %}
 					<div class="socials">
 						{% set instagramLink = "social.instagram" | setting('#') %}
 						{% set twitterLink = "social.twitter" | setting('#') %}
 						{% set facebookLink = "social.facebook" | setting('#') %}
-
 						{% set instagramLink = instagramLink and instagramLink != '#' ? (instagramLink starts with 'https' ? instagramLink : 'https://' ~ instagramLink) : null %}
 						{% set twitterLink = twitterLink and twitterLink != '#' ? (twitterLink starts with 'https' ? twitterLink : 'https://' ~ twitterLink) : null %}
 						{% set facebookLink = facebookLink and facebookLink != '#' ? (facebookLink starts with 'https' ? facebookLink : 'https://' ~ facebookLink) : null %}
-
 						{% if instagramLink  and instagramLink != '#' %}
 							<a href="{{ instagramLink }}" target="_blank">
 								<img src="images/socials/instagram.svg" alt="Instagram"/>
 							</a>
 						{% endif %}
-						
 						{% if twitterLink and twitterLink != '#' %}
 							<a href="{{ twitterLink }}" target="_blank">
 								<img src="images/socials/twitter.svg" alt="Twitter"/>
 							</a>
 						{% endif %}
-						
 						{% if facebookLink and facebookLink != '#' %}
 							<a href="{{ facebookLink }}" target="_blank">
 								<img src="images/socials/facebook.svg" alt="Facebook"/>
@@ -244,9 +236,9 @@
 				<ul class="footer-section col col-6 col-sm-4 col-md-3 gy-4">
 					<h3>{{ "Products" | t }}</h3>
 					{% categories type="products" sort="position" %}
-						{% for category in categories %}
-							<a href="{{ category.url }}">{{ category.local.title }}</a>
-						{% endfor %}
+					{% for category in categories %}
+						<a href="{{ category.url }}">{{ category.local.title }}</a>
+					{% endfor %}
 					{% endcategories %}
 				</ul>
 				<ul class="footer-section col col-6 col-sm-4 col-md-3 gy-4">
@@ -269,7 +261,7 @@
 					{{ 'All rights reserved' | t }},
 					<span class="name">{{ app().name }}</span>
 					<span class="year">{{ "now" | date("Y") }}</span>
-				</div>				
+				</div>
 				<div class="power">
 					{{ 'Powered by' | t }}
 					<a href="https://codendot.com" target="_blank">Codendot</a>
@@ -277,48 +269,70 @@
 			</div>
 		</div>
 	</footer>
+	<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+	<script>
+		AOS.init({
 
+offset: 250,
+delay: 0,
+duration: 800,
+easing: "ease-in-out",
+once: true,
+mirror: true,
+anchorPlacement: "top-bottom"
 
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const navProducts = document.querySelector('.nav-products');
-    const firstMenu = document.querySelector('#firstMenu .menu');
-    const productsMenuItems = document.querySelectorAll('.products-menu');
+});
+document.addEventListener('DOMContentLoaded', () => {
 
-    const showFirstMenu = () => {
-      firstMenu.style.display = 'flex';
-      firstMenu.style.opacity = '1';
-      firstMenu.style.visibility = 'visible';
-    };
+const navProducts = document.querySelector('.nav-products');
+const firstMenu = document.querySelector('#firstMenu .menu');
+const productsMenuItems = document.querySelectorAll('.products-menu');
+const showFirstMenu = () => {
 
-    const hideFirstMenu = () => {
-      firstMenu.style.display = 'none';
-      firstMenu.style.opacity = '0';
-      firstMenu.style.visibility = 'hidden';
-    };
+firstMenu.style.display = 'flex';
+firstMenu.style.opacity = '1';
+firstMenu.style.visibility = 'visible';
 
-    navProducts.addEventListener('mouseenter', () => {
-      showFirstMenu();
-    });
+};
+const hideFirstMenu = () => {
 
-    navProducts.addEventListener('mouseleave', () => {
-      hideFirstMenu();
-    });
+firstMenu.style.display = 'none';
+firstMenu.style.opacity = '0';
+firstMenu.style.visibility = 'hidden';
 
-    productsMenuItems.forEach(menu => {
-      menu.addEventListener('mouseenter', () => {
-        if (menu.id !== 'firstMenu') {
-          hideFirstMenu();
-        } else {
-          showFirstMenu();
-        }
-      });
+};
+navProducts.addEventListener('mouseenter', () => {
 
-      menu.addEventListener('mouseleave', () => {
-        showFirstMenu();
-      });
-    });
-  });
-</script>
+showFirstMenu();
+
+});
+navProducts.addEventListener('mouseleave', () => {
+
+hideFirstMenu();
+
+});
+productsMenuItems.forEach(menu => {
+
+menu.addEventListener('mouseenter', () => {
+
+if (menu.id !== 'firstMenu') {
+
+hideFirstMenu();
+
+} else {
+
+showFirstMenu();
+
+}
+});
+menu.addEventListener('mouseleave', () => {
+
+showFirstMenu();
+
+});
+
+});
+
+});
+	</script>
 {% endblock %}
-

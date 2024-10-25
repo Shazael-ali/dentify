@@ -10,8 +10,6 @@
 
 import "@scss/tiers/website/website.scss";
 import "@/native";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import Swiper from "swiper";
 import { Pagination, Autoplay, EffectFade } from "swiper/modules";
 import "swiper/swiper-bundle.css";
@@ -36,7 +34,7 @@ import "swiper/swiper-bundle.css";
     const menuItems = document.querySelectorAll(".mobile-menu .menu-item > a");
 
     menuItems.forEach((item) => {
-      item.addEventListener("click", function (e) {
+      item.addEventListener("click", function (e: any) {
         e.preventDefault();
         const parent = this.parentElement;
         const submenu = parent.querySelector(".submenu");
@@ -72,15 +70,7 @@ import "swiper/swiper-bundle.css";
   };
 
   function main() {
-    AOS.init({
-      offset: 250,
-      delay: 0,
-      duration: 800,
-      easing: "ease-in-out",
-      once: true,
-      mirror: true,
-      anchorPlacement: "top-bottom",
-    });
+
 
     new Swiper(".swiper", {
       loop: true,
