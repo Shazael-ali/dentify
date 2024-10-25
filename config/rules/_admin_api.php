@@ -43,7 +43,6 @@ return [
     // media
     'POST media/image' => '/media/upload-image',
     'POST media/file' => '/media/upload-file',
-    'GET media' => '/media/index',
 
     // Statistics
     'GET statistic' => '/statistic/numbers',
