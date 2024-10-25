@@ -9,6 +9,7 @@ class MediaController extends SController
 {
     public function actionUploadImage()
     {
+        return null;
         try {
             return uploadManager()->image(post('section', 'images'), post('base64'));
         } catch (Exception $e) {
