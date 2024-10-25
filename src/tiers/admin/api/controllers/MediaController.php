@@ -7,6 +7,10 @@ use Exception;
 
 class MediaController extends SController
 {
+    public function actionIndex(){
+        return "ok";
+    }
+
     public function actionUploadImage()
     {
         try {
