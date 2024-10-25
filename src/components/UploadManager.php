@@ -97,7 +97,8 @@ class UploadManager extends Component
         $aliasPath = '@public/uploads/' . $section . '/' . date('Y/m/d');
         $path = \ensureDirExist($aliasPath);
         addLog('$base64', $base64);
-        $extension = strtolower(explode('/', findExtensionBase64($base64))[1]);
+        //$extension = strtolower(explode('/', mime_content_type($base64))[1]);
+        $extension = findExtensionBase64($base64);
         $filename = rand(1000, 9999) . '-' . rand(1000, 9999) . '-' . rand(1000, 9999) . '-' . rand(1000, 9999) . '-' . time() . '.' . $extension;
         if (file_put_contents($path . '/' . $filename, file_get_contents($base64))) {
             $fileData = [
