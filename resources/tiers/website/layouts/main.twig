@@ -271,7 +271,19 @@
 	</footer>
 	<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 	<script>
-		AOS.init({
+		document.addEventListener('DOMContentLoaded', () => {
+
+const hash = window.location.hash;
+if (hash) {
+
+const element = document.querySelector(hash);
+if (element) {
+
+element.scrollIntoView({behavior: "instant"});
+
+}
+}
+AOS.init({
 
 offset: 250,
 delay: 0,
@@ -282,8 +294,6 @@ mirror: true,
 anchorPlacement: "top-bottom"
 
 });
-document.addEventListener('DOMContentLoaded', () => {
-
 const navProducts = document.querySelector('.nav-products');
 const firstMenu = document.querySelector('#firstMenu .menu');
 const productsMenuItems = document.querySelectorAll('.products-menu');
@@ -334,5 +344,47 @@ showFirstMenu();
 });
 
 });
+const toggleMenu = () => {
+
+const menuIcon = document.querySelector(".menu-icon");
+const mobileMenu = document.querySelector(".mobile-menu");
+const closeBtn = document.querySelector(".btn-close");
+const body = document.body;
+menuIcon.addEventListener("click", (e) => {
+
+mobileMenu.classList.add("active");
+body.style.overflow = "hidden";
+
+});
+closeBtn.addEventListener("click", (e) => {
+
+mobileMenu.classList.remove("active");
+body.style.overflow = "";
+
+});
+const menuItems = document.querySelectorAll(".mobile-menu .menu-item > a");
+menuItems.forEach((item) => {
+
+item.addEventListener("click", function (e) {
+
+e.preventDefault();
+const parent = this.parentElement;
+const submenu = parent.querySelector(".submenu");
+document.querySelectorAll(".mobile-menu .submenu").forEach((sub) => {
+
+if (sub !== submenu) {
+
+sub.style.display = "none";
+
+}
+});
+submenu.style.display = submenu.style.display === "flex" ? "none" : "flex";
+
+});
+
+});
+
+};
+toggleMenu();
 	</script>
 {% endblock %}
