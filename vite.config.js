@@ -3,7 +3,6 @@ import vue from "@vitejs/plugin-vue";
 import { VitePWA } from "vite-plugin-pwa";
 import { md5 } from "md5js";
 const { resolve } = require("node:path");
-const fs = require("node:fs");
 import { compression } from "vite-plugin-compression2";
 import legacy from "@vitejs/plugin-legacy";
 

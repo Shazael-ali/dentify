@@ -10,33 +10,16 @@
 
 import "@scss/tiers/website/website.scss";
 import "@/native";
-import Swiper from "swiper";
-import { Pagination, Autoplay, EffectFade } from "swiper/modules";
-import "swiper/swiper-bundle.css";
 
 (() => {
   function main() {
-    new Swiper(".swiper", {
-      loop: true,
-      effect: "fade",
-      modules: [Pagination, Autoplay, EffectFade],
-      pagination: {
-        el: ".swiper-pagination",
-        clickable: true,
-      },
-      slidesPerView: 1,
-      speed: 1000,
-      autoplay: {
-        delay: 2000,
-        disableOnInteraction: false,
-      },
-    });
+    // TODO...
   }
 
   document.addEventListener("readystatechange", async (event: any) => {
-    if (event.target.readyState === "complete") {
+    if (event.target.readyState === 'complete') {
       // (await import("@/modules/theme"))?.initTheme?.()
-      main();
+      main()
     }
-  });
+  })
 })();
