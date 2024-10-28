@@ -5,6 +5,7 @@ import { translate } from "@/lib/metadata";
 import Button from "@/modules/bootstrap/components/Button.vue";
 import { successToast } from "@/modules/bootstrap/lib/toast";
 import PhoneInput from "@/modules/form/components/PhoneInput.vue";
+import RecaptchaInput from "@/modules/form/components/RecaptchaInput.vue";
 import StringInput from "@/modules/form/components/StringInput.vue";
 import TextInput from "@/modules/form/components/TextInput.vue";
 import { createModel } from "@/modules/form/hooks/model";
@@ -52,10 +53,7 @@ onUnmounted(() => {
   <form @submit.prevent="send" v-if="model">
     <div class="row mb-sm-3">
       <div class="form-group col-12 col-sm-6 col-md-6">
-        <StringInput
-          :field="model.fullName"
-          :placeholder="model.fullName.hint"
-        />
+        <StringInput :field="model.fullName" :placeholder="model.fullName.hint" />
       </div>
       <div class="form-group col-12 col-sm-6 col-md-6">
         <StringInput :field="model.email" :placeholder="model.email.hint" />
@@ -63,30 +61,19 @@ onUnmounted(() => {
     </div>
     <div class="row mb-sm-3">
       <div class="form-group col-12 col-sm-6 col-md-6">
-        <PhoneInput
-          :field="model.phone"
-          default-country="DE"
-          default-calling-code="49"
-          class="phone-input"
-        />
+        <PhoneInput :field="model.phone" default-country="DE" default-calling-code="49" class="phone-input" />
       </div>
       <div class="form-group col-12 col-sm-6 col-md-6">
         <StringInput :field="model.subject" :placeholder="model.subject.hint" />
       </div>
     </div>
     <div class="form-group mb-4">
-      <TextInput
-        :field="model.message"
-        :placeholder="model.message.hint"
-        rows="6"
-      />
+      <TextInput :field="model.message" :placeholder="model.message.hint" rows="6" />
     </div>
-    <Button
-      type="submit"
-      class="btn btn-secondary submit-btn"
-      :spinner-small="true"
-      ref="buttonRef"
-    >
+    <div class="form-group mb-4">
+      <RecaptchaInput :field="model.captcha" />
+    </div>
+    <Button type="submit" class="btn btn-secondary submit-btn" :spinner-small="true" ref="buttonRef">
       {{ translate("Send Message") }}
     </Button>
   </form>

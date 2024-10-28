@@ -59,7 +59,8 @@ onMounted(() => {
     window.grecaptcha?.ready?.(() => {
         recaptcha.value = window.grecaptcha?.render?.(container.value, {
             sitekey: metadata()?.recaptchaSiteKey,
-            theme: isDark() ? 'dark' : 'light',
+            theme: 'light',
+            callback: (token: string) => field.update(token),
         });
         const rule = RecaptchaRule.assign(field);
         field.parent.validationRules.push(rule);

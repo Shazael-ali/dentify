@@ -52,6 +52,10 @@ export class ContactForm extends Model {
     );
   }
 
+  get captcha(): Field {
+    return this.field('captcha', 'Captcha', this.initData?.captcha ?? null);
+  }
+
   get rules(): any[] {
     return [
       [
@@ -59,7 +63,7 @@ export class ContactForm extends Model {
         StringRule,
       ],
       [
-        [this.fullName, this.email, this.message, this.phone, this.subject],
+        [this.fullName, this.email, this.message, this.phone, this.subject, this.captcha],
         RequiredRule,
       ],
       [[this.phone], PhoneRule],
