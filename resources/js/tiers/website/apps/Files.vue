@@ -2,46 +2,26 @@
   <div class="downloads-component">
     <div class="tabs">
       <div class="tab-titles">
-        <div
-          class="tab-title"
-          v-for="(category, index) in categories"
-          :key="index"
-          :data-tab="category.id"
-          :class="{ active: activeTab === category.id }"
-          @click="setActiveTab(category.id)"
-        >
+        <div class="tab-title" v-for="(category, index) in categories" :key="index" :data-tab="category.id"
+          :class="{ active: activeTab === category.id }" @click="setActiveTab(category.id)">
           {{ category.local.title }}
         </div>
       </div>
       <div class="tab-contents">
-        <div
-          class="tab-content"
-          v-for="(category, index) in categories"
-          :key="index"
-          :data-tab="category.id"
-          :class="{ active: activeTab === category.id }"
-        >
+        <div class="tab-content" v-for="(category, index) in categories" :key="index" :data-tab="category.id"
+          :class="{ active: activeTab === category.id }">
           <div class="files-wrapper">
             <div v-if="files[category.id]">
               <div v-if="category.attrs.fileType === 'catalogues'">
                 <div class="row">
-                  <div
-                    v-for="(pdf, i) in files[category.id][0].locals"
-                    :key="i"
-                    class="col col-12 col-sm-12 col-md-6 col-lg-4"
-                  >
+                  <div v-for="(pdf, i) in files[category.id][0].locals" :key="i"
+                    class="col col-12 col-sm-12 col-md-6 col-lg-4">
                     <div class="file" v-if="pdf.attrs.file">
                       <a :href="pdf.attrs.file.url" target="_blank">
                         <div class="img">
-                          <img
-                            :src="pdf.attrs.file.image.url"
-                            :alt="pdf.attrs.file.name"
-                          />
+                          <img :src="pdf.attrs.file.image.url" :alt="pdf.attrs.file.name" />
                           <div class="overlay">
-                            <img
-                              :src="baseUrl + '/images/file-download.svg'"
-                              class="icon"
-                            />
+                            <img :src="baseUrl + '/images/file-download.svg'" class="icon" />
                             <span class="file-language">{{
                               languages[pdf.language]
                             }}</span>
@@ -58,32 +38,16 @@
               <div v-else-if="category.attrs.fileType === 'products'">
                 <form @submit.prevent>
                   <div class="input-group mb-2">
-                    <input
-                      type="text"
-                      class="form-control"
-                      placeholder="Search files..."
-                      aria-label="Search files"
-                      @input="debouncedSearchFiles(category.id)"
-                      v-model="searchText"
-                    />
+                    <input type="text" class="form-control" placeholder="Search files..." aria-label="Search files"
+                      @input="debouncedSearchFiles(category.id)" v-model="searchText" />
                   </div>
                 </form>
                 <div class="row">
-                  <div
-                    v-for="(pdf, i) in files[category.id]"
-                    :key="i"
-                    class="col col-4 col-sm-4 col-md-3 col-lg-2"
-                  >
-                    <div
-                      class="file"
-                      style="width: fit-content; margin: 0 auto"
-                    >
+                  <div v-for="(pdf, i) in files[category.id]" :key="i" class="col col-4 col-sm-4 col-md-3 col-lg-2">
+                    <div class="file" style="width: fit-content; margin: 0 auto">
                       <a :href="`${pdf.url}#filesSection`">
                         <div class="thumbnail">
-                          <img
-                            :src="pdf.local.attrs.file.thumbnail.url"
-                            :alt="pdf.local.attrs.name"
-                          />
+                          <img :src="pdf.local.attrs.file.thumbnail.url" :alt="pdf.local.attrs.name" />
                           <h2 class="title">{{ pdf.local.attrs.file.name }}</h2>
                         </div>
                       </a>
@@ -166,19 +130,11 @@ const setActiveTab = async (tabId: number) => {
   }
 };
 
-const duplicateArray = (array: any[], times: number): any[] => {
-  let duplicatedArray = [];
-  for (let i = 0; i < times; i++) {
-    duplicatedArray = duplicatedArray.concat(...array);
-  }
-  return duplicatedArray;
-};
-
 const getFilesByCategory = async (categoryId: number) => {
   try {
     const params = { params: { categoryId } };
     const res: any = await api().track().get("/get-files", params);
-    files.value[categoryId] = duplicateArray(res.data, 100);
+    files.value[categoryId] = res.data;
   } catch (error) {
     console.error("Error fetching files: ", error);
   }

@@ -68,10 +68,6 @@
     "file": "chunk/m1a3b047a445ff3a7.Cow_pXkh.js",
     "name": "m1a3b047a445ff3a7"
   },
-  "_m1c9b53d3183c6f40.Boy0rZ-w.js": {
-    "file": "chunk/m1c9b53d3183c6f40.Boy0rZ-w.js",
-    "name": "m1c9b53d3183c6f40"
-  },
   "_m3cc5601133966516.Bput2oPY.js": {
     "file": "chunk/m3cc5601133966516.Bput2oPY.js",
     "name": "m3cc5601133966516",
@@ -248,7 +244,7 @@
     ]
   },
   "resources/js/tiers/website/startup/Files.ts": {
-    "file": "apps/files.BV0oi4Tn.js",
+    "file": "apps/files.DbbPFi3C.js",
     "name": "website_files",
     "src": "resources/js/tiers/website/startup/Files.ts",
     "isEntry": true,
