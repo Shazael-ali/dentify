@@ -26,10 +26,6 @@ return [
         'label' => 'Contacts'
     ],
     [
-        'name' => 'about',
-        'label' => 'About',
-    ],
-    [
         'name' => 'default',
         'label' => 'Contents',
     ],
