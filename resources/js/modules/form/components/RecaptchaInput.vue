@@ -50,17 +50,25 @@ type Props = {
 };
 const props = defineProps<Props>();
 
+
+const emit = defineEmits(['input']);
+
 const { field } = props;
 
 const container = ref<any>(null);
 const recaptcha = ref<any>(null);
+
+const update = (token: string) => {
+    field.update(token);
+    emit('input', token);
+};
 
 onMounted(() => {
     window.grecaptcha?.ready?.(() => {
         recaptcha.value = window.grecaptcha?.render?.(container.value, {
             sitekey: metadata()?.recaptchaSiteKey,
             theme: 'light',
-            callback: (token: string) => field.update(token),
+            callback: (token: string) => update(token),
         });
         const rule = RecaptchaRule.assign(field);
         field.parent.validationRules.push(rule);

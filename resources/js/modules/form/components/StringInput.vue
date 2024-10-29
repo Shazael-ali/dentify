@@ -21,8 +21,11 @@ const { field, noLabel = false, placeholder = props.field.label } = props;
 
 const input = ref<any>(null);
 
+const emit = defineEmits(['input']);
+
 const update = (e) => {
   field.update(e.target.value);
+  emit('input', e.target.value);
 };
 
 const touch = (e) => {
@@ -41,20 +44,9 @@ defineExpose({ input: () => input.value });
       <slot :name="slot" v-bind="{ ...scope }" />
     </template>
     <template #="{ id }">
-      <input
-        :id="id"
-        ref="input"
-        class="form-control"
-        :class="{ 'is-invalid': field.hasErrors }"
-        :value="field.value"
-        v-bind="$attrs"
-        @input="update"
-        @focus="touch"
-        @blur="blur"
-        autocomplete="off"
-        spellcheck="false"
-        :placeholder="placeholder"
-      />
+      <input :id="id" ref="input" class="form-control" :class="{ 'is-invalid': field.hasErrors }" :value="field.value"
+        v-bind="$attrs" @input="update" @focus="touch" @blur="blur" autocomplete="off" spellcheck="false"
+        :placeholder="placeholder" />
     </template>
   </FieldWrapper>
 </template>

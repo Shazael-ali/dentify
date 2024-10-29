@@ -33,10 +33,15 @@ export class DealerForm extends Model {
     );
   }
 
+  get captcha(): Field {
+    return this.field('captcha', 'Captcha', this.initData?.captcha ?? "");
+  }
+
+
   get rules(): any[] {
     return [
       [[this.fullName, this.email, this.message], StringRule],
-      [[this.fullName, this.email, this.message], RequiredRule],
+      [[this.fullName, this.email, this.message, this.captcha], RequiredRule],
       [[this.email], EmailRule],
     ];
   }

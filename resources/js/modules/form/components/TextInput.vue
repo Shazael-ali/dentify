@@ -16,6 +16,8 @@ type Props = {
 };
 const props = defineProps<Props>();
 
+const emit = defineEmits(['input']);
+
 const {
   field,
   noLabel = false,
@@ -25,6 +27,7 @@ const {
 
 const update = (e) => {
   field.update(e.target.value);
+  emit('input', e.target.value);
 };
 
 const touch = (e) => {
@@ -45,21 +48,9 @@ const blur = (e) => {
         <div class="mt-2">{{ limit - field.value.length }} / {{ limit }}</div>
       </template>
       <div class="form-group" style="width: 100%">
-        <textarea
-          :id="id"
-          class="form-control"
-          :class="{ 'is-invalid': field.hasErrors }"
-          v-bind="$attrs"
-          @input="update"
-          @focus="touch"
-          @blur="blur"
-          autocomplete="off"
-          spellcheck="false"
-          style="resize: none"
-          :placeholder="placeholder"
-          :maxlength="limit"
-          >{{ field.value }}</textarea
-        >
+        <textarea :id="id" class="form-control" :class="{ 'is-invalid': field.hasErrors }" v-bind="$attrs"
+          @input="update" @focus="touch" @blur="blur" autocomplete="off" spellcheck="false" style="resize: none"
+          :placeholder="placeholder" :maxlength="limit">{{ field.value }}</textarea>
       </div>
     </template>
   </FieldWrapper>

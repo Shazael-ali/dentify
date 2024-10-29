@@ -53,7 +53,7 @@ export class ContactForm extends Model {
   }
 
   get captcha(): Field {
-    return this.field('captcha', 'Captcha', this.initData?.captcha ?? null);
+    return this.field('captcha', 'Captcha', this.initData?.captcha ?? "");
   }
 
   get rules(): any[] {

@@ -8,14 +8,20 @@ import StringInput from "@/modules/form/components/StringInput.vue";
 import TextInput from "@/modules/form/components/TextInput.vue";
 import { createModel } from "@/modules/form/hooks/model";
 import { computed, nextTick, onMounted, onUnmounted, ref } from "vue";
+import RecaptchaInput from "@/modules/form/components/RecaptchaInput.vue";
 
 const buttonRef = ref<any>(null);
 const isPrivacyChecked = ref(false);
+const fullName = ref('');
+const email = ref('');
+const message = ref('');
+const captcha = ref('');
 
 const [model, newModel, destroyModel] = createModel(DealerForm);
 
 const isFormValid = computed(() => {
-  return isPrivacyChecked.value;
+  console.log(fullName);
+  return isPrivacyChecked.value && fullName.value && email.value && message.value && captcha.value;
 });
 
 const send = () => {
@@ -55,37 +61,23 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <form
-    @submit.prevent="send"
-    v-if="model"
-    class="col col-12 col-sm-12 col-md-6 dealer-form"
-  >
+  <form @submit.prevent="send" v-if="model" class="col col-12 col-sm-12 col-md-6 dealer-form">
     <div class="row mb-3">
       <div class="form-group col-12 col-md-6 mb-3 mb-md-0">
-        <StringInput
-          :field="model.fullName"
-          :placeholder="model.fullName.hint"
-        />
+        <StringInput :field="model.fullName" :placeholder="model.fullName.hint"
+          @input="(value: string) => fullName = value" />
       </div>
       <div class="form-group col-12 col-md-6">
-        <StringInput :field="model.email" :placeholder="model.email.hint" />
+        <StringInput :field="model.email" :placeholder="model.email.hint" @input="(value: string) => email = value" />
       </div>
     </div>
     <div class="form-group mb-4">
-      <TextInput
-        :field="model.message"
-        :placeholder="model.message.hint"
-        rows="6"
-      />
+      <TextInput :field="model.message" :placeholder="model.message.hint" rows="6"
+        @input="(value: string) => message = value" />
     </div>
     <div class="form-group mb-4">
       <div class="form-check">
-        <input
-          type="checkbox"
-          class="form-check-input"
-          id="privacyPolicy"
-          v-model="isPrivacyChecked"
-        />
+        <input type="checkbox" class="form-check-input" id="privacyPolicy" v-model="isPrivacyChecked" />
         <label class="form-check-label fw-normal" for="privacyPolicy">
           Data protection is of a particularly high priority for managing
           Dentify GmbH. I have read the
@@ -94,13 +86,11 @@ onUnmounted(() => {
         </label>
       </div>
     </div>
-    <Button
-      type="submit"
-      class="btn btn-secondary submit-btn"
-      :spinner-small="true"
-      ref="buttonRef"
-      :disabled="!isFormValid"
-    >
+    <div class="form-group mb-4">
+      <RecaptchaInput :field="model.captcha" @input="(value: string) => captcha = value" />
+    </div>
+    <Button type="submit" class="btn btn-secondary submit-btn" :spinner-small="true" ref="buttonRef"
+      :disabled="!isFormValid">
       {{ translate("Send Message") }}
     </Button>
   </form>
