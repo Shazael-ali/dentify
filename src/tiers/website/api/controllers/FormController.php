@@ -3,7 +3,6 @@
 namespace app\tiers\website\api\controllers;
 
 use app\components\inherits\rest\Controller;
-use Error;
 use Exception;
 use yii\web\BadRequestHttpException;
 use yii\web\HttpException;
@@ -29,14 +28,17 @@ class FormController extends Controller
 
             $context  = stream_context_create($options);
             $response = json_decode(file_get_contents($url, false, $context));
-            if (!$response->success) {
+            if (!$response || !$response->success) {
                 throw new BadRequestHttpException('Invalid captcha');
             }
 
             return true;
+        } catch (BadRequestHttpException $e) {
+            error($e->getMessage());
+            throw $e;
         } catch (Exception $e) {
-            throw new HttpException($e->getCode(), $e->getMessage());
             error($e->getMessage(), $e->getTrace());
+            throw new HttpException(500, 'Internal Server Error');
         }
     }
 

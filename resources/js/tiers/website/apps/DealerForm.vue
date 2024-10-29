@@ -20,7 +20,6 @@ const captcha = ref('');
 const [model, newModel, destroyModel] = createModel(DealerForm);
 
 const isFormValid = computed(() => {
-  console.log(fullName);
   return isPrivacyChecked.value && fullName.value && email.value && message.value && captcha.value;
 });
 
@@ -39,10 +38,14 @@ const send = () => {
             )
           );
           destroyModel();
+          isPrivacyChecked.value = false;
+          fullName.value = '';
+          email.value = '';
+          message.value = '';
+          captcha.value = '';
+          buttonRef.value.stop();
           await nextTick();
           newModel();
-          isPrivacyChecked.value = false;
-          buttonRef.value.stop();
         })
         .catch((err) => {
           buttonRef.value.stop();
