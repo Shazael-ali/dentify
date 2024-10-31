@@ -9,10 +9,15 @@ class bootstrap implements BootstrapInterface
     public function bootstrap($app)
     {
         if (tier()->target === "web") {
-            
+
             $app->on('beforeAction', function ($event) {
-                controller()->layout = '@resources/tiers/' . tier()->id . '/layouts/main.twig';
-                controller()->viewPath = '@resources/tiers/' . tier()->id . '/' . controller()->id . '/';
+                if (envBool('YII_MAINTENANCE') && tier()->id == 'website') {
+                    header('Location: ' . env('APP_URL') . '/uc.html');
+                    exit;
+                } else {
+                    controller()->layout = '@resources/tiers/' . tier()->id . '/layouts/main.twig';
+                    controller()->viewPath = '@resources/tiers/' . tier()->id . '/' . controller()->id . '/';
+                }
             });
         }
     }
