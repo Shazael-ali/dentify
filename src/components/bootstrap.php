@@ -11,7 +11,8 @@ class bootstrap implements BootstrapInterface
         if (tier()->target === "web") {
 
             $app->on('beforeAction', function ($event) {
-                if (envBool('YII_MAINTENANCE') && tier()->id == 'website') {
+                if (envBool('YII_MAINTENANCE') && tier()->id == 'website' && route()=="default/index") {
+               
                     header('Location: ' . env('APP_URL') . '/uc.html');
                     exit;
                 } else {
