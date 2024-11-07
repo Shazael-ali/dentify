@@ -534,6 +534,16 @@
           }
         }
 
+        .specs {
+          .spec1 {
+            .spec1-table2 {
+              color: #2a2760;
+              border-right: 1px solid #ececec;
+              background-color: #ececec;
+            }
+          }
+        }
+
         .misc {
           margin-top: 0.5rem;
           display: flex;
@@ -1083,6 +1093,12 @@
 
               &:empty {
                 border-bottom: none;
+              }
+
+              &.spec1-table2 {
+                color: #2a2760;
+                border-right: 1px solid #ececec;
+                background-color: #ececec;
               }
             }
           }
@@ -2330,5 +2346,11 @@
         }
       }
     }
+  }
+
+  .spec1-table2 {
+    color: #2a2760 !important;
+    border-right: 1px solid #ececec !important;
+    background-color: #ececec !important;
   }
 }

@@ -69,19 +69,60 @@
 		</div>
 	</section>
 	{% set blockType = model.local.blocks.blocks[1].type %}
+	{% set blockType2 = model.local.blocks.blocks[2].type %}
 	{% set template = '' %}
+	{# {% if blockType != '' %}
+											{% if blockType == 'Product' %}
+												{% set template = 'template1' %}
+											{% elseif blockType == 'Product2' %}
+												{% set template = 'template2' %}
+											{% elseif blockType == 'Product3' %}
+												{% set template = 'template3' %}
+											{% elseif blockType == 'ProductTable' or blockType == 'TechnicalData' %}
+												{% set template = 'template4' %}
+											{% endif %}
+											{% include 'product-details/' ~ template ~ '.twig' %}
+										{% endif %} #}
 	{% if blockType != '' %}
+		{% set count = 0 %}
+
 		{% if blockType == 'Product' %}
+			{% set count = count + 1 %}
+		  {# {{count}} #}
 			{% set template = 'template1' %}
-		{% elseif blockType == 'Product2' %}
-			{% set template = 'template2' %}
-		{% elseif blockType == 'Product3' %}
-			{% set template = 'template3' %}
-		{% elseif blockType == 'ProductTable' or blockType == 'TechnicalData' %}
-			{% set template = 'template4' %}
+			{% include 'product-details/' ~ template ~ '.twig' %}
 		{% endif %}
-		{% include 'product-details/' ~ template ~ '.twig' %}
+
+		{% if blockType == 'Product2' %}
+			{% set count = count + 1 %}
+		  {# {{count}} #}
+			{% set template = 'template2' %}
+			{% include 'product-details/' ~ template ~ '.twig' %}
+		{% endif %}
+
+		{% if blockType == 'Product3' %}
+			{% set count = count + 1 %}
+		  {# {{count}} #}
+			{% set template = 'template3' %}
+			{% include 'product-details/' ~ template ~ '.twig' %}
+		{% endif %}
+
+		{% if blockType == 'ProductTable' or blockType == 'TechnicalData' %}
+			{% set count = count + 1 %}
+		  {# {{count}} #}
+			{% set template = 'template4' %}
+			{% include 'product-details/' ~ template ~ '.twig' %}
+		{% endif %}
+
+    {% if blockType == 'ProductCAM'  %}
+			{% set count = count + 1 %}
+		  {# {{count}} #}
+			{% set template = 'templateCAM' %}
+			{% include 'product-details/' ~ template ~ '.twig' %}
+		{% endif %}
+
 	{% endif %}
+
 	<section class="similar-products-section">
 		<div class="container">
 			<div class="similar-products">
@@ -126,7 +167,6 @@ files.style.height = "0px";
 files.style.padding = "0px";
 
 }
-
 }
 
 }));
@@ -146,6 +186,5 @@ content.style.height = "0px";
 vertical.style.rotate = "-90deg";
 
 }
-
 })
 </script>

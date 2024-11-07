@@ -1,2 +1,0 @@
-import{d as s,a as r,f as n,z as a}from"./m61ceae0cdb8e6df7.CZ5wPapp.js";import{_}from"./_plugin-vue_export-helper.DlAUqK2U.js";const p=s({inheritAttrs:!1,__name:"CloseButton",setup(t,{expose:o}){o();const e={};return Object.defineProperty(e,"__isScriptSetup",{enumerable:!1,value:!0}),e}});function l(t,o,e,u,c,i){return r(),n("button",a({type:"button",class:"btn-close","aria-label":"Close"},t.$attrs),null,16)}const d=_(p,[["render",l],["__file","CloseButton.vue"]]);export{d as C};
-//# sourceMappingURL=CloseButton.CAI2-VGW.js.map
