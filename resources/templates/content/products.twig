@@ -107,6 +107,14 @@
 			{% include 'product-details/' ~ template ~ '.twig' %}
 		{% endif %}
 
+{% if blockType == 'Product5' %}
+	{% set count = count + 1 %}
+	{# {{count}} #}
+	{% set template = 'template5' %}
+	{% include 'product-details/' ~ template ~ '.twig' %}
+{% endif %}
+
+
 		{% if blockType == 'ProductTable' or blockType == 'TechnicalData' %}
 			{% set count = count + 1 %}
 		  {# {{count}} #}
