@@ -21,6 +21,7 @@ import Product2 from "@/modules/editor/plugins/product-details2/product";
 import Product3 from "@/modules/editor/plugins/product-details3/product";
 import Product4 from "@/modules/editor/plugins/product-details4/product";
 import Product5 from "@/modules/editor/plugins/product-details5/product";
+import Product6 from "@/modules/editor/plugins/product-details6/product";
 import ProductTable from "@/modules/editor/plugins/product-table/product-table";
 import TechnicalData from "@/modules/editor/plugins/technical-data/technical-data";
 
@@ -394,6 +395,9 @@ export default {
   },
   Product5: {
     class: Product5,
+  },
+  Product6: {
+    class: Product6,
   },
   Product3: {
     class: Product3,

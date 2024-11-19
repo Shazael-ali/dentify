@@ -1,0 +1,132 @@
+<section class="description-section2">
+	<div class="container">
+		<div class="description">
+			<div class="header">
+				<h2 class="section-title">{{ "Description" | t }}</h2>
+				<div class="icon">
+					<div class="shape">
+						<div class="horizontal"></div>
+						<div class="vertical"></div>
+					</div>
+				</div>
+			</div>
+			{% set count = 0 %}
+			{% set productDetails = model.local.blocks.blocks[1].data %}
+			<div class="content">
+				<div class="specs">
+					{% for table in productDetails.tables %}
+						<table class="spec1">
+							<thead>
+								<tr>
+									<th colspan="12">
+										{{ productDetails.headers[count].title }}
+										{% set count =  count + 1 %}
+									</th>
+								</tr>
+							</thead>
+							<tbody>
+								{% for blocks in table.blocks %}
+									{% for blk in blocks %}
+										{% for rows in blk %}
+											{% set idx = loop.index %}
+											{% for row in rows %}
+												<tr class="{{ idx == blk|length ? "separator": ""}}">
+													{% for col in row %}
+														{% if idx == 1 and loop.last %}
+															<td>{{ col.columnTitle }}</td>
+															<td rowspan="{{ blk|length }}">
+																<div class="height-indicator" style="height: calc({{ blk|length * 25 }}px);">
+																	<div class="indicator"></div>
+																	<p class="label">{{ blocks.height }}<br>mm</p>
+																</div>
+															</td>
+														{% else %}
+															<td>{{ col.columnTitle }}</td>
+														{% endif %}
+													{% endfor %}
+												</tr>
+											{% endfor %}
+										{% endfor %}
+									{% endfor %}
+								{% endfor %}
+							</tbody>
+						</table>
+					{% endfor %}
+				</div>
+				<div class="specs">
+					{% for table2 in productDetails.tables2 %}
+						<table class="spec1" style="overflow: hidden">
+							<thead>
+								<tr>
+									<th colspan="12">
+										{{ productDetails.headers[count].title }}
+										{% set count =  count + 1 %}
+									</th>
+								</tr>
+							</thead>
+							<tbody>
+								{% for tableBlock in table2.blocks %}
+									<tr class="spec1-table2">
+										<td colspan="2">{{tableBlock.bheader}}</td>
+									</tr>
+									{% for row in tableBlock.rows %}
+										<tr>
+											<td>
+												{{ row.columnTitle }}
+											</td>
+											<td>
+												<div class="height-indicator" style="height: calc({{ blk|length * 25 }}px);">
+													<div class="indicator" style="height: 21px !important;"></div>
+													<p class="label" style="margin-bottom: 0;">{{ row.heightRow }}<br>mm</p>
+												</div>
+											</td>
+										</tr>
+									{% endfor %}
+								{% endfor %}
+							</tbody>
+						</tbody>
+					</table>
+				{% endfor %}
+			</div>
+			<div class="misc">
+				{% for blk in model.local.blocks.blocks %}
+					{% if blk.type == 'ProductTable' %}
+						{% set blkData = blk.data %}
+					{% endif %}
+					<table>
+						<thead>
+							{% if blkData.headers is defined and blkData.headers[0].title is not empty %}
+								<tr class="row1">
+									{% for header in blkData.headers %}
+										<th colspan="{{ header.cols }}">
+											{{ header.title }}
+										</th>
+									{% endfor %}
+								</tr>
+							{% endif %}
+							{% if blkData.subHeaders is defined and blkData.subHeaders[0].title is not empty %}
+								<tr class="row2">
+									{% for header in blkData.subHeaders %}
+										<th colspan="{{ header.cols }}">{{ header.title }}</th>
+									{% endfor %}
+								</tr>
+							{% endif %}
+						</thead>
+						<tbody>
+							{% for row in blkData.rows %}
+								<tr>
+									{% for cols in row %}
+										{% for col in cols %}
+											<td colspan="{{ col.cols }}">{{ col.title }}</td>
+										{% endfor %}
+									{% endfor %}
+								</tr>
+							{% endfor %}
+						</tbody>
+					</table>
+				{% endfor %}
+			</div>
+		</div>
+	</div>
+</div></section>
+
