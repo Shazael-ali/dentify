@@ -6,6 +6,9 @@
       margin-block: 42px;
 
       .burs-item-image-col {
+        @media (max-width : 767px) {
+          margin-bottom: 22px;
+        }
         .burs-item-image {
           width: 100%;
           height: auto;
