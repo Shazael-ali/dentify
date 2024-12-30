@@ -1,139 +1,286 @@
 <section class="description-section">
-    <div class="container">
-        <div class="description">
-            <div class="header">
-                <h2 class="section-title">{{ "Description" | t }}</h2>
-                <div class="icon">
-                    <div class="shape">
-                        <div class="horizontal"></div>
-                        <div class="vertical"></div>
-                    </div> 
-                </div>
-            </div>
+  <div class="container">
+    <div class="description">
+      <div class="header">
+        <h2 class="section-title">{{ "Description" | t }}</h2>
+        <div class="icon">
+          <div class="shape">
+            <div class="horizontal"></div>
+            <div class="vertical"></div>
+          </div>
+        </div>
+      </div>
 
-            {% set productDetails = model.local.blocks.blocks[1].data %}
+      {% set productDetails = model.local.blocks.blocks[1].data %}
+      <div class="content">
+        <div class="row">
+          <div class="col col-12 col-sm-12 col-md-12 col-lg-8">
             <div class="content">
-                <div class="row">
-                    <div class="col col-12 col-sm-12 col-md-12 col-lg-8">
-                        <div class="content">
-                            <h3 class="title">{{ model.local.title }}</h3>
-                            <p>{{ productDetails.types }}</p>
-                            <div class="details-content">
-                                <ul>
-                                    {% for spec in productDetails.specs %}
-                                        <li>{{ spec.value }}</li>
-                                    {% endfor %}
-                                </ul>
-                                <div class="item">
-                                    <div class="circle">
-                                        <p class="value">{{ productDetails.diameter | number_format(1, ',', '') }}<br>mm</p>
-                                    </div>
-                                    <p class="label">SHAFT</p>
-                                </div>
-                            </div>
-                        </div>
+              <h3 class="title">{{ model.local.title }}</h3>
+              <p>{{ productDetails.types }}</p>
+              <div class="details-content">
+                <ul>
+                  {% for spec in productDetails.specs %}
+                  <li>{{ spec.value }}</li>
+                  {% endfor %}
+                </ul>
+                <div class="item">
+                  <div class="circle">
+                    <p class="value">
+                      {{ productDetails.diameter | number_format(1, ',', '')
 
-                        <div class="details-table">
-                            <table>
-                                <thead>
-                                    <tr class="row1">
-                                        {% for header in productDetails.headers %}
-                                            <th colspan="{{ header.cols }}">{{ header.title }}</th>
-                                        {% endfor %}
-                                    </tr>
-                                    <tr class="row2">
-                                        {% for header in productDetails.subHeaders %}
-                                            <th colspan="{{ header.cols }}">{{ header.title }}</th>
-                                        {% endfor %}
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {% for row in productDetails.rows %}
-                                    <tr>
-                                        {% for cols in row %}
-                                            {% for col in cols %}
-                                                <td colspan="{{ col.cols }}" class="{{ col.title == '-' ? 'text-center' : ''}}">
-                                                    {{ col.title }}
-                                                </td>
-                                            {% endfor %}
-                                        {% endfor %}
-                                    </tr>
-                                    {% endfor %}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
 
-                    <div class="col col-12 col-sm-12 col-md-12 col-lg-4 d-flex align-items-end">
-                        <div class="img-container">
-                            <div class="img">
-                                <img src="{{ productDetails.image.url }}" alt="{{ model.local.title }}" class="product-image" />
-                            </div>
-                            <div class="height-indicator">
-                                <div class="indicator"></div>
-                                <p class="label">{{ productDetails.height }}<br>mm</p>
-                            </div>
-                        </div>
-                    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                      }}<br />mm
+                    </p>
+                  </div>
+                  <p class="label">SHAFT</p>
                 </div>
-                <div class="misc">
-                    {% for blk in model.local.blocks.blocks %}
-                        {% if blk.type == 'ProductTable' %}
-                            {% set blkData = blk.data %}
-                        {% endif %}
-                        <table>
-                            <thead>
-                                {% if blkData.headers is defined and blkData.headers[0].title is not empty %}
-                                <tr class="row1">
-                                    {% for header in blkData.headers %}
-                                        <th colspan="{{ header.cols }}">{{ header.title }}</th>
-                                    {% endfor %}
-                                </tr>
-                                {% endif %}
-
-                                {% if blkData.subHeaders is defined and blkData.subHeaders[0].title is not empty %}
-                                <tr class="row2">
-                                    {% for header in blkData.subHeaders %}
-                                        <th colspan="{{ header.cols }}">{{ header.title }}</th>
-                                    {% endfor %}
-                                </tr>
-                                {% endif %}
-                            </thead>
-                            <tbody>
-                                {% for row in blkData.rows %}
-                                <tr>
-                                    {% for cols in row %}
-                                        {% for col in cols %}
-                                            <td colspan="{{ col.cols }}">{{ col.title }}</td>
-                                        {% endfor %}
-                                    {% endfor %}
-                                </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    {% endfor %}
-                </div>
+              </div>
             </div>
-        </div>  
+
+            <div class="details-table">
+              <table>
+                <thead>
+                  <tr class="row1">
+                    {% for header in productDetails.headers %}
+                    <th colspan="{{ header.cols }}">{{ header.title }}</th>
+                    {% endfor %}
+                  </tr>
+                  <tr class="row2">
+                    {% for header in productDetails.subHeaders %}
+                    <th colspan="{{ header.cols }}">{{ header.title }}</th>
+                    {% endfor %}
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for row in productDetails.rows %}
+                  <tr>
+                    {% for cols in row %} {% for col in cols %}
+                    <td
+                      colspan="{{ col.cols }}"
+                      class="{{ col.title == '-' ? 'text-center' : '' }}"
+                    >
+                      {{ col.title }}
+                    </td>
+                    {% endfor %} {% endfor %}
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div
+            class="col col-12 col-sm-12 col-md-12 col-lg-4 d-flex align-items-end"
+          >
+            <div class="img-container">
+              <div class="img">
+                <img
+                  src="{{ productDetails.image.url }}"
+                  alt="{{ model.local.title }}"
+                  class="product-image"
+                />
+              </div>
+              <div class="height-indicator">
+                <div class="indicator"></div>
+                <p class="label">{{ productDetails.height }}<br />mm</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <br />
+        <br />
+        {% if model.local.blocks.blocks[2].data and model.local.blocks.blocks[2].type == 'Product' %}
+        {% set productDetails2 = model.local.blocks.blocks[2].data %}
+        <div class="row">
+          <div class="col col-12 col-sm-12 col-md-12 col-lg-8">
+            <div class="content">
+              <p>{{ productDetails2.types }}</p>
+              <div class="details-content">
+                <ul>
+                  {% for spec in productDetails2.specs %}
+                  <li>{{ spec.value }}</li>
+                  {% endfor %}
+                </ul>
+                <div class="item">
+                  <div class="circle">
+                    <p class="value">
+                      {{ productDetails2.diameter | number_format(1, ',', '')
+                      }}<br />mm
+                    </p>
+                  </div>
+                  <p class="label">SHAFT</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="details-table">
+              <table>
+                <thead>
+                  <tr class="row1">
+                    {% for header in productDetails2.headers %}
+                    <th colspan="{{ header.cols }}">{{ header.title }}</th>
+                    {% endfor %}
+                  </tr>
+                  <tr class="row2">
+                    {% for header in productDetails2.subHeaders %}
+                    <th colspan="{{ header.cols }}">{{ header.title }}</th>
+                    {% endfor %}
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for row in productDetails2.rows %}
+                  <tr>
+                    {% for cols in row %} {% for col in cols %}
+                    <td
+                      colspan="{{ col.cols }}"
+                      class="{{ col.title == '-' ? 'text-center' : '' }}"
+                    >
+                      {{ col.title }}
+                    </td>
+                    {% endfor %} {% endfor %}
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div
+            class="col col-12 col-sm-12 col-md-12 col-lg-4 d-flex align-items-end"
+          >
+            <div class="img-container">
+              <div class="img">
+                <img
+                  src="{{ productDetails2.image.url }}"
+                  alt="{{ model.local.title }}"
+                  class="product-image"
+                />
+              </div>
+              <div class="height-indicator">
+                <div class="indicator"></div>
+                <p class="label">{{ productDetails2.height }}<br />mm</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endif %} 
+        {% for blk in model.local.blocks.blocks %} 
+        {% if blk.type == 'productImages' %} 
+        {% set imgsData = blk.data %} 
+        <div class="row">
+          <div class="col col-12 col-sm-12 col-md-6 col-lg-4 d-flex align-items-end">
+            <div class="img-container">
+              <div class="img">
+                <img
+                  src="{{ imgsData.image.url }}"
+                  class="product-image" />
+              </div>
+              <div class="height-indicator">
+                <div class="indicator"></div>
+                <p class="label">{{ imgsData.height }}<br />mm</p>
+              </div>
+            </div>
+          </div>
+          <div class="col col-12 col-sm-12 col-md-6 col-lg-4 d-flex align-items-end">
+            <div class="img-container">
+              <div class="img">
+                <img
+                  src="{{ imgsData.image2.url }}"
+                  class="product-image" />
+              </div>
+              <div class="height-indicator">
+                <div class="indicator"></div>
+                <p class="label">{{ imgsData.height2 }}<br />mm</p>
+              </div>
+            </div>
+          </div>
+          <div class="col col-12 col-sm-12 col-md-6 col-lg-4 d-flex align-items-end">
+            <div class="img-container">
+              <div class="img">
+                <img
+                  src="{{ imgsData.image3.url }}"
+                  class="product-image" />
+              </div>
+              <div class="height-indicator">
+                <div class="indicator"></div>
+                <p class="label">{{ imgsData.height3 }}<br />mm</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endif %} 
+        {% endfor %}
+
+        <div class="misc">
+          {% for blk in model.local.blocks.blocks %} {% if blk.type ==
+          'ProductTable' %} {% set blkData = blk.data %} {% endif %}
+          <table>
+            <thead>
+              {% if blkData.headers is defined and blkData.headers[0].title is
+              not empty %}
+              <tr class="row1">
+                {% for header in blkData.headers %}
+                <th colspan="{{ header.cols }}">{{ header.title }}</th>
+                {% endfor %}
+              </tr>
+              {% endif %} {% if blkData.subHeaders is defined and
+              blkData.subHeaders[0].title is not empty %}
+              <tr class="row2">
+                {% for header in blkData.subHeaders %}
+                <th colspan="{{ header.cols }}">{{ header.title }}</th>
+                {% endfor %}
+              </tr>
+              {% endif %}
+            </thead>
+            <tbody>
+              {% for row in blkData.rows %}
+              <tr>
+                {% for cols in row %} {% for col in cols %}
+                <td colspan="{{ col.cols }}">{{ col.title }}</td>
+                {% endfor %} {% endfor %}
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% endfor %}
+        </div>
+      </div>
     </div>
+  </div>
 </section>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    const img = document.querySelector('.product-image');
-    const heightIndicator = document.querySelector('.height-indicator');
-    const indicator = document.querySelector('.indicator');
+  document.addEventListener("DOMContentLoaded", function () {
+    const img = document.querySelector(".product-image");
+    const heightIndicator = document.querySelector(".height-indicator");
+    const indicator = document.querySelector(".indicator");
 
     function adjustHeightIndicator() {
-        const imgHeight = img.offsetHeight;
-        heightIndicator.style.height = `${imgHeight}px`;
-        indicator.style.height = `${imgHeight}px`;
+      const imgHeight = img.offsetHeight;
+      heightIndicator.style.height = `${imgHeight}px`;
+      indicator.style.height = `${imgHeight}px`;
     }
 
     adjustHeightIndicator();
 
-    window.addEventListener('resize', adjustHeightIndicator);
+    window.addEventListener("resize", adjustHeightIndicator);
 
-    img.addEventListener('load', adjustHeightIndicator);
-});
+    img.addEventListener("load", adjustHeightIndicator);
+  });
 </script>

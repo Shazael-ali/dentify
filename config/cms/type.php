@@ -6,6 +6,10 @@ return [
         'label' => 'Products',
     ],
     [
+        'name' => 'burs',
+        'label' => 'Burs',
+    ],
+    [
         'name' => 'news',
         'label' => 'News',
     ],

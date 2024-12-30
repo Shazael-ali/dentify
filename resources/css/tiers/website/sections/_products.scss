@@ -2,6 +2,44 @@
   .products-section {
     margin: 2rem 0;
 
+    .burs-item-row {
+      margin-block: 42px;
+
+      .burs-item-image-col {
+        .burs-item-image {
+          width: 100%;
+          height: auto;
+          max-height: 400px;
+        }
+      }
+
+      .burs-item-desc {
+        .burs-header {
+          font-size: 42px;
+          color: #2a2760;
+          font-weight: 700;
+        }
+
+        .burs-sub-header {
+          color: #72bcb1;
+          font-size: 28px;
+          font-weight: 700;
+        }
+
+        .burs-text {
+          color: black;
+          font-weight: 500;
+        }
+
+        .burs-list {
+          .burs-bullet-point {
+            color: black;
+            font-weight: 500;
+          }
+        }
+      }
+    }
+
     .products {
       .product {
         text-align: center;

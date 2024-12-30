@@ -24,6 +24,7 @@ import Product5 from "@/modules/editor/plugins/product-details5/product";
 import Product6 from "@/modules/editor/plugins/product-details6/product";
 import ProductTable from "@/modules/editor/plugins/product-table/product-table";
 import TechnicalData from "@/modules/editor/plugins/technical-data/technical-data";
+import productImages from "@/modules/editor/plugins/product-images-row/product-images";
 
 const colors = [
   "#F44336",
@@ -286,106 +287,11 @@ const colors = [
 export default {
   textVariant: TextVariantTune,
   delimiter: Delimiter,
-  // header: {
-  //   class: Header,
-  //   shortcut: "CMD+SHIFT+H",
-  //   inlineToolbar: true,
-  // },
-  // paragraph: {
-  //   class: Paragraph,
-  //   shortcut: "CMD+SHIFT+P",
-  //   inlineToolbar: true,
-  // },
-  // list: {
-  //   class: NestedList,
-  //   shortcut: "CMD+SHIFT+L",
-  //   inlineToolbar: true,
-  //   config: {
-  //     defaultStyle: "unordered",
-  //   },
-  // },
-  // checklist: {
-  //   class: Checklist,
-  //   inlineToolbar: true,
-  // },
-  // quote: {
-  //     class: Quote,
-  //     inlineToolbar: true,
-  //     shortcut: 'CMD+SHIFT+O',
-  //     config: {
-  //         quotePlaceholder: 'Enter a quote',
-  //         captionPlaceholder: 'Quote\'s author',
-  //     },
-  // },
-  // table: {
-  //   class: Table,
-  //   shortcut: "CMD+SHIFT+T",
-  //   inlineToolbar: true,
-  // },
-  // embed: {
-  //   class: Embed,
-  //   inlineToolbar: true,
-  //   config: {
-  //     services: {
-  //       youtube: true,
-  //       facebook: true,
-  //       twitter: true,
-  //       instagram: true,
-  //       pinterest: true,
-  //       codepen: true,
-  //       miro: true,
-  //       vimeo: true,
-  //       gfycat: true,
-  //       imgur: true,
-  //       vine: true,
-  //       aparat: true,
-  //       coub: true,
-  //       "yandex-music-track": true,
-  //       "twitch-video": true,
-  //     },
-  //   },
-  // },
-  // image: {
-  //   class: ImageTool,
-  //   config: {
-  //     endpoints: {
-  //       byFile: `${metadata()?.url?.api}/uploadImage`, // Your backend file uploader endpoint
-  //       byUrl: `${metadata()?.url?.api}/uploadImage`, // Your endpoint that provides uploading by Url
-  //     },
-  //   },
-  // },
-  // raw: RawTool,
-  // warning: Warning,
-  // alert: Alert,
-  // linkTool: {
-  //   class: LinkTool,
-  //   config: {
-  //     endpoint: `${metadata()?.url?.api}/fetchUrl`,
-  //   },
-  // },
-  // underline: Underline,
-  // Color: {
-  //   class: ColorPlugin, // if load from CDN, please try: window.ColorPlugin
-  //   config: {
-  //     colorCollections: colors,
-  //     defaultColor: "#FF1300",
-  //     type: "text",
-  //   },
-  // },
-  // Marker: {
-  //   class: ColorPlugin, // if load from CDN, please try: window.ColorPlugin
-  //   config: {
-  //     defaultColor: "#FFBF00",
-  //     type: "marker",
-  //   },
-  // },
-  // // custom blocks
-  // Author: {
-  //   class: Author,
-  //   inlineToolbar: true,
-  // },
   Product: {
     class: Product,
+  },
+  productImages: {
+    class: productImages,
   },
   Product2: {
     class: Product2,
@@ -402,7 +308,6 @@ export default {
   Product3: {
     class: Product3,
   },
-
   ProductTable: {
     class: ProductTable,
   },

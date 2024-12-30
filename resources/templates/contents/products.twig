@@ -30,6 +30,39 @@
                     items: breadcrumbItems
                 })
             }}
+
+            {% if breadcrumbItems[2].label == 'Shape Burs / CAD CAM Burs' %}
+               {% contents type="burs" sort="position" %}
+                   {% for content in contents %}
+                        {# {% if loop.first %} #}
+                           <div class="burs-item-row row">  
+                             <div class="burs-item-image-col col-lg-6 col-12">
+                                <img class="burs-item-image" src="{{content.image.url}}"/>
+                             </div>
+                             <div class="burs-item-desc col-lg-6">
+                                <h2 class="burs-header">
+                                   {{content.local.title}}
+                                </h2>
+                                <h4 class="burs-sub-header">
+                                   {{content.local.subHeader}}
+                                </h4>
+                                <p class="burs-text">
+                                   {{content.local.excerpt | styletext}}
+                                </p>
+                                <ul class="burs-list">
+                                    {% for point in content.local.list %}
+                                        <li class="burs-bullet-point">
+                                            {{point.point}}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                             </div>
+                           </div>
+                        {# {% endif %} #}
+                   {% endfor %}
+               {% endcontents %}
+            {% endif %}
+            
             <div class="products">
                 <div class="row gx-4 gy-4">
                     {% contents type="products" sort="position,id" limit=100 category=get('cid') %}
@@ -42,7 +75,11 @@
                                         </div>
                                         <h2 class="title">{{ product.local.title }}</h2>
                                     </a>
-                                    {% if product.local.files is not empty and product.local.files[0].file != '' %}
+                                    {% 
+                                       if product.local.files is not empty 
+                                       and 
+                                       product.local.files[0].file != '' 
+                                    %}
                                     <button class="download">
                                         <span>{{ "download" | t }}</span>
                                         <svg class="icon" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -121,3 +158,7 @@ btn.forEach((elt) =>
     })
 );
 </script>
+
+
+
+                             
