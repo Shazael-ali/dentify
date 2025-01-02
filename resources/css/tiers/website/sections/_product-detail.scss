@@ -396,6 +396,7 @@
                     &:last-child {
                       border-right: none;
                     }
+
                   }
                 }
 
@@ -1451,6 +1452,9 @@
 
                       img {
                         margin-bottom: 0.6rem;
+                      }
+                      .img-policher {
+                        width: 100% ;
                       }
                     }
                   }

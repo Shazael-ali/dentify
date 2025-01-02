@@ -12,6 +12,12 @@
             </div>
 
             {% set productDetails = model.local.blocks.blocks[1].data %}
+            {% if model.local.blocks.blocks[2] %}
+                {% set productDetails2 = model.local.blocks.blocks[2].data %} 
+            {% endif %}
+            {% if model.local.blocks.blocks[3] %}
+                {% set productDetails3 = model.local.blocks.blocks[3].data %} 
+            {% endif %}   
             <div class="content">
                 <div class="content-details">
                     <h2 class="title">{{ model.local.title }}</h2>
@@ -33,7 +39,7 @@
                                     </th>
                                     {% for image in table.table[0].supHeaders %}
                                     <th>
-                                        <img src="{{ image|first.url }}" />
+                                        <img class="img-policher" src="{{ image|first.url }}" />
                                     </th>
                                     {% endfor %}
                                 </tr>
@@ -63,12 +69,113 @@
                     </div>
                     {% endfor %}
                 </div>
+                {% if productDetails2 %}
                 <div class="content-details">
-                    <h2 class="title">{{ model.local.title }}</h2>
-                    <h3 class="subtitle">{{ productDetails.subTitle2 }}</h3>
-                    <p class="description">{{ productDetails.description2 }}</p>
+                    <h3 class="subtitle">{{ productDetails2.subTitle1 }}</h3>
+                    <p class="description">{{ productDetails2.description1 }}<p>
+                    <ul>
+                        {% for detail in productDetails2.details %}
+                            <li>{{ detail.title }}</li>
+                        {% endfor %}
+                    </ul>
                 </div>
-                <div class="misc">
+                <div class="details">
+                    {% for table in productDetails2.tables %}
+                    <div class="details-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>
+                                    </th>
+                                    {% for image in table.table[0].supHeaders %}
+                                    <th>
+                                        <img class="img-policher" src="{{ image|first.url }}" />
+                                    </th>
+                                    {% endfor %}
+                                </tr>
+                                <tr class="row1">
+                                    {% for header in table.table[0].headers %}
+                                        <th colspan="{{ header.cols }}">{{ header.title }}</th>
+                                    {% endfor %}
+                                </tr>
+                                <tr class="row2">
+                                    {% for header in table.table[0].subHeaders %}
+                                        <th colspan="{{ header.cols }}">{{ header.title }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in table.table[0].rows %}
+                                <tr>
+                                    {% for cols in row %}
+                                        {% for col in cols %}
+                                            <td colspan="{{ col.cols }}">{{ col.title }}</td>
+                                        {% endfor %}
+                                    {% endfor %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% if productDetails3 %}
+                <div class="content-details">
+                    <h3 class="subtitle">{{ productDetails3.subTitle1 }}</h3>
+                    <p class="description">{{ productDetails3.description1 }}<p>
+                    <ul>
+                        {% for detail in productDetails3.details %}
+                            <li>{{ detail.title }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="details">
+                    {% for table in productDetails3.tables %}
+                    <div class="details-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>
+                                    </th>
+                                    {% for image in table.table[0].supHeaders %}
+                                    <th>
+                                        <img class="img-policher" src="{{ image|first.url }}" />
+                                    </th>
+                                    {% endfor %}
+                                </tr>
+                                <tr class="row1">
+                                    {% for header in table.table[0].headers %}
+                                        {% if header.title %}
+                                        <th colspan="{{ header.cols }}">{{ header.title }}</th>
+                                        {% endif %}
+                                    {% endfor %}
+                                </tr>
+                                <tr class="row2">
+                                    {% for header in table.table[0].subHeaders %}
+                                      {% if header.title %}
+                                        <th colspan="{{ header.cols }}">{{ header.title }}</th>
+                                         {% endif %}
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in table.table[0].rows %}
+                                <tr>
+                                    {% for cols in row %}
+                                        {% for col in cols %}
+                                            <td colspan="{{ col.cols }}">{{ col.title }}</td>
+                                        {% endfor %}
+                                    {% endfor %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>   
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {# <div class="misc">
                     {% for blk in model.local.blocks.blocks %}
                     {% if blk.type == 'ProductTable' %}
                         {% set blkData = blk.data %}
@@ -104,7 +211,7 @@
                             </tbody>
                         </table>
                     {% endfor %}
-                </div>
+                </div> #}
             </div>
         </div>
     </div>
