@@ -1,10 +1,10 @@
 /**
  * Seo.vue Startup File
  *
- * @project Dentify
+ * @project Startup
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Tuesday, October 22, 2024 at 08:20 AM GMT+3
+ * @since Thursday, February 20, 2025 at 12:04 PM GMT+2
  *
  */
 
