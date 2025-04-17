@@ -9,9 +9,11 @@
 }) }}
 
 {% set breadcrumbItems = [
-    { label: "Product" | t, url: '/default/categories?type=products' },
+{ label: "Product" | t, url: '/default/categories' | url({type: 'products'}) },
+
     { label: model.local.title }
 ] %}
+
 
 <div class="product-subcategories-page">
 	<section class="subcategories-section" id="subcategories-section">
