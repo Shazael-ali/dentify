@@ -62,28 +62,28 @@
 					<div>
 						{{ "Contact Us" | t | link("/default/content", { id: 'cms.contents.default.contact' }) }}
 					</div>
-					{# <div class="menu-item languages-menu">
-																					{% if languages() | length > 1 %}
-																						<a class="selected">
-																							<img src="images/flags/4x3/{{ language() == 'en' ? 'gb' : language() }}.svg"/>
-																							{% for lang in languages() %}
-																								{% if lang.value == language() %}
-																									{{ lang.label }}
-																								{% endif %}
-																							{% endfor %}
-																						</a>
-																						<div class="submenu">
-																							{% for lang in languages() %}
-																								<a href="{{ url.current({ language: lang.value }) }}">
-																									<div class="language">
-																										<img src="images/flags/4x3/{{ lang.value == 'en' ? 'gb' : lang.value }}.svg"/>
-																										<span class="{{ language() == lang.value ? "fw-bold" : ""}}">{{ lang.label }}</span>
-																									</div>
-																								</a>
-																							{% endfor %}
-																						</div>
-																					{% endif %}
-																				</div> #}
+					<div class="menu-item languages-menu">
+						{% if languages() | length > 1 %}
+							<a class="selected">
+								<img src="images/flags/4x3/{{ language() == 'en' ? 'gb' : language() }}.svg"/>
+								{% for lang in languages() %}
+									{% if lang.value == language() %}
+										{{ lang.label }}
+									{% endif %}
+								{% endfor %}
+							</a>
+							<div class="submenu">
+								{% for lang in languages() %}
+									<a href="{{ url.current({ language: lang.value }) }}">
+										<div class="language">
+											<img src="images/flags/4x3/{{ lang.value == 'en' ? 'gb' : lang.value }}.svg"/>
+											<span class="{{ language() == lang.value ? "fw-bold" : ""}}">{{ lang.label }}</span>
+										</div>
+									</a>
+								{% endfor %}
+							</div>
+						{% endif %}
+					</div>
 					<div class="socials">
 						{% set instagramLink = "social.instagram" | setting('#') %}
 						{% set twitterLink = "social.twitter" | setting('#') %}
@@ -172,28 +172,42 @@
 					<div class="nav-item">
 						{{ "Contact Us" | t | link("/default/content", { id: 'cms.contents.default.contact' }) }}
 					</div>
-					{# {% if languages() | length > 1 %}
-																						<div class="nav-item languages">
-																							<a class="selected">
-																								<img src="images/flags/4x3/{{ language() == 'en' ? 'gb' : language() }}.svg"/>
-																								{% for lang in languages() %}
-																									{% if lang.value == language() %}
-																										{{ lang.label }}
-																									{% endif %}
-																								{% endfor %}
-																							</a>
-																							<div class="languages-dropdown">
-																								{% for lang in languages() %}
-																									<a href="{{ url.current({ language: lang.value }) }}">
-																										<div class="language {{ language() == lang.value ? " active" : " "}}">
-																											<img src="images/flags/4x3/{{ lang.value == 'en' ? 'gb' : lang.value }}.svg"/>
-																											<span>{{ lang.label }}</span>
-																										</div>
-																									</a>
-																								{% endfor %}
-																							</div>
-																						</div>
-																					{% endif %} #}
+					{{ languages.value }}
+					{% if languages() | length > 1 %}
+						<div class="nav-item languages">
+							<a class="selected">
+								<img src="images/flags/4x3/{{ language() == 'en' ? 'gb' : language() }}.svg"/>
+								{% for lang in languages() %}
+									{% if lang.value == language() %}
+										{{ lang.label }}
+									{% endif %}
+								{% endfor %}
+							</a>
+							<div class="languages-dropdown">
+							
+								{% for lang in languages() %}
+									{% if lang.value == 'en' %}
+										<a href="{{ url.current({ language: lang.value }) }}">
+										    <div class="language {{ language() == lang.value ? " active" : " "}}">
+												<img src="images/flags/4x3/gb.svg"/>
+												<span>{{ lang.label }}</span>
+											</div>
+								   	    </a>
+									{% elseif lang.value == 'de' %}
+												{# <img src="images/flags/4x3/de.svg"/>
+												<span>{{ lang.label }}</span> #}
+									{% else %}
+										<a href="{{ url.current({ language: lang.value }) }}">
+										    <div class="language {{ language() == lang.value ? " active" : " "}}">
+												<img src="images/flags/4x3/{{ lang.value }}.svg"/>
+												<span>{{ lang.label }}</span>
+											</div>
+								   	    </a>
+									{% endif %}
+								{% endfor %}
+							</div>
+						</div>
+					{% endif %}
 				</div>
 			</div>
 		</div>
