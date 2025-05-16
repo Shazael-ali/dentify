@@ -1,10 +1,10 @@
 /**
  * Login.vue Startup File
  *
- * @project Dentify
+ * @project Startup
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Thursday, March 20, 2025 at 10:18 AM GMT+2
+ * @since Thursday, February 20, 2025 at 12:04 PM GMT+2
  *
  */
 
