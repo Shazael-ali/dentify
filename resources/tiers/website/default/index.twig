@@ -13,9 +13,9 @@
 			<div class="swiper">
 				<div class="swiper-wrapper">
 					{% for image in content.attrs.sliderImages %}
-						<div class="swiper-slide">
-							<img src="{{ image.url }}"/>
-						</div>
+					<div class="swiper-slide">
+						<img src="{{ image.url }}" />
+					</div>
 					{% endfor %}
 				</div>
 				<div class="swiper-pagination"></div>
@@ -31,38 +31,42 @@
 					{% set productOfMonth = null %}
 					{% set featuredProducts = [] %}
 					{% for product in contents %}
-						{% if product.isProductOfMonth and not productOfMonth %}
-							{% set productOfMonth = product %}
-						{% elseif product.isFeatured %}
-							{% set featuredProducts = featuredProducts|merge([product]) %}
-						{% endif %}
+					{% if product.isProductOfMonth and not productOfMonth %}
+					{% set productOfMonth = product %}
+					{% elseif product.isFeatured %}
+					{% set featuredProducts = featuredProducts|merge([product]) %}
+					{% endif %}
 					{% endfor %}
 					{% if productOfMonth %}
-						{% set featuredProducts = featuredProducts|slice(0, 3) %}
-						{% set featuredProducts = featuredProducts|merge([productOfMonth]) %}
-						{% set featuredProducts = [featuredProducts[0], productOfMonth, featuredProducts[1]] %}
+					{% set featuredProducts = featuredProducts|slice(0, 3) %}
+					{% set featuredProducts = featuredProducts|merge([productOfMonth]) %}
+					{% set featuredProducts = [featuredProducts[0], productOfMonth, featuredProducts[1]] %}
 					{% else %}
-						{% set featuredProducts = featuredProducts|slice(0, 3) %}
+					{% set featuredProducts = featuredProducts|slice(0, 3) %}
 					{% endif %}
 					{% for product in featuredProducts %}
-						<div class="product {{ product.id == productOfMonth.id ? " product-of-month" : " " }} col col-12 col-md-6 col-lg-6 col-xl-4">
-							<div class="img">
-								{% if product.id == productOfMonth.id %}
-									<div class="product-hightlight">
-										<img src="images/home/stars.svg"/>
-										<p>{{ "Product of the month" | t }}</p>
-									</div>
-								{% endif %}
-								<img src="{{ product.attrs.image.url }}"/>
+					<div class="product {{ product.id == productOfMonth.id ? " product-of-month" : " " }} col col-12
+						col-md-6 col-lg-6 col-xl-4">
+						<div class="img">
+							{% if product.id == productOfMonth.id %}
+							<div class="product-hightlight">
+								<img src="images/home/stars.svg" />
+								<p>{{ "Product of the month" | t }}</p>
 							</div>
-							<h3 class="title">{{ product.local.title }}</h3>
-							<a href="{{ product.url }}">
-								{{ "view product" | t }}
-								<svg width="5" height="12" viewbox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-									<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2A2760"/>
-								</svg>
-							</a>
+							{% endif %}
+							<img src="{{ product.attrs.image.url }}" />
 						</div>
+						<h3 class="title">{{ product.local.title }}</h3>
+						<a href="{{ product.url }}">
+							{{ "view product" | t }}
+							<svg width="5" height="12" viewbox="0 0 6 11" fill="none"
+								xmlns="http://www.w3.org/2000/svg">
+								<path fill-rule="evenodd" clip-rule="evenodd"
+									d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z"
+									fill="#2A2760" />
+							</svg>
+						</a>
+					</div>
 					{% endfor %}
 					{% endcontents %}
 				</div>
@@ -76,23 +80,26 @@
 				{% contents type="news" sort="position" limit="1000" %}
 				{% set featuredNews = contents|filter(news => news.isFeatured)|slice(0, 3) %}
 				{% for news in featuredNews %}
-					<div class="col col-12  {{ loop.index == 2 ? " col-lg-6 col-md-7" : " col-lg-3 col-md-5"}}">
-						<div class="event">
-							<div class="img">
-								<img src="{{ news.attrs.image.url }}" alt={{ news.local.title }}/>
-							</div>
-							<div class="content">
-								<h3 class="title">{{ news.local.title }}</h3>
-								<p class="description">{{ news.local.excerpt }}</p>
-								<a href="{{ news.url }}">
-									{{ "read more" | t }}
-									<svg width="5" height="12" viewbox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-										<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="white"/>
-									</svg>
-								</a>
-							</div>
+				<div class="col col-12  {{ loop.index == 2 ? " col-lg-6 col-md-7" : " col-lg-3 col-md-5" }}">
+					<div class="event">
+						<div class="img">
+							<img src="{{ news.attrs.image.url }}" alt={{ news.local.title }} />
+						</div>
+						<div class="content">
+							<h3 class="title">{{ news.local.title }}</h3>
+							<p class="description">{{ news.local.excerpt }}</p>
+							<a href="{{ news.url }}">
+								{{ "read more" | t }}
+								<svg width="5" height="12" viewbox="0 0 6 11" fill="none"
+									xmlns="http://www.w3.org/2000/svg">
+									<path fill-rule="evenodd" clip-rule="evenodd"
+										d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z"
+										fill="white" />
+								</svg>
+							</a>
 						</div>
 					</div>
+				</div>
 				{% endfor %}
 				{% endcontents %}
 			</div>
@@ -100,14 +107,16 @@
 	</section>
 	<section class="team-section" data-aos="zoom-in-up">
 		<div class="container">
-			<div class="team" style=" background: url('{{ content.attrs.teamImage.url }}') no-repeat center; background-size: 100% 100%;">
+			<div class="team"
+				style=" background: url('{{ content.attrs.teamImage.url }}') no-repeat center; background-size: cover; background-position: right;">
 				<div class="content">
 					<h2 class="title">{{ content.local.teamTitle }}</h2>
 					<p class="description">{{ content.local.teamDesc }}</p>
 					<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}">
 						{{ "read more" | t }}
 						<svg width="5" height="12" viewbox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2a2760"/>
+							<path fill-rule="evenodd" clip-rule="evenodd"
+								d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#2a2760" />
 						</svg>
 					</a>
 				</div>
@@ -125,21 +134,22 @@
 				<div class="overview col col-12 col-sm-12 col-lg-6 gy-5">
 					<div class="values row g-3">
 						{% for value in content.local.homeValues %}
-							<div class="col col-12 col-sm-6">
-								<div class="value">
-									<h3>{{ value.title }}</h3>
-									<img src="{{ value.icon.url }}"/>
-									<p class="description">
-										{{ value.desc | nl2br }}
-									</p>
-								</div>
+						<div class="col col-12 col-sm-6">
+							<div class="value">
+								<h3>{{ value.title }}</h3>
+								<img src="{{ value.icon.url }}" />
+								<p class="description">
+									{{ value.desc | nl2br }}
+								</p>
 							</div>
+						</div>
 						{% endfor %}
 					</div>
 					<a href="{{ path('/default/content', { id: 'cms.contents.default.about' }) }}#why-us">
 						{{ "Read More" | t }}
 						<svg width="6" height="11" viewbox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path fill-rule="evenodd" clip-rule="evenodd" d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#fff"/>
+							<path fill-rule="evenodd" clip-rule="evenodd"
+								d="M0.5 9.42947L4.42969 5.49978L0.5 1.57009V0L6 5.5L0.5 11V9.42947Z" fill="#fff" />
 						</svg>
 					</a>
 				</div>
@@ -177,7 +187,8 @@
 					</div>
 				</div>
 			</div>
-			<a href="{{ path('/default/content', { id: 'cms.contents.default.contact' }) }}" class="btn contact-btn">{{ content.local.tab1ContactText }}</a>
+			<a href="{{ path('/default/content', { id: 'cms.contents.default.contact' }) }}" class="btn contact-btn">{{
+				content.local.tab1ContactText }}</a>
 		</div>
 	</section>
 	{% endcontent %}
@@ -187,70 +198,70 @@
 <script>
 	document.addEventListener('DOMContentLoaded', function () {
 
-const toggleContact = document.querySelectorAll('.toggle-contact');
-toggleContact.forEach((toggle) => {
+		const toggleContact = document.querySelectorAll('.toggle-contact');
+		toggleContact.forEach((toggle) => {
 
-toggle.addEventListener('click', (e) => {
+			toggle.addEventListener('click', (e) => {
 
-const info = toggle.nextElementSibling;
-const icon = toggle.querySelector('img');
-if (info.style.opacity === '0') {
+				const info = toggle.nextElementSibling;
+				const icon = toggle.querySelector('img');
+				if (info.style.opacity === '0') {
 
-info.style.opacity = '1';
-icon.style.transform = 'rotate(0)';
+					info.style.opacity = '1';
+					icon.style.transform = 'rotate(0)';
 
-} else {
+				} else {
 
-info.style.opacity = '0';
-icon.style.transform = 'rotate(-90deg)';
+					info.style.opacity = '0';
+					icon.style.transform = 'rotate(-90deg)';
 
-}
-});
+				}
+			});
 
-});
-const tabTitles = document.querySelectorAll('.tab-title');
-const contactTabs = document.querySelectorAll('.contact-tab');
-const contactBtn = document.querySelector('.contact-btn');
-tabTitles.forEach(title => {
+		});
+		const tabTitles = document.querySelectorAll('.tab-title');
+		const contactTabs = document.querySelectorAll('.contact-tab');
+		const contactBtn = document.querySelector('.contact-btn');
+		tabTitles.forEach(title => {
 
-title.addEventListener('click', () => {
+			title.addEventListener('click', () => {
 
-const targetTab = title.getAttribute('data-tab');
-tabTitles.forEach(t => t.classList.remove('active'));
-contactTabs.forEach(tab => tab.classList.remove('active'));
-title.classList.add('active');
-document.querySelector(`.contact-tab[data-tab="${targetTab}"]`).classList.add('active');
-if (targetTab === 'dealer') {
+				const targetTab = title.getAttribute('data-tab');
+				tabTitles.forEach(t => t.classList.remove('active'));
+				contactTabs.forEach(tab => tab.classList.remove('active'));
+				title.classList.add('active');
+				document.querySelector(`.contact-tab[data-tab="${targetTab}"]`).classList.add('active');
+				if (targetTab === 'dealer') {
 
-contactBtn.style.display = 'none';
+					contactBtn.style.display = 'none';
 
-} else {
+				} else {
 
-contactBtn.style.display = 'inline-block';
+					contactBtn.style.display = 'inline-block';
 
-}
-});
+				}
+			});
 
-});
+		});
 
-});
-new Swiper(".swiper", {
+	});
+	new Swiper(".swiper", {
 
-loop: true,
-effect: "fade",
-pagination: {
+		loop: true,
+		effect: "fade",
+		pagination: {
 
-el: ".swiper-pagination",
-clickable: true
+			el: ".swiper-pagination",
+			clickable: true
 
-},
-slidesPerView: 1,
-speed: 1000,
-autoplay: {
+		},
+		slidesPerView: 1,
+		speed: 1000,
+		autoplay: {
 
-delay: 2000,
-disableOnInteraction: false
+			delay: 2000,
+			disableOnInteraction: false
 
-}
-});
+		}
+	});
 </script>

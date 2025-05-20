@@ -17,3 +17,15 @@
         @content;
     }
 }
+
+@mixin fr() {
+    @include lang("fr") {
+        @content;
+    }
+}
+
+@mixin de() {
+    @include lang("de") {
+        @content;
+    }
+}
