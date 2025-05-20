@@ -17,9 +17,9 @@
                   <div v-for="(pdf, i) in files[category.id][0].locals" :key="i"
                     class="col col-12 col-sm-12 col-md-6 col-lg-4">
                     <div class="file" v-if="pdf.attrs.file">
-                      <a :href="pdf.attrs.file.url" target="_blank">
+                      <a :href="pdf?.attrs?.file?.url" target="_blank">
                         <div class="img">
-                          <img :src="pdf.attrs.file.image.url" :alt="pdf.attrs.file.name" />
+                          <img :src="pdf.attrs?.file?.image?.url" :alt="pdf.attrs.file.name" />
                           <div class="overlay">
                             <img :src="baseUrl + '/images/file-download.svg'" class="icon" />
                             <span class="file-language">{{
@@ -42,12 +42,14 @@
                       @input="debouncedSearchFiles(category.id)" v-model="searchText" />
                   </div>
                 </form>
+
                 <div class="row">
                   <div v-for="(pdf, i) in files[category.id]" :key="i" class="col col-4 col-sm-4 col-md-3 col-lg-2">
+                    {{ pdf?.url }}
                     <div class="file" style="width: fit-content; margin: 0 auto">
-                      <a :href="`${pdf.url}#filesSection`">
+                      <a :href="`${pdf?.url}#filesSection`">
                         <div class="thumbnail">
-                          <img :src="pdf.local.attrs.file.thumbnail.url" :alt="pdf.local.attrs.name" />
+                          <img :src="pdf?.local?.attrs?.file?.thumbnail?.url" :alt="pdf.local.attrs.name" />
                           <h2 class="title">{{ pdf.local.attrs.file.name }}</h2>
                         </div>
                       </a>
