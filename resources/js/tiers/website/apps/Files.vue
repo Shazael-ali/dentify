@@ -45,7 +45,7 @@
 
                 <div class="row">
                   <div v-for="(pdf, i) in files[category.id]" :key="i" class="col col-4 col-sm-4 col-md-3 col-lg-2">
-                    {{ pdf?.url }}
+                    <!-- {{ pdf?.url }} -->
                     <div class="file" style="width: fit-content; margin: 0 auto">
                       <a :href="`${pdf?.url}#filesSection`">
                         <div class="thumbnail">
